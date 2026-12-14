@@ -2,7 +2,7 @@
 
 export type Subject = 'fizika' | 'astronomiya'
 export type CoverArt = 'measure' | 'force' | 'field' | 'molecules' | 'oscillation' | 'atom' | 'cosmos'
-export type SimId = 'pendulum' | 'ohm' | 'solar' | 'refraction'
+export type SimId = 'pendulum' | 'ohm' | 'solar' | 'refraction' | 'spring' | 'wave'
 
 /** Paragraph text may contain inline math between $...$ */
 export type Block =

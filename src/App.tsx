@@ -13,6 +13,7 @@ const LabPage = lazy(() => import('./pages/LabPage'))
 const TestsPage = lazy(() => import('./pages/TestsPage'))
 const ProblemsPage = lazy(() => import('./pages/ProblemsPage'))
 const ResourcesPage = lazy(() => import('./pages/ResourcesPage'))
+const ProgressPage = lazy(() => import('./pages/ProgressPage'))
 const InfoPage = lazy(() => import('./pages/InfoPage'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
@@ -76,6 +77,7 @@ export default function App() {
               <Route path="/testlar" element={<TestsPage />} />
               <Route path="/masalalar" element={<ProblemsPage />} />
               <Route path="/resurslar" element={<ResourcesPage />} />
+              <Route path="/natijalar" element={<ProgressPage />} />
               <Route path="/biz-haqimizda" element={<InfoPage slug="biz-haqimizda" />} />
               <Route path="/boglanish" element={<InfoPage slug="boglanish" />} />
               <Route path="/yordam" element={<InfoPage slug="yordam" />} />

@@ -13,6 +13,7 @@ const cols = [
       { to: '/testlar', label: 'Testlar' },
       { to: '/masalalar', label: 'Masalalar' },
       { to: '/resurslar#formulalar', label: 'Formulalar' },
+      { to: '/natijalar', label: 'Natijalarim' },
     ],
   },
   {

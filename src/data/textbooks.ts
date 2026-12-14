@@ -281,7 +281,7 @@ export const textbooks: Textbook[] = [
               { t: 'note', text: 'Katta burchaklarda davr formuladagidan biroz uzunroq bo‘ladi. Virtual laboratoriyadagi model tebranish tenglamasini aniq yechadi, shuning uchun farqni o‘zingiz ko‘rishingiz mumkin.' },
             ],
           },
-          { id: 'prujinali', title: '3-mavzu. Prujinali mayatnik' },
+          { id: 'prujinali', title: '3-mavzu. Prujinali mayatnik', animation: 'spring' },
         ],
       },
     ],

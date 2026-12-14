@@ -51,7 +51,7 @@ src/
                    PlatformIntroduction, TextbookCollection, TextbookCard, BookCover,
                    ChapterAccordion, LessonReader, FormulaRenderer, QuizEngine, ProblemSolver,
                    AstronomyShowcase, LabPreview, SearchModal, Footer
-  sims/            Pendulum, Ohm, Refraction, SolarSystem va umumiy boshqaruv elementlari
+  sims/            Pendulum, Ohm, Refraction, Spring, Wave, SolarSystem va umumiy boshqaruv elementlari
   pages/           Home, TextbookPage, LessonPage, LabPage, TestsPage, ProblemsPage, ResourcesPage
 ```
 
@@ -60,7 +60,7 @@ src/
 - `/` — bosh sahifa
 - `/darsliklar/fizika/6` … `/darsliklar/fizika/11`, `/darsliklar/astronomiya/11` — darslik sahifasi
 - `/darsliklar/fizika/8/om-qonuni` — dars o‘quvchisi
-- `/laboratoriya`, `/testlar`, `/masalalar`, `/resurslar`
+- `/laboratoriya`, `/testlar`, `/masalalar`, `/resurslar`, `/natijalar`
 
 ## Darslik PDF faylini qo‘shish
 
@@ -82,7 +82,7 @@ Barcha kontent `src/data/` papkasida, komponentlar ichida emas.
 - **Dars matni:** `blocks` massivi: `p` (matn, ichida `$formula$`, `**qalin**`, `*kursiv*`), `h` (sarlavha), `f` (alohida formula, KaTeX), `list`, `note`, `example` (berilgan / topish kerak / yechish / javob).
 - **Formulalar paneli:** `formulas: [{ tex, label }]`.
 - **Video:** `video: 'YouTube-ID'`.
-- **Animatsiya:** `animation: 'pendulum' | 'ohm' | 'refraction' | 'solar'`.
+- **Animatsiya:** `animation: 'pendulum' | 'ohm' | 'refraction' | 'spring' | 'wave' | 'solar'`.
 - **Test savollari:** `questions.ts` — `bookId`, `lessonId`, 4 ta variant, `answer` (0–3), `explain`.
 - **Masalalar:** `questions.ts` dagi `problems` — shart, berilgan, topish kerak, formula, yechish, javob.
 
@@ -95,7 +95,8 @@ Barcha kontent `src/data/` papkasida, komponentlar ichida emas.
 - Skroll bilan ochiladigan matn, 7 ta 3D darslik muqovasi, fan bo‘yicha filtr
 - Darslik sahifasi: mundarija (akkordeon), qidiruv, o‘zlashtirish darajasi, xatcho‘plar, davom ettirish, PDF ko‘rish/yuklash (fayl bo‘lsa), repozitoriy havolasi
 - Dars o‘quvchisi: 3 ustunli tartib, Nazariya / Videodars / Animatsiya / Masalalar / Testlar, shrift o‘lchami, qorong‘i rejim, to‘liq ekran, oldingi/keyingi mavzu, o‘qilgan joydan davom ettirish
-- Virtual laboratoriya: matematik mayatnik (RK4, aniq tenglama), Om qonuni, yorug‘lik sinishi (to‘liq ichki qaytish bilan), Quyosh sistemasi
+- Virtual laboratoriya: matematik mayatnik (RK4, aniq tenglama), Om qonuni, yorug‘lik sinishi (to‘liq ichki qaytish bilan), prujinali tebranish (x(t) grafigi bilan), to‘lqin harakati (ko‘ndalang va bo‘ylama), Quyosh sistemasi
+- “Natijalarim” sahifasi (`/natijalar`): darsliklar bo‘yicha o‘zlashtirish, test natijalari, saqlangan mavzular
 - Testlar: fan/sinf/mavzu tanlash, taymer, navigatsiya, natija va izohlar, qayta urinish
 - Masalalar: bosqichma-bosqich yechimlar
 - Astronomiya bloki: sayyorani tanlash, kamera o‘tishlari, ma’lumotlar
@@ -106,6 +107,5 @@ Barcha kontent `src/data/` papkasida, komponentlar ichida emas.
 - Rasmiy darslik matnlari va PDF fayllar (repozitoriylar hozircha bo‘sh)
 - Server (backend), ro‘yxatdan o‘tish va shaxsiy kabinet — hozir “Kirish” faqat ma’lumot sahifasi, jarayon esa brauzerda saqlanadi
 - Admin panel orqali kontent kiritish
-- “To‘lqin harakati” va “Prujinali tebranish” simulyatsiyalari
 - Rus va ingliz tillari (`src/i18n/` tuzilmasi tayyor)
 - Videodarslar

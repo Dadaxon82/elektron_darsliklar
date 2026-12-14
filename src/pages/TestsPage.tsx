@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { QuizEngine, type QuizResult } from '../components/QuizEngine'
 import { Reveal } from '../components/Reveal'
 import type { Subject } from '../data/types'
@@ -64,7 +65,7 @@ export default function TestsPage() {
           </button>
           {results.length > 0 && (
             <div className="panel p-5">
-              <p className="text-[15px] font-medium">Oxirgi natijalar</p>
+              <p className="flex justify-between text-[15px] font-medium">Oxirgi natijalar <Link to="/natijalar" className="font-normal text-ink-2 hover:text-ink">Barchasi →</Link></p>
               <ul className="mt-3 space-y-1.5 text-[14px] text-ink-2">
                 {results.slice(-5).reverse().map((r) => (
                   <li key={r.date} className="flex justify-between"><span>{new Date(r.date).toLocaleDateString('uz-UZ')}</span><span className="tabular-nums">{r.correct}/{r.total}</span></li>

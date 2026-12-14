@@ -40,7 +40,7 @@ export const waveIcons: WaveIcon[] = [
   { id: 'bulb', name: 'Lampochka', Icon: Lightbulb, to: '/laboratoriya#ohm' },
   { id: 'circuit', name: 'Elektr zanjiri', Icon: CircuitBoard, to: '/laboratoriya#ohm' },
   { id: 'pendulum', name: 'Mayatnik', Icon: Pendulum, to: '/laboratoriya#pendulum' },
-  { id: 'wave', name: 'To‘lqin', Icon: Waves, to: '/darsliklar/fizika/10' },
+  { id: 'wave', name: 'To‘lqin', Icon: Waves, to: '/laboratoriya#wave' },
   { id: 'thermo', name: 'Termometr', Icon: Thermometer, to: '/darsliklar/fizika/9/issiqlik-miqdori' },
   { id: 'prism', name: 'Prizma', Icon: Prism, to: '/laboratoriya#refraction' },
   { id: 'lens', name: 'Linza', Icon: Lens, to: '/laboratoriya#refraction' },

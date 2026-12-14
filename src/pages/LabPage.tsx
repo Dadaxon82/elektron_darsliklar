@@ -1,5 +1,5 @@
 import { Reveal } from '../components/Reveal'
-import { pendingSims, sims } from '../sims'
+import { sims } from '../sims'
 
 export default function LabPage() {
   return (
@@ -28,15 +28,6 @@ export default function LabPage() {
             </section>
           </Reveal>
         ))}
-        <div className="grid gap-6 md:grid-cols-2">
-          {pendingSims.map((p) => (
-            <div key={p.title} className="card p-8">
-              <span className="inline-flex h-6 items-center rounded-full bg-surface px-2.5 text-[12px] font-medium text-ink-2">Tez orada</span>
-              <p className="mt-4 text-[24px] font-[450] tracking-[-0.02em]">{p.title}</p>
-              <p className="mt-2 text-[16px] text-ink-2">{p.description}</p>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   )
