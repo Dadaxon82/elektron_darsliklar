@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "@fontsource-variable/google-sans-flex/index.css";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --font-sans: "Google Sans Flex Variable", "Google Sans", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #121316;
+  --color-ink-2: #50545c;
+  --color-ink-3: #80848c;
+  --color-surface: #f7f8fa;
+  --color-line: #e7e8ec;
+  --color-blue: #356bff;
+  --color-purple: #8756e8;
+  --color-red: #ff4949;
+  --color-orange: #ff8b32;
+  --color-yellow: #fabc28;
+  --color-pink: #d94b91;
+  --color-green: #34a853;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --breakpoint-xs: 400px;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-ink font-sans;
+    font-optical-sizing: auto;
+    overflow-x: clip;
+  }
+  ::selection { background: #121316; color: #fff; }
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 999px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+  }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12; }
+  .display { font-weight: 420; letter-spacing: -0.035em; line-height: 1.02; }
+  .headline { font-weight: 420; letter-spacing: -0.03em; line-height: 1.06; }
+  .eyebrow { @apply text-[13px] font-medium uppercase tracking-[0.14em] text-ink-3; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap select-none;
+    transition: transform 300ms var(--ease-out-expo), background-color 300ms var(--ease-out-expo),
+      border-color 300ms var(--ease-out-expo), color 300ms var(--ease-out-expo);
+  }
+  .btn:hover { transform: scale(1.03); }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.4; pointer-events: none; }
+  .btn-dark { @apply bg-ink text-white hover:bg-[#2a2c31]; }
+  .btn-light { @apply bg-surface text-ink border border-line hover:bg-[#eef0f3]; }
+  .btn-outline { @apply bg-white text-ink border border-line hover:bg-surface; }
+  .btn-sm { @apply h-10 px-[18px] text-[15px]; }
+  .btn-lg { @apply h-[52px] px-7 text-[17px] sm:h-[60px] sm:px-9 sm:text-[18px]; }
+  .btn .arrow { transition: transform 300ms var(--ease-out-expo); }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  .chip {
+    @apply inline-flex h-10 items-center rounded-full border border-line bg-white px-4 text-[15px] text-ink-2;
+    transition: all 250ms var(--ease-out-expo);
+  }
+  .chip[aria-pressed="true"], .chip[aria-selected="true"] { @apply border-ink bg-ink text-white; }
+  .chip:hover:not([aria-pressed="true"]):not([aria-selected="true"]) { @apply bg-surface text-ink; }
+
+  .card { @apply rounded-[28px] border border-line bg-white; }
+  .panel { @apply rounded-[28px] bg-surface; }
+
+  .range {
+    @apply w-full appearance-none bg-transparent;
+    height: 24px;
+  }
+  .range::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: #e7e8ec; }
+  .range::-moz-range-track { height: 4px; border-radius: 4px; background: #e7e8ec; }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; margin-top: -8px;
+    width: 20px; height: 20px; border-radius: 999px; background: #121316; border: 3px solid #fff;
+    box-shadow: 0 0 0 1px #121316;
+  }
+  .range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 999px; background: #121316; border: 3px solid #fff; box-shadow: 0 0 0 1px #121316; }
+
+  /* Reader prose */
+  .prose-lesson { @apply text-ink; }
+  .prose-lesson p { @apply mb-5 leading-[1.7]; }
+  .prose-lesson h3 { margin: 2.5rem 0 1rem; font-size: 1.45em; font-weight: 450; letter-spacing: -0.02em; line-height: 1.15; }
+  .prose-lesson ul { @apply mb-5 list-disc space-y-2 pl-6 leading-[1.7]; }
+  .reader-dark .prose-lesson, .reader-dark { color: #e8e9ec; }
+}
+
+.katex { font-size: 1.12em; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; margin: 0.6em 0; }

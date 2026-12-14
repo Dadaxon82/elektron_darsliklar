@@ -1,2 +1,111 @@
-# elektron_darsliklar
-Maktab o'quvchilari uchun Xalqaro talablar asosida  elektron darslik
+# Elektron Darslik
+
+Maktab o‘quvchilari uchun xalqaro talablar asosida elektron darslik: 6–11-sinflar uchun **fizika** va 11-sinf uchun **astronomiya** bo‘yicha interaktiv o‘quv platformasi.
+
+**Jonli ko‘rinish:** https://dadaxon82.github.io/elektron_darsliklar/
+
+> Saytdagi boblar, mavzular, test savollari va masalalar — **namuna** (prototip uchun yozilgan). Ular rasmiy darslik matni emas. Haqiqiy darslik materiallari quyidagi repozitoriylarga yuklangach, ularni `src/data/` fayllariga ko‘chirish kerak.
+
+| Darslik | Repozitoriy |
+|---|---|
+| 6-sinf Fizika | https://github.com/Dadaxon82/6-Fizika |
+| 7-sinf Fizika | https://github.com/Dadaxon82/7-Fizika |
+| 8-sinf Fizika | https://github.com/Dadaxon82/8-Fizika |
+| 9-sinf Fizika | https://github.com/Dadaxon82/9-Fizika |
+| 10-sinf Fizika | https://github.com/Dadaxon82/10-Fizika |
+| 11-sinf Fizika | https://github.com/Dadaxon82/11-Fizika |
+| 11-sinf Astronomiya | https://github.com/Dadaxon82/11-Astronomiya |
+
+## Texnologiyalar
+
+React 19 · TypeScript · Vite · Tailwind CSS 4 · Motion (Framer Motion) · KaTeX · Lucide · HTML5 Canvas · Google Sans Flex shrifti (OFL litsenziyasi, `@fontsource`).
+
+Zarrachalar maydoni, ikonka to‘lqini, simulyatsiyalar va Quyosh sistemasi Canvas 2D bilan chizilgan: bu sahifani yengil qiladi va Three.js kabi og‘ir kutubxonani talab qilmaydi.
+
+## O‘rnatish va ishga tushirish
+
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # dist/ papkaga tayyor sayt
+npm run preview   # tayyor saytni lokal ko‘rish
+```
+
+Node.js 20 yoki undan yangi versiya kerak. `main` tarmog‘iga har bir push GitHub Actions orqali saytni GitHub Pages’ga avtomatik joylaydi (`.github/workflows/deploy.yml`).
+
+## Papka tuzilmasi
+
+```
+src/
+  data/            O‘quv kontenti (UI’dan alohida)
+    types.ts         Ma’lumot modellari: Textbook, Chapter, Lesson, Question, Problem
+    textbooks.ts     7 ta darslik, boblar, mavzular, dars matnlari
+    questions.ts     Test savollari va masalalar
+    planets.ts       Sayyoralar ma’lumoti
+  services/
+    content.ts       Kontentni o‘qish qatlami (kelajakda API bilan almashtiriladi)
+    storage.ts       localStorage: o‘qish jarayoni, xatcho‘plar, test natijalari, sozlamalar
+  i18n/uz.ts       Interfeys matnlari (ru/en keyin qo‘shiladi)
+  hooks/motion.tsx Animatsiyani to‘xtatish, prefers-reduced-motion
+  components/      Navbar, AnnouncementBar, HeroSection, ParticleBackground, AnimatedIconWave,
+                   PlatformIntroduction, TextbookCollection, TextbookCard, BookCover,
+                   ChapterAccordion, LessonReader, FormulaRenderer, QuizEngine, ProblemSolver,
+                   AstronomyShowcase, LabPreview, SearchModal, Footer
+  sims/            Pendulum, Ohm, Refraction, SolarSystem va umumiy boshqaruv elementlari
+  pages/           Home, TextbookPage, LessonPage, LabPage, TestsPage, ProblemsPage, ResourcesPage
+```
+
+## Marshrutlar
+
+- `/` — bosh sahifa
+- `/darsliklar/fizika/6` … `/darsliklar/fizika/11`, `/darsliklar/astronomiya/11` — darslik sahifasi
+- `/darsliklar/fizika/8/om-qonuni` — dars o‘quvchisi
+- `/laboratoriya`, `/testlar`, `/masalalar`, `/resurslar`
+
+## Darslik PDF faylini qo‘shish
+
+1. PDF’ni darslik repozitoriysiga yuklang, masalan `6-Fizika/6-sinf-fizika.pdf`.
+2. `src/data/textbooks.ts` da shu darslikka `pdf` maydonini qo‘shing:
+   ```ts
+   pdf: 'https://raw.githubusercontent.com/Dadaxon82/6-Fizika/main/6-sinf-fizika.pdf',
+   ```
+   Yoki faylni shu loyihaning `public/pdf/` papkasiga qo‘yib, `pdf: import.meta.env.BASE_URL + 'pdf/6-sinf-fizika.pdf'` deb yozing.
+3. Darslik sahifasida “PDF’ni ko‘rish” va “Yuklab olish” tugmalari avtomatik paydo bo‘ladi.
+
+Eslatma: GitHub `raw` havolalari PDF’ni brauzer ichida ochmasligi mumkin (yuklab oladi). Ichki ko‘rish uchun `public/pdf/` varianti ishonchliroq.
+
+## Kontentni yangilash
+
+Barcha kontent `src/data/` papkasida, komponentlar ichida emas.
+
+- **Bob/mavzu qo‘shish:** `textbooks.ts` dagi `chapters[].lessons[]` ga `{ id, title }` qo‘shing. `blocks` bo‘lmasa, mavzu “Tez orada” deb ko‘rsatiladi.
+- **Dars matni:** `blocks` massivi: `p` (matn, ichida `$formula$`, `**qalin**`, `*kursiv*`), `h` (sarlavha), `f` (alohida formula, KaTeX), `list`, `note`, `example` (berilgan / topish kerak / yechish / javob).
+- **Formulalar paneli:** `formulas: [{ tex, label }]`.
+- **Video:** `video: 'YouTube-ID'`.
+- **Animatsiya:** `animation: 'pendulum' | 'ohm' | 'refraction' | 'solar'`.
+- **Test savollari:** `questions.ts` — `bookId`, `lessonId`, 4 ta variant, `answer` (0–3), `explain`.
+- **Masalalar:** `questions.ts` dagi `problems` — shart, berilgan, topish kerak, formula, yechish, javob.
+
+## Bajarilgan imkoniyatlar
+
+- Sticky navbar, “Darsliklar” dropdown (klaviatura bilan), mobil hamburger menyu, til tanlagich (UZ)
+- Yopiladigan e’lon paneli
+- Hero: interaktiv zarrachalar maydoni (sichqonchaga reaksiya, parallaks, skroll, ekrandan tashqarida to‘xtaydi, sekin qurilmalarda zarrachalar soni kamayadi)
+- Sinusoida bo‘ylab harakatlanuvchi ilmiy ikonkalar lentasi (hover’da sekinlashadi, tooltip, bosilganda tegishli mavzuga o‘tadi)
+- Skroll bilan ochiladigan matn, 7 ta 3D darslik muqovasi, fan bo‘yicha filtr
+- Darslik sahifasi: mundarija (akkordeon), qidiruv, o‘zlashtirish darajasi, xatcho‘plar, davom ettirish, PDF ko‘rish/yuklash (fayl bo‘lsa), repozitoriy havolasi
+- Dars o‘quvchisi: 3 ustunli tartib, Nazariya / Videodars / Animatsiya / Masalalar / Testlar, shrift o‘lchami, qorong‘i rejim, to‘liq ekran, oldingi/keyingi mavzu, o‘qilgan joydan davom ettirish
+- Virtual laboratoriya: matematik mayatnik (RK4, aniq tenglama), Om qonuni, yorug‘lik sinishi (to‘liq ichki qaytish bilan), Quyosh sistemasi
+- Testlar: fan/sinf/mavzu tanlash, taymer, navigatsiya, natija va izohlar, qayta urinish
+- Masalalar: bosqichma-bosqich yechimlar
+- Astronomiya bloki: sayyorani tanlash, kamera o‘tishlari, ma’lumotlar
+- Umumiy qidiruv (Ctrl/Cmd + K), animatsiyalarni to‘xtatish tugmasi, `prefers-reduced-motion`
+
+## Keyingi bosqichlar (hali yo‘q)
+
+- Rasmiy darslik matnlari va PDF fayllar (repozitoriylar hozircha bo‘sh)
+- Server (backend), ro‘yxatdan o‘tish va shaxsiy kabinet — hozir “Kirish” faqat ma’lumot sahifasi, jarayon esa brauzerda saqlanadi
+- Admin panel orqali kontent kiritish
+- “To‘lqin harakati” va “Prujinali tebranish” simulyatsiyalari
+- Rus va ingliz tillari (`src/i18n/` tuzilmasi tayyor)
+- Videodarslar

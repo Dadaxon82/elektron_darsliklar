@@ -1,0 +1,38 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import type { Textbook } from '../data/types'
+import { bookPath, subjectName } from '../services/content'
+import { Book3D } from './BookCover'
+
+export function TextbookCard({ book }: { book: Textbook }) {
+  const [hover, setHover] = useState(false)
+  return (
+    <Link
+      to={bookPath(book)}
+      className="group block rounded-[28px] p-1.5 outline-none sm:p-4"
+      onPointerEnter={() => setHover(true)}
+      onPointerLeave={() => setHover(false)}
+      onFocus={() => setHover(true)}
+      onBlur={() => setHover(false)}
+      aria-label={`${book.grade}-sinf ${book.title} darsligini ochish`}
+    >
+      <div className="relative rounded-[24px] bg-surface px-[14%] pb-4 pt-7 sm:pb-6 sm:pt-10 transition-colors duration-500 group-hover:bg-[#f1f2f5]">
+        <Book3D book={book} hovered={hover} />
+        <span
+          className="absolute bottom-4 right-4 inline-flex h-9 items-center rounded-full bg-ink px-4 text-[14px] font-medium text-white"
+          style={{ opacity: hover ? 1 : 0, transform: `translateY(${hover ? 0 : 6}px)`, transition: 'all 350ms cubic-bezier(.22,1,.36,1)' }}
+        >
+          Ochish →
+        </span>
+      </div>
+      <div className="mt-5 px-1">
+        <div>
+          <p className="text-[16px] font-[450] sm:text-[20px] tracking-[-0.02em] text-ink">
+            {book.grade}-sinf — {subjectName[book.subject]}
+          </p>
+          <p className="mt-1 text-[13px] text-ink-2 sm:text-[15px]">{book.tagline}</p>
+        </div>
+      </div>
+    </Link>
+  )
+}
