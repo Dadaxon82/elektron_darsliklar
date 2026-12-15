@@ -25,8 +25,7 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-[2px]">
-      <nav className="container-x flex h-[64px] items-center justify-between gap-2 sm:gap-4 lg:h-[72px]" aria-label={t('Asosiy navigatsiya')}>
-        <Logo className="shrink-0" />
+      <nav className="container-x flex h-[64px] items-center justify-end gap-2 sm:gap-4 lg:h-[72px]" aria-label={t('Asosiy navigatsiya')}>
 
         <div className="flex items-center gap-0.5 xs:gap-1.5 sm:gap-2">
           <button type="button" onClick={onSearch} aria-label={t('Qidirish')} className="flex h-10 w-10 items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-surface hover:text-ink">
