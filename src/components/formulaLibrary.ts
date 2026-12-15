@@ -1,28 +1,33 @@
 // Formulas and diagrams for the hero background. Every formula is a correct school-curriculum
-// relation (mechanics → astronomy). They are drawn on a canvas as plain Unicode text, which is
-// far cheaper than live KaTeX nodes, so many of them can move at 60 fps.
+// relation (mechanics → astronomy), written in TeX. `npm run formulas` typesets them once with
+// MathJax into self-contained SVG (src/components/formulaSvg.generated.ts), which the hero draws
+// on a canvas: real typeset maths at the cost of a plain image.
 
 export const formulas: string[] = [
   // mechanics
-  'F = ma', 'v = v₀ + at', 's = v₀t + at²/2', 'Eₖ = mv²/2', 'Eₚ = mgh', 'p = mv', 'F = G·m₁m₂/r²', 'a = v²/r',
-  'T = 2π√(l/g)', 'p = F/S', 'T = 2π√(m/k)', 'F = −kx', 'A = Fs·cos α', 'N = A/t', 'ρ = m/V', 'Fₐ = ρgV',
-  'p = ρgh', 'v = s/t', 'FΔt = Δp', 'M = Fd',
+  'F = ma', 'v = v_0 + at', 's = v_0t + \\dfrac{at^2}{2}', 'E_k = \\dfrac{mv^2}{2}', 'E_p = mgh', 'p = mv',
+  'F = G\\dfrac{m_1m_2}{r^2}', 'a = \\dfrac{v^2}{r}', 'T = 2\\pi\\sqrt{\\dfrac{l}{g}}', 'P = \\dfrac{F}{S}',
+  'T = 2\\pi\\sqrt{\\dfrac{m}{k}}', 'F = -kx', 'A = Fs\\cos\\alpha', 'N = \\dfrac{A}{t}', '\\rho = \\dfrac{m}{V}',
+  'F_A = \\rho gV', 'p = \\rho gh', 'v = \\dfrac{s}{t}', 'F\\Delta t = \\Delta p', 'M = Fd',
   // electricity and magnetism
-  'U = IR', 'P = UI', 'Q = I²Rt', 'F = k·q₁q₂/r²', 'E = F/q', 'C = q/U', 'Φ = BS·cos α', 'ε = −ΔΦ/Δt',
-  'W = CU²/2', 'F = qvB·sin α', 'R = ρl/S', 'I = q/t', 'F = BIl·sin α', 'T = 2π√(LC)', 'W = LI²/2',
+  'U = IR', 'P = UI', 'Q = I^2Rt', 'F = k\\dfrac{q_1q_2}{r^2}', 'E = \\dfrac{F}{q}', 'C = \\dfrac{q}{U}',
+  '\\Phi = BS\\cos\\alpha', '\\varepsilon = -\\dfrac{\\Delta\\Phi}{\\Delta t}', 'W = \\dfrac{CU^2}{2}', 'F = qvB\\sin\\alpha',
+  'R = \\rho\\dfrac{l}{S}', 'I = \\dfrac{q}{t}', 'F = BIl\\sin\\alpha', 'T = 2\\pi\\sqrt{LC}', 'W = \\dfrac{LI^2}{2}',
   // thermodynamics
-  'pV = νRT', 'Q = cmΔT', 'Q = λm', 'Q = rm', 'ΔU = Q − A', 'η = A/Q₁', 'η = 1 − T₂/T₁', 'E = 3kT/2', 'Q = qm',
+  'pV = \\nu RT', 'Q = cm\\Delta T', 'Q = \\lambda m', 'Q = rm', '\\Delta U = Q - A', '\\eta = \\dfrac{A}{Q_1}',
+  '\\eta = 1 - \\dfrac{T_2}{T_1}', 'E = \\tfrac{3}{2}kT', 'Q = qm',
   // waves and optics
-  'v = λν', 'ν = 1/T', 'ω = 2πν', 'n = c/v', 'n₁ sin θ₁ = n₂ sin θ₂', '1/F = 1/d + 1/f', 'D = 1/F',
-  'x = A cos(ωt + φ₀)', 'd sin θ = kλ',
+  'v = \\lambda\\nu', '\\nu = \\dfrac{1}{T}', '\\omega = 2\\pi\\nu', 'n = \\dfrac{c}{v}', 'n_1\\sin\\theta_1 = n_2\\sin\\theta_2',
+  '\\dfrac{1}{F} = \\dfrac{1}{d} + \\dfrac{1}{f}', 'D = \\dfrac{1}{F}', 'x = A\\cos(\\omega t + \\varphi_0)', 'd\\sin\\theta = k\\lambda',
   // modern physics
-  'E = mc²', 'E = hν', 'λ = h/p', 'E = hc/λ', 'Δx·Δp ≥ ħ/2', 'hν = A + mv²/2', 'N = N₀·2^(−t/T)',
+  'E = mc^2', 'E = h\\nu', '\\lambda = \\dfrac{h}{p}', 'E = \\dfrac{hc}{\\lambda}', '\\Delta x\\,\\Delta p \\ge \\dfrac{\\hbar}{2}',
+  'h\\nu = A + \\dfrac{mv^2}{2}', 'N = N_0\\,2^{-t/T}', 'E_n = -\\dfrac{13{,}6\\ \\text{eV}}{n^2}',
   // astronomy
-  'v = √(GM/r)', 'v₂ = √(2GM/r)', 'T² = 4π²a³/GM', 'g = GM/R²', 'L = 4πR²σT⁴', 'T₁²/T₂² = a₁³/a₂³',
-  'v = H₀r', 'λₘₐₓT = b',
+  'v = \\sqrt{\\dfrac{GM}{r}}', 'v_2 = \\sqrt{\\dfrac{2GM}{r}}', 'T^2 = \\dfrac{4\\pi^2a^3}{GM}', 'g = \\dfrac{GM}{R^2}',
+  'L = 4\\pi R^2\\sigma T^4', '\\dfrac{T_1^2}{T_2^2} = \\dfrac{a_1^3}{a_2^3}', 'v = H_0 r', '\\lambda_{\\max}T = b',
 ]
 
-export const symbols: string[] = ['π', 'λ', 'Ω', 'α', 'β', 'γ', 'Δ', 'Σ', '∫', '∞', 'μ', 'θ', 'φ', 'ω', 'ħ', '∇', 'ε', 'ν']
+export const symbols: string[] = ['\\pi', '\\lambda', '\\Omega', '\\alpha', '\\beta', '\\gamma', '\\Delta', '\\sum', '\\int', '\\infty', '\\mu', '\\theta', '\\varphi', '\\omega', '\\hbar', '\\vec F', '\\nabla']
 
 const s = (w: number, h: number, body: string) =>
   `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`

@@ -1,6 +1,8 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import { useMotionPref } from '../hooks/motion'
-import { diagrams, formulas, symbols } from './formulaLibrary'
+import { diagrams } from './formulaLibrary'
+
+type Svgs = typeof import('./formulaSvg.generated')
 
 /*
  * Hero background, drawn on one canvas. Physics formulas, symbols and small diagrams sit evenly
@@ -8,7 +10,8 @@ import { diagrams, formulas, symbols } from './formulaLibrary'
  * each one is pushed out into a ring around it and swirls along, each on its own spring, so they
  * move individually and fall back home when the cursor leaves. Behind the headline and buttons
  * ([data-protect] inside `protectRef`) they stay faint so the text stays readable.
- * Every item is rasterised once into a sprite; a frame is only drawImage calls.
+ * Formulas are typeset ahead of time (MathJax → SVG, see formulaLibrary.ts) and every item is
+ * rasterised once into a sprite, so a frame is only drawImage calls.
  */
 
 interface Item {
@@ -24,7 +27,6 @@ interface Item {
 
 const COLORS = ['--fx-graphite', '--fx-graphite', '--fx-blue', '--fx-cyan', '--fx-violet', '--fx-amber']
 const SIZE = [[12, 17], [17, 26], [30, 44]] as const
-const FONT = '"KaTeX_Main", "Times New Roman", Georgia, serif'
 const rnd = (a: number, b: number) => a + Math.random() * (b - a)
 const pick = <T,>(a: readonly T[]) => a[(Math.random() * a.length) | 0]
 const smooth = (a: number, b: number, x: number) => {
@@ -33,32 +35,27 @@ const smooth = (a: number, b: number, x: number) => {
 }
 
 /** Draws one formula, symbol or diagram into its own small canvas at device resolution. */
-function makeSprite(kind: 'tex' | 'sym' | 'svg', size: number, color: string, dpr: number, onReady: () => void) {
-  const c = document.createElement('canvas')
-  const ctx = c.getContext('2d')!
+function makeSprite(kind: 'tex' | 'sym' | 'svg', size: number, color: string, dpr: number, lib: Svgs, onReady: () => void) {
+  let svg: string, w: number, h: number
   if (kind === 'svg') {
-    const w = size * 3
-    c.width = c.height = Math.ceil(w * dpr)
-    const img = new Image()
-    img.onload = () => {
-      ctx.drawImage(img, 0, 0, c.width, c.height)
-      onReady()
-    }
-    const svg = pick(diagrams).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replaceAll('currentColor', color)
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
-    return { c, w, h: w }
+    svg = pick(diagrams).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')
+    w = h = size * 3
+  } else {
+    const [src, wEx, hEx] = pick(kind === 'sym' ? lib.symbolSvgs : lib.formulaSvgs)
+    const ex = size * 0.45 // MathJax sizes in ex; 1ex ≈ 0.45em
+    svg = src
+    w = wEx * ex
+    h = hEx * ex
   }
-  const text = kind === 'sym' ? pick(symbols) : pick(formulas)
-  const font = `italic ${size}px ${FONT}`
-  ctx.font = font
-  const w = Math.ceil(ctx.measureText(text).width + size * 0.4), h = Math.ceil(size * 1.5)
+  const c = document.createElement('canvas')
   c.width = Math.ceil(w * dpr)
   c.height = Math.ceil(h * dpr)
-  ctx.scale(dpr, dpr)
-  ctx.font = font
-  ctx.fillStyle = color
-  ctx.textBaseline = 'middle'
-  ctx.fillText(text, size * 0.2, h / 2)
+  const img = new Image()
+  img.onload = () => {
+    c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height)
+    onReady()
+  }
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replaceAll('currentColor', color))
   return { c, w, h }
 }
 
@@ -73,6 +70,7 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
     const dpr = Math.min(devicePixelRatio || 1, 2)
     let W = 0, H = 0, raf = 0, last = 0, time = 0, visible = true, built = 0, cancelled = false
     let items: Item[] = []
+    let lib: Svgs | null = null
     let rects: { l: number; t: number; r: number; b: number }[] = []
     const pointer = { x: 0, y: 0, on: 0, active: false }
     const mobile = () => W < 768
@@ -115,7 +113,7 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
         const [a, b] = SIZE[layer]
         const size = rnd(a, mobile() && layer === 2 ? 34 : b)
         const color = css.getPropertyValue(pick(COLORS)).trim() || '#888'
-        const sp = makeSprite(kind, size, color, dpr, () => !raf && draw())
+        const sp = makeSprite(kind, size, color, dpr, lib!, () => !raf && draw())
         const hx = ((cell % cols) + rnd(0.15, 0.85)) / cols, hy = (((cell / cols) | 0) + rnd(0.15, 0.85)) / rows
         const k = rnd(10, 26) * [0.8, 1, 1.25][layer]
         return {
@@ -174,7 +172,7 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
       H = s.height
       cv.width = Math.round(W * dpr)
       cv.height = Math.round(H * dpr)
-      if (!items.length || Math.abs(W - built) > 80) build()
+      if (lib && (!items.length || Math.abs(W - built) > 80)) build()
       measure()
       draw()
     }
@@ -205,7 +203,7 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
     const onLeave = () => (pointer.active = false)
     // theme or font change: redraw the sprites
     const rebuild = () => {
-      if (cancelled) return
+      if (cancelled || !lib) return
       build()
       draw()
     }
@@ -227,8 +225,11 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
     document.addEventListener('visibilitychange', start)
     resize()
     start()
-    // KaTeX's italic font gives the formulas a proper math look; redraw once it has loaded
-    document.fonts?.load(`italic 20px ${FONT}`).then(rebuild, () => {})
+    // the typeset formulas are a separate chunk, so they never delay the first paint
+    import('./formulaSvg.generated').then((m) => {
+      lib = m
+      rebuild()
+    })
     return () => {
       cancelled = true
       cancelAnimationFrame(raf)
