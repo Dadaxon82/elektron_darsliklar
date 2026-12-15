@@ -134,3 +134,11 @@
 /* Hero formula colours (theme-aware, decorative) */
 :root { --fx-graphite: #3b4150; --fx-blue: #3f63c9; --fx-cyan: #1f8fa6; --fx-violet: #7a5bc4; --fx-amber: #c4832a; }
 [data-theme="dark"] { --fx-graphite: #e8edf7; --fx-blue: #a9c4ff; --fx-cyan: #8fdcea; --fx-violet: #c7b5f5; --fx-amber: #e9c98a; }
+
+/* 3D Solar System labels, positioned from JS */
+.solar-label {
+  position: absolute; left: 0; top: 0; white-space: nowrap; pointer-events: none;
+  font-size: 12px; color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+  opacity: 0; transition: opacity 0.25s;
+}
+.solar-label[data-strong="1"] { font-size: 14px; font-weight: 500; color: #fff; }

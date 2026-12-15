@@ -1,7 +1,8 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef } from 'react'
+import { SolarExplorer } from './SolarExplorer'
 import type { Planet } from '../data/planets'
 import { getPlanets } from '../services/content'
-import { Controls, fmt, SimLayout, Slider, useCanvas } from './common'
+import { fmt, useCanvas } from './common'
 import { t } from '../i18n'
 
 interface Props {
@@ -137,10 +138,18 @@ export function PlanetFacts({ id }: { id: string }) {
     <div>
       <p className="text-[28px] font-[450] tracking-[-0.02em]">{p.name}</p>
       <p className="mt-2 text-[15px] leading-relaxed opacity-80">{p.fact}</p>
-      <dl className="mt-4 grid grid-cols-3 gap-2 text-[13px]">
-        <div><dt className="opacity-60">{t('Diametri')}</dt><dd className="mt-0.5 text-[16px] tabular-nums">{String(p.diameterKm).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} {t('km')}</dd></div>
-        <div><dt className="opacity-60">{t('Quyoshdan')}</dt><dd className="mt-0.5 text-[16px] tabular-nums">{fmt(p.distanceAU, 2)} {t('a.b.')}</dd></div>
-        <div><dt className="opacity-60">{t('Bir yili')}</dt><dd className="mt-0.5 text-[16px] tabular-nums">{period}</dd></div>
+      <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 text-[13px] sm:grid-cols-3">
+        {[
+          [t('Diametri'), `${String(p.diameterKm).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ${t('km')}`],
+          [t('Quyoshdan'), `${fmt(p.distanceAU, 2)} ${t('a.b.')}`],
+          [t('Bir yili'), period],
+          [t('Bir sutkasi'), `${Math.abs(p.dayHours) < 100 ? t('{n} soat', { n: fmt(Math.abs(p.dayHours), 1) }) : t('{n} kun', { n: fmt(Math.abs(p.dayHours) / 24, 0) })}${p.dayHours < 0 ? ` (${t('teskari')})` : ''}`],
+          [t('Erkin tushish tezlanishi'), `${fmt(p.gravity, 1)} ${t('m/s²')}`],
+          [t('O‘rtacha harorat'), `${p.tempC > 0 ? '+' : p.tempC < 0 ? '−' : ''}${Math.abs(p.tempC)} °C`],
+          [t('O‘q og‘ishi'), `${fmt(p.tiltDeg, 1)}°`],
+        ].map(([k, v]) => (
+          <div key={k}><dt className="opacity-60">{k}</dt><dd className="mt-0.5 text-[16px] tabular-nums">{v}</dd></div>
+        ))}
       </dl>
     </div>
   )
@@ -169,26 +178,7 @@ export function PlanetPicker({ selected, onSelect, dark = false }: { selected: s
   )
 }
 
-/** Lab version with speed control. */
+/** Lab version: the same interactive 3D model as on the home page. */
 export function SolarSim() {
-  const [sel, setSel] = useState<string | null>(null)
-  const [speed, setSpeed] = useState(30)
-  const [running, setRunning] = useState(true)
-  const [rk, setRk] = useState(0)
-  return (
-    <SimLayout
-      stage={<SolarSystemCanvas selected={sel} onSelect={setSel} speed={running ? speed : 0} running={running} resetKey={rk} />}
-      side={
-        <>
-          <PlanetPicker selected={sel} onSelect={setSel} />
-          <div className="min-h-[150px] rounded-2xl bg-white p-4">
-            {sel ? <PlanetFacts id={sel} /> : <p className="text-[15px] leading-relaxed text-ink-2">{t('Sayyora ma’lumotlarini ko‘rish uchun uni tanlang yoki modelda bosing.')}</p>}
-          </div>
-          <Slider label={t('Vaqt tezligi')} value={speed} min={1} max={400} step={1} unit={t('kun/s')} onChange={setSpeed} />
-          <Controls running={running} setRunning={setRunning} reset={() => { setRk((x) => x + 1); setSel(null); setRunning(true) }} />
-        </>
-      }
-      note={t('Diqqat: masofalar va sayyoralar o‘lchamlari masshtabda emas — aks holda ichki sayyoralar ko‘rinmay qolardi. Aylanish davrlarining nisbati esa haqiqiy qiymatlarga mos keladi. Orbitalar soddalashtirilib aylana shaklida chizilgan.')}
-    />
-  )
+  return <SolarExplorer />
 }
