@@ -123,7 +123,7 @@ export function LessonReader({ book, lesson }: { book: Textbook; lesson: Lesson 
   const line = dark ? 'border-white/10' : 'border-line'
 
   return (
-    <div ref={root} className={`min-h-screen transition-colors duration-500 ${dark ? 'reader-dark bg-[#0F1115] text-[#E8E9EC]' : 'bg-white text-ink'} ${fs ? 'overflow-y-auto' : ''}`}>
+    <div ref={root} className={`min-h-screen transition-colors duration-500 ${dark ? 'reader-dark palette-light bg-[#0F1115] text-[#E8E9EC]' : 'bg-white text-ink'} ${fs ? 'overflow-y-auto' : ''}`}>
       {/* reading progress */}
       <div className="sticky top-[64px] z-30 h-[2px] lg:top-[72px]" aria-hidden="true">
         <div className="h-full origin-left bg-[#356BFF]" style={{ transform: `scaleX(${progress})` }} />

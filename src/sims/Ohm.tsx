@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Tex } from '../components/FormulaRenderer'
-import { Controls, fmt, tfmt, Readout, SimLayout, Slider, useCanvas } from './common'
+import { Controls, fmt, tfmt, Readout, SimLayout, Slider, useCanvas, pal } from './common'
 import { t } from '../i18n'
 
 /** Simple DC circuit: source U, resistor R. Electron drift speed in the drawing ∝ I (illustrative). */
@@ -28,7 +28,7 @@ export function OhmSim() {
       return [x0, y1 - (d - 2 * a - b)]
     }
     // wires
-    ctx.strokeStyle = '#121316'
+    ctx.strokeStyle = pal.ink
     ctx.lineWidth = 1.6
     ctx.strokeRect(x0, y0, x1 - x0, y1 - y0)
     // battery on the left side
@@ -41,7 +41,7 @@ export function OhmSim() {
     ctx.lineWidth = 2.4; ctx.stroke()
     ctx.lineWidth = 1.6
     ctx.font = `500 ${Math.max(12, m * 0.035)}px "Google Sans Flex Variable", sans-serif`
-    ctx.fillStyle = '#121316'
+    ctx.fillStyle = pal.ink
     ctx.fillText(`U = ${fmt(U, 1)} V`, x0 + 26, by + 5)
     // resistor on the top side, colour warms with power
     const rx = (x0 + x1) / 2, rw = Math.min(140, (x1 - x0) * 0.4)
@@ -55,13 +55,13 @@ export function OhmSim() {
     for (let i = 0; i <= 8; i++) ctx.lineTo(rx - rw / 2 + (i * rw) / 8, y0 + (i === 0 || i === 8 ? 0 : i % 2 ? -11 : 11))
     ctx.lineTo(rx + rw / 2 + 4, y0)
     ctx.stroke()
-    ctx.fillStyle = '#121316'
+    ctx.fillStyle = pal.ink
     ctx.fillText(`R = ${fmt(R, 0)} Ω`, rx - 26, y0 - 24)
     // ammeter on the right side
     const ay = (y0 + y1) / 2
-    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#121316'; ctx.lineWidth = 1.6
+    ctx.fillStyle = pal.bg; ctx.strokeStyle = pal.ink; ctx.lineWidth = 1.6
     ctx.beginPath(); ctx.arc(x1, ay, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke()
-    ctx.fillStyle = '#121316'
+    ctx.fillStyle = pal.ink
     ctx.textAlign = 'center'
     ctx.fillText('A', x1, ay + 5)
     ctx.textAlign = 'left'

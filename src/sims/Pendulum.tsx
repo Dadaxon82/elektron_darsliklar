@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Tex } from '../components/FormulaRenderer'
-import { Controls, fmt, tfmt, Readout, SimLayout, Slider, useCanvas } from './common'
+import { Controls, fmt, tfmt, Readout, SimLayout, Slider, useCanvas, pal } from './common'
 import { t } from '../i18n'
 
 const deg = Math.PI / 180
@@ -58,25 +58,25 @@ export function PendulumSim() {
     const bx = px + Math.sin(st.th) * len
     const by = py + Math.cos(st.th) * len
     // ceiling
-    ctx.strokeStyle = '#121316'
+    ctx.strokeStyle = pal.ink
     ctx.lineWidth = 1.5
     ctx.beginPath(); ctx.moveTo(px - 60, py); ctx.lineTo(px + 60, py); ctx.stroke()
     // swing arc + vertical
-    ctx.setLineDash([3, 5]); ctx.strokeStyle = '#C9CBD1'
+    ctx.setLineDash([3, 5]); ctx.strokeStyle = pal.faint
     ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, py + len + 30); ctx.stroke()
     ctx.beginPath(); ctx.arc(px, py, len, Math.PI / 2 - a0 * deg, Math.PI / 2 + a0 * deg); ctx.stroke()
     ctx.setLineDash([])
     // string
-    ctx.strokeStyle = '#121316'; ctx.lineWidth = 1.2
+    ctx.strokeStyle = pal.ink; ctx.lineWidth = 1.2
     ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(bx, by); ctx.stroke()
     // bob (radius grows with mass — period does not)
     const r = 10 + m * 7
     ctx.fillStyle = '#356BFF'
     ctx.beginPath(); ctx.arc(bx, by, r, 0, Math.PI * 2); ctx.fill()
-    ctx.fillStyle = '#121316'
+    ctx.fillStyle = pal.ink
     ctx.beginPath(); ctx.arc(px, py, 3.5, 0, Math.PI * 2); ctx.fill()
     ctx.font = '13px "Google Sans Flex Variable", sans-serif'
-    ctx.fillStyle = '#80848C'
+    ctx.fillStyle = pal.ink3
     ctx.fillText(`t = ${fmt(st.t, 1)} s`, 16, h - 16)
   }, running)
 

@@ -120,7 +120,7 @@ export function SiteChapterAccordion({ chapter, base, accent, defaultOpen, filte
             {topics.map((tp) => (
               <li key={tp.n} className="pb-2">
                 <a href={base + tp.href} target="_blank" rel="noreferrer" className="group flex items-start gap-4 rounded-2xl px-3 py-3 transition-colors hover:bg-surface sm:px-4">
-                  <span className="mt-0.5 flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full px-1.5 text-[12px] font-medium tabular-nums text-white" style={{ background: accent }}>{tp.n}</span>
+                  <span className="mt-0.5 flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full px-1.5 text-[12px] font-medium tabular-nums text-[#fff]" style={{ background: accent }}>{tp.n}</span>
                   <span className="flex-1">
                     <span className="block text-[16px] text-ink sm:text-[17px]">{tp.title}</span>
                     {tp.desc && <span className="mt-1 block text-[14px] leading-snug text-ink-2">{tp.desc}</span>}

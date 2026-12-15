@@ -14,7 +14,7 @@ export function AstronomyShowcase() {
     <section className="py-8 sm:py-16" aria-labelledby="astro-title">
       <div className="mx-auto w-full max-w-[1600px] px-3 sm:px-5 lg:px-8">
         <Reveal y={40}>
-          <div className="relative overflow-hidden rounded-[32px] bg-[#0B1330] text-white sm:rounded-[40px]">
+          <div className="palette-light relative overflow-hidden rounded-[32px] bg-[#0B1330] text-white sm:rounded-[40px]">
             <div className="relative z-10 grid gap-8 px-6 pt-12 sm:px-12 sm:pt-16 lg:grid-cols-[1fr_auto] lg:items-end lg:px-16 lg:pt-20">
               <div>
                 <p className="mb-4 text-[13px] font-medium uppercase tracking-[0.14em] text-white/50">{t('11-sinf Astronomiya')}</p>

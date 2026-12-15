@@ -71,7 +71,7 @@ export function QuizEngine({ questions, resultKey, timerMinutes = 0, dark = fals
             return (
               <li key={q.id} className={`rounded-[24px] border ${border} p-5 sm:p-6`}>
                 <p className="flex gap-3 text-[17px]">
-                  <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white ${ok ? 'bg-[#34A853]' : 'bg-[#FF4949]'}`}>
+                  <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[#fff] ${ok ? 'bg-[#34A853]' : 'bg-[#FF4949]'}`}>
                     {ok ? <Check size={14} /> : <X size={14} />}
                   </span>
                   <span><RichText text={q.q} /></span>
@@ -139,7 +139,7 @@ export function QuizEngine({ questions, resultKey, timerMinutes = 0, dark = fals
               onClick={() => setCur(i)}
               aria-label={t('{n}-savol', { n: i + 1 })}
               aria-current={i === cur}
-              className={`h-9 w-9 rounded-full text-[14px] transition-colors ${i === cur ? (dark ? 'bg-white text-ink' : 'bg-ink text-white') : answers[i] !== null ? (dark ? 'bg-white/15' : 'bg-[#E4EAFF] text-ink') : `border ${border}`}`}
+              className={`h-9 w-9 rounded-full text-[14px] transition-colors ${i === cur ? (dark ? 'bg-white text-ink' : 'bg-ink text-white') : answers[i] !== null ? (dark ? 'bg-white/15' : 'bg-accent-soft text-ink') : `border ${border}`}`}
             >
               {i + 1}
             </button>

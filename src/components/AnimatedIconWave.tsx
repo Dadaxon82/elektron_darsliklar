@@ -56,8 +56,11 @@ export function AnimatedIconWave() {
         const n = nodes.current[i]
         if (!n) continue
         const x = ((((i * S - offset) % L) + L) % L) - S
-        const y = A + 52 + A * Math.sin(k * x + t)
-        const s = hoverRef.current === i ? 1.12 : 1
+        // shared wave + each icon's own slow float and depth breathing
+        const own = t * 0.8 + i * 1.7
+        const hov = hoverRef.current === i
+        const y = A + 52 + A * Math.sin(k * x + t) + D * 0.05 * Math.sin(own) - (hov ? D * 0.06 : 0)
+        const s = hov ? 1.1 : 0.97 + 0.03 * Math.sin(own * 0.7)
         n.style.width = n.style.height = `${D}px`
         n.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`
       }
@@ -119,9 +122,9 @@ export function AnimatedIconWave() {
             style={{
               width: 116,
               height: 116,
-              background: active ? `color-mix(in srgb, ${color} 9%, #fff)` : '#F3F4F6',
-              borderColor: active ? `color-mix(in srgb, ${color} 45%, #fff)` : '#E9EAEE',
-              color: active ? color : '#121316',
+              background: active ? `color-mix(in srgb, ${color} 10%, var(--color-white))` : 'var(--color-surface)',
+              borderColor: active ? `color-mix(in srgb, ${color} 45%, var(--color-white))` : 'var(--color-line)',
+              color: active ? color : 'var(--color-ink)',
               transition: 'background-color 300ms cubic-bezier(.22,1,.36,1), border-color 300ms cubic-bezier(.22,1,.36,1), color 300ms cubic-bezier(.22,1,.36,1), transform 350ms cubic-bezier(.22,1,.36,1)',
             }}
           >
