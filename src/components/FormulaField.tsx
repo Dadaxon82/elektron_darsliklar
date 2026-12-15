@@ -5,8 +5,9 @@ import { diagrams, formulas, symbols } from './formulaLibrary'
 
 /*
  * Hero background: physics formulas, symbols and small diagrams on three depth layers.
- * Every item moves on its own (drift, orbit or approach), is pushed away locally by the
- * pointer through a damped spring, and fades out smoothly before it can reach the text
+ * Every item moves on its own (drift, orbit or approach). When the pointer moves, the field's
+ * centre trails it, so the formulas follow behind the cursor (orbiting items circle it), each
+ * through a damped spring with a depth-dependent strength. Items fade out before reaching the text
  * marked with [data-protect] inside `protectRef`. Items are DOM nodes rendered once with
  * KaTeX; each frame only writes transform/opacity, so there is no React work per frame.
  */
@@ -22,9 +23,8 @@ interface Item {
   oa: number; ow: number; orx: number; ory: number // orbit angle, angular speed, radii
   scale: number; grow: number
   rot: number; spin: number
-  ox: number; oy: number; ovx: number; ovy: number // pointer offset and its velocity
+  ox: number; oy: number; ovx: number; ovy: number // follow offset and its velocity
   push: number // per-item response strength
-  pOp: number // pointer opacity (smoothed)
   age: number; life: number
   base: number // base opacity
   phase: number
@@ -43,9 +43,10 @@ const smooth = (a: number, b: number, x: number) => {
 }
 const rnd = (a: number, b: number) => a + Math.random() * (b - a)
 const pick = <T,>(a: T[]) => a[(Math.random() * a.length) | 0]
+const FOLLOW = [0.45, 0.7, 0.95] // how strongly each depth layer follows the pointer
 
 function countFor(w: number) {
-  return w >= 1536 ? 50 : w >= 1280 ? 42 : w >= 1024 ? 34 : w >= 768 ? 24 : w >= 400 ? 14 : 11
+  return w >= 1536 ? 100 : w >= 1280 ? 84 : w >= 1024 ? 68 : w >= 768 ? 48 : w >= 400 ? 28 : 22
 }
 
 export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement | null> }) {
@@ -60,12 +61,14 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
     let items: Item[] = []
     const mobile = () => W < 768
     const pointer = { x: 0, y: 0, tx: 0, ty: 0, on: 0, active: false }
+    const centre = { x: 0, y: 0 }
 
     // protected rectangles, relative to the section; measured on layout changes only
     const measure = () => {
       const s = section.getBoundingClientRect()
       W = s.width
       H = s.height
+      if (!centre.x) (centre.x = W / 2), (centre.y = H / 2)
       rects = []
       protectRef.current?.querySelectorAll<HTMLElement>('[data-protect]').forEach((el) => {
         let rs: DOMRect[]
@@ -150,7 +153,7 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
         el.style.cssText = `position:absolute;left:0;top:0;white-space:nowrap;font-size:${size}px;color:${pick(COLORS)};will-change:transform,opacity;opacity:0;${layer === 2 ? 'filter:blur(1.2px);' : layer === 0 ? 'filter:blur(0.4px);' : ''}`
         if (kind === 'svg') el.firstElementChild!.setAttribute('style', `width:${size * 3}px;height:auto`)
         box.appendChild(el)
-        const it = { el, layer, w: 0, h: 0, ox: 0, oy: 0, ovx: 0, ovy: 0, pOp: 1, push: rnd(0.7, 1.3), base: [rnd(0.14, 0.2), rnd(0.24, 0.36), rnd(0.13, 0.2)][layer] } as unknown as Item // rest is set by spawn()
+        const it = { el, layer, w: 0, h: 0, ox: 0, oy: 0, ovx: 0, ovy: 0, push: rnd(0.7, 1.3), base: [rnd(0.14, 0.2), rnd(0.24, 0.36), rnd(0.13, 0.2)][layer] } as unknown as Item // rest is set by spawn()
         items.push(it)
       }
       for (const it of items) {
@@ -164,7 +167,11 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
       pointer.x += (pointer.tx - pointer.x) * (1 - Math.exp(-dt * 14))
       pointer.y += (pointer.ty - pointer.y) * (1 - Math.exp(-dt * 14))
       pointer.on += ((pointer.active ? 1 : 0) - pointer.on) * (1 - Math.exp(-dt * 6))
-      const R = mobile() ? 110 : 170, cx = W / 2, cy = H / 2
+      // the field's centre trails the pointer; without a pointer it returns to the middle
+      const ease = 1 - Math.exp(-dt * 2.2)
+      centre.x += (W / 2 + (pointer.x - W / 2) * pointer.on - centre.x) * ease
+      centre.y += (H / 2 + (pointer.y - H / 2) * pointer.on - centre.y) * ease
+      const cx = centre.x, cy = centre.y
       for (const it of items) {
         it.age += dt
         if (it.mode === 'orbit') {
@@ -190,19 +197,14 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
           }
         const sp = Math.hypot(it.vx, it.vy)
         if (sp > 24) (it.vx *= 24 / sp), (it.vy *= 24 / sp)
-        // local pointer repulsion with a damped spring back to the natural path
-        const px = it.x + it.ox - pointer.x, py = it.y + it.oy - pointer.y
-        const d = Math.hypot(px, py) || 1
-        const infl = (1 - smooth(0, R, d)) * pointer.on
-        const f = infl * infl * 2600 * it.push
-        it.ovx += (f * (px / d) - 9 * it.ox - 5.5 * it.ovx) * dt
-        it.ovy += (f * (py / d) - 9 * it.oy - 5.5 * it.ovy) * dt
+        // follow the moving centre through a damped spring (front layers follow more); orbiting
+        // items already circle the centre, so they need no extra offset
+        const k = it.mode === 'orbit' ? 0 : FOLLOW[it.layer] * it.push
+        const tx = (cx - W / 2) * k, ty = (cy - H / 2) * k
+        it.ovx += (9 * (tx - it.ox) - 5.5 * it.ovx) * dt
+        it.ovy += (9 * (ty - it.oy) - 5.5 * it.ovy) * dt
         it.ox += it.ovx * dt
         it.oy += it.ovy * dt
-        const m = Math.hypot(it.ox, it.oy)
-        if (m > 120) (it.ox *= 120 / m), (it.oy *= 120 / m)
-        const target = 1 - (1 - smooth(35, 150, d)) * pointer.on
-        it.pOp += (target - it.pOp) * (1 - Math.exp(-dt * (target < it.pOp ? 9 : 2.4)))
         const out = it.x < -W * 0.08 || it.x > W * 1.08 || it.y < -H * 0.1 || it.y > H * 1.1
         if (it.age > it.life || out) spawn(it)
       }
@@ -216,7 +218,7 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
         const [hx, hy] = halfExtents(it, it.scale, rot)
         const prot = smooth(p, p + f, clearance(x, y, hx, hy))
         const life = smooth(0, 2.5, it.age) * smooth(0, 2.5, it.life - it.age)
-        const op = it.base * prot * it.pOp * life
+        const op = it.base * prot * life
         it.el.style.opacity = op < 0.01 ? '0' : op.toFixed(3)
         it.el.style.transform = `translate3d(${(x - it.w / 2).toFixed(1)}px,${(y - it.h / 2).toFixed(1)}px,0) rotate(${rot.toFixed(3)}rad) scale(${it.scale.toFixed(3)})`
       }
