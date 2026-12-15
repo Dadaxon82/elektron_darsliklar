@@ -5,10 +5,10 @@ import { diagrams } from './formulaLibrary'
 type Svgs = typeof import('./formulaSvg.generated')
 
 /*
- * Hero background, drawn on one canvas. Physics formulas, symbols and small diagrams sit evenly
- * over the hero on three depth layers and drift gently around their own home. Near the cursor
- * each one is pushed out into a ring around it and swirls along, each on its own spring, so they
- * move individually and fall back home when the cursor leaves. Behind the headline and buttons
+ * Hero background, drawn on one canvas. Physics formulas, symbols and small diagrams on three
+ * depth layers all stream towards one centre: the middle of the hero, or the cursor as soon as it
+ * is on the page, so they follow it wherever it goes. Each has its own speed and curve; when it
+ * reaches the centre it fades out and comes back in from an edge. Behind the headline and buttons
  * ([data-protect] inside `protectRef`) they stay faint so the text stays readable.
  * Formulas are typeset ahead of time (MathJax → SVG, see formulaLibrary.ts) and every item is
  * rasterised once into a sprite, so a frame is only drawImage calls.
@@ -18,10 +18,9 @@ interface Item {
   sprite: HTMLCanvasElement
   w: number; h: number // css px
   layer: 0 | 1 | 2
-  hx: number; hy: number // home (fraction of the hero)
   x: number; y: number; vx: number; vy: number
-  k: number; c: number // spring stiffness and damping, per item
-  dr: number; ws: number; ph: number // idle drift radius, speed, phase
+  speed: number; swirl: number; ph: number // own speed (px/s), sideways curve, wobble phase
+  a: number; dying: boolean // fade in/out
   base: number // opacity
 }
 
@@ -72,7 +71,8 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
     let items: Item[] = []
     let lib: Svgs | null = null
     let rects: { l: number; t: number; r: number; b: number }[] = []
-    const pointer = { x: 0, y: 0, on: 0, active: false }
+    const pointer = { x: 0, y: 0, active: false }
+    const centre = { x: 0, y: 0 }
     const mobile = () => W < 768
 
     const measure = () => {
@@ -99,7 +99,7 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
       return m
     }
 
-    // evenly spread homes: a jittered grid with one item per cell
+    // first positions spread evenly: a jittered grid with one item per cell
     const build = () => {
       built = W
       const css = getComputedStyle(document.documentElement)
@@ -114,42 +114,46 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
         const size = rnd(a, mobile() && layer === 2 ? 34 : b)
         const color = css.getPropertyValue(pick(COLORS)).trim() || '#888'
         const sp = makeSprite(kind, size, color, dpr, lib!, () => !raf && draw())
-        const hx = ((cell % cols) + rnd(0.15, 0.85)) / cols, hy = (((cell / cols) | 0) + rnd(0.15, 0.85)) / rows
-        const k = rnd(10, 26) * [0.8, 1, 1.25][layer]
+        const x = (((cell % cols) + rnd(0.1, 0.9)) / cols) * W, y = ((((cell / cols) | 0) + rnd(0.1, 0.9)) / rows) * H
+        const [s0, s1] = [[45, 75], [70, 120], [110, 170]][layer]
         return {
-          sprite: sp.c, w: sp.w, h: sp.h, layer, hx, hy, x: hx * W, y: hy * H, vx: 0, vy: 0,
-          k, c: 2 * Math.sqrt(k) * rnd(0.55, 0.8), dr: rnd(6, 18) * (layer + 1) * 0.6,
-          ws: rnd(0.15, 0.4) * (Math.random() < 0.5 ? -1 : 1), ph: rnd(0, 6.28),
+          sprite: sp.c, w: sp.w, h: sp.h, layer, x, y, vx: 0, vy: 0, a: 1, dying: false,
+          speed: rnd(s0, s1) * (mobile() ? 0.7 : 1), swirl: (Math.random() < 0.5 ? -1 : 1) * rnd(0.08, 0.45), ph: rnd(0, 6.28),
           base: [rnd(0.22, 0.32), rnd(0.32, 0.48), rnd(0.18, 0.26)][layer],
         }
       })
     }
 
+    // back in from a random edge of the hero
+    const respawn = (it: Item) => {
+      const side = (Math.random() * 4) | 0, m = 30
+      it.x = side === 0 ? -m : side === 1 ? W + m : rnd(0, W)
+      it.y = side === 2 ? -m : side === 3 ? H + m : rnd(0, H)
+      it.vx = it.vy = 0
+      it.a = 0
+      it.dying = false
+    }
+
     const step = (dt: number) => {
       time += dt
-      pointer.on += ((pointer.active ? 1 : 0) - pointer.on) * (1 - Math.exp(-dt * 5))
-      const R = mobile() ? 170 : 260, ring = mobile() ? 80 : 130
+      // the cursor is the centre as soon as it is on the page; otherwise the middle of the hero
+      const tx = pointer.active ? pointer.x : W / 2, ty = pointer.active ? pointer.y : H / 2
+      const e = 1 - Math.exp(-dt * 12)
+      centre.x += (tx - centre.x) * e
+      centre.y += (ty - centre.y) * e
+      const turn = 1 - Math.exp(-dt * 3)
       for (const it of items) {
-        // idle: a slow loop around home, each with its own speed and phase
-        let tx = it.hx * W + Math.cos(time * it.ws + it.ph) * it.dr
-        let ty = it.hy * H + Math.sin(time * it.ws * 0.8 + it.ph) * it.dr
-        if (pointer.on > 0.01) {
-          const dx = tx - pointer.x, dy = ty - pointer.y
-          const d = Math.hypot(dx, dy) || 1
-          const infl = (1 - smooth(0, R, d)) * pointer.on * [0.7, 0.9, 1.1][it.layer]
-          if (infl > 0) {
-            // pushed out to a ring around the cursor, swirling along it
-            const a = Math.atan2(dy, dx) + infl * 0.9 * Math.sign(it.ws)
-            const nd = d + (Math.max(ring, d) - d) * infl + infl * 40
-            const m = Math.min(1, infl * 1.4)
-            tx += (pointer.x + Math.cos(a) * nd - tx) * m
-            ty += (pointer.y + Math.sin(a) * nd - ty) * m
-          }
-        }
-        it.vx += (it.k * (tx - it.x) - it.c * it.vx) * dt
-        it.vy += (it.k * (ty - it.y) - it.c * it.vy) * dt
+        const dx = centre.x - it.x, dy = centre.y - it.y
+        const d = Math.hypot(dx, dy) || 1
+        const ux = dx / d, uy = dy / d, sw = it.swirl + Math.sin(time * 0.7 + it.ph) * 0.15
+        // each heads for the centre on its own curve and at its own speed
+        it.vx += ((ux - uy * sw) * it.speed - it.vx) * turn
+        it.vy += ((uy + ux * sw) * it.speed - it.vy) * turn
         it.x += it.vx * dt
         it.y += it.vy * dt
+        if (d < 24 + it.w * 0.3) it.dying = true
+        it.a = it.dying ? it.a - dt * 3 : Math.min(1, it.a + dt * 1.5)
+        if (it.dying && it.a <= 0) respawn(it)
       }
     }
 
@@ -159,7 +163,7 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
       for (const it of items) {
         // behind protected text: faint (35 %), never hidden
         const prot = 0.35 + 0.65 * smooth(pad, pad + fade, clearance(it.x, it.y, it.w / 2, it.h / 2))
-        ctx.globalAlpha = it.base * prot
+        ctx.globalAlpha = it.base * prot * Math.max(0, it.a)
         // no rotation and whole device pixels: a plain blit, which stays fast even without a GPU
         ctx.drawImage(it.sprite, Math.round((it.x - it.w / 2) * dpr), Math.round((it.y - it.h / 2) * dpr))
       }
@@ -170,6 +174,7 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
       const s = section.getBoundingClientRect()
       W = s.width
       H = s.height
+      if (!centre.x) (centre.x = W / 2), (centre.y = H / 2)
       cv.width = Math.round(W * dpr)
       cv.height = Math.round(H * dpr)
       if (lib && (!items.length || Math.abs(W - built) > 80)) build()
