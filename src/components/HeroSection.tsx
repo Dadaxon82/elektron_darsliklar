@@ -1,8 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react'
-import { Pause, Play } from 'lucide-react'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { useMotionPref } from '../hooks/motion'
 import { t } from '../i18n'
 import { LogoMark } from './Logo'
 import { ErrorBoundary } from './ErrorBoundary'
@@ -13,7 +11,6 @@ import { useStartReading } from './useStartReading'
 export function HeroSection() {
   const reduce = useReducedMotion()
   const start = useStartReading()
-  const { paused, toggle } = useMotionPref()
   const content = useRef<HTMLDivElement>(null)
   const rise = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: 24 },
@@ -49,15 +46,6 @@ export function HeroSection() {
         </motion.div>
         </div>
       </div>
-      <button
-        type="button"
-        onClick={toggle}
-        aria-label={paused ? t('Animatsiyalarni yoqish') : t('Animatsiyalarni to‘xtatish')}
-        title={paused ? t('Animatsiyalarni yoqish') : t('Animatsiyalarni to‘xtatish')}
-        className="absolute bottom-5 right-5 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/80 text-ink-2 transition-colors hover:text-ink sm:bottom-8 sm:right-8"
-      >
-        {paused ? <Play size={15} strokeWidth={1.8} /> : <Pause size={15} strokeWidth={1.8} />}
-      </button>
     </section>
   )
 }

@@ -1,210 +1,193 @@
-import katex from 'katex'
 import { useEffect, useRef, type RefObject } from 'react'
 import { useMotionPref } from '../hooks/motion'
 import { diagrams, formulas, symbols } from './formulaLibrary'
 
 /*
- * Hero background: physics formulas, symbols and small diagrams on three depth layers.
- * Every item travels on its own curved path towards a centre: the cursor while it is over the
- * page, otherwise the middle of the hero. Items fade out as they arrive and are reborn at the
- * edges. Behind the text
- * marked with [data-protect] inside `protectRef` they stay faint, so it remains readable. Items are DOM nodes rendered once with
- * KaTeX; each frame only writes transform/opacity, so there is no React work per frame.
+ * Hero background, drawn on one canvas. Physics formulas, symbols and small diagrams sit evenly
+ * over the hero on three depth layers and drift gently around their own home. Near the cursor
+ * each one is pushed out into a ring around it and swirls along, each on its own spring, so they
+ * move individually and fall back home when the cursor leaves. Behind the headline and buttons
+ * ([data-protect] inside `protectRef`) they stay faint so the text stays readable.
+ * Every item is rasterised once into a sprite; a frame is only drawImage calls.
  */
 
 interface Item {
-  el: HTMLElement
-  w: number; h: number // unscaled size
+  sprite: HTMLCanvasElement
+  w: number; h: number // css px
   layer: 0 | 1 | 2
-  x: number; y: number // position (centre of the item)
-  vx: number; vy: number
-  speed: number; swirl: number // own speed and sideways curve, so every path differs
-  scale: number
-  rot: number; spin: number
-  age: number; life: number
-  base: number // base opacity
-  phase: number
+  hx: number; hy: number // home (fraction of the hero)
+  x: number; y: number; vx: number; vy: number
+  k: number; c: number // spring stiffness and damping, per item
+  dr: number; ws: number; ph: number // idle drift radius, speed, phase
+  base: number // opacity
 }
 
-const COLORS = ['var(--fx-graphite)', 'var(--fx-graphite)', 'var(--fx-blue)', 'var(--fx-cyan)', 'var(--fx-violet)', 'var(--fx-amber)']
-const htmlCache = new Map<string, string>()
-const tex = (t: string) => {
-  let h = htmlCache.get(t)
-  if (!h) htmlCache.set(t, (h = katex.renderToString(t, { throwOnError: false, strict: false })))
-  return h
-}
+const COLORS = ['--fx-graphite', '--fx-graphite', '--fx-blue', '--fx-cyan', '--fx-violet', '--fx-amber']
+const SIZE = [[12, 17], [17, 26], [30, 44]] as const
+const FONT = '"KaTeX_Main", "Times New Roman", Georgia, serif'
+const rnd = (a: number, b: number) => a + Math.random() * (b - a)
+const pick = <T,>(a: readonly T[]) => a[(Math.random() * a.length) | 0]
 const smooth = (a: number, b: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)))
   return t * t * (3 - 2 * t)
 }
-const rnd = (a: number, b: number) => a + Math.random() * (b - a)
-const pick = <T,>(a: T[]) => a[(Math.random() * a.length) | 0]
 
-function countFor(w: number) {
-  return w >= 1536 ? 100 : w >= 1280 ? 84 : w >= 1024 ? 68 : w >= 768 ? 48 : w >= 400 ? 28 : 22
+/** Draws one formula, symbol or diagram into its own small canvas at device resolution. */
+function makeSprite(kind: 'tex' | 'sym' | 'svg', size: number, color: string, dpr: number, onReady: () => void) {
+  const c = document.createElement('canvas')
+  const ctx = c.getContext('2d')!
+  if (kind === 'svg') {
+    const w = size * 3
+    c.width = c.height = Math.ceil(w * dpr)
+    const img = new Image()
+    img.onload = () => {
+      ctx.drawImage(img, 0, 0, c.width, c.height)
+      onReady()
+    }
+    const svg = pick(diagrams).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replaceAll('currentColor', color)
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
+    return { c, w, h: w }
+  }
+  const text = kind === 'sym' ? pick(symbols) : pick(formulas)
+  const font = `italic ${size}px ${FONT}`
+  ctx.font = font
+  const w = Math.ceil(ctx.measureText(text).width + size * 0.4), h = Math.ceil(size * 1.5)
+  c.width = Math.ceil(w * dpr)
+  c.height = Math.ceil(h * dpr)
+  ctx.scale(dpr, dpr)
+  ctx.font = font
+  ctx.fillStyle = color
+  ctx.textBaseline = 'middle'
+  ctx.fillText(text, size * 0.2, h / 2)
+  return { c, w, h }
 }
 
 export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement | null> }) {
-  const root = useRef<HTMLDivElement>(null)
+  const ref = useRef<HTMLCanvasElement>(null)
   const { paused } = useMotionPref()
 
   useEffect(() => {
-    const box = root.current!
-    const section = box.parentElement!
-    let W = 0, H = 0, raf = 0, last = 0, visible = true
-    let rects: DOMRect[] = []
+    const cv = ref.current!
+    const section = cv.parentElement!
+    const ctx = cv.getContext('2d')!
+    const dpr = Math.min(devicePixelRatio || 1, 2)
+    let W = 0, H = 0, raf = 0, last = 0, time = 0, visible = true, built = 0, cancelled = false
     let items: Item[] = []
+    let rects: { l: number; t: number; r: number; b: number }[] = []
+    const pointer = { x: 0, y: 0, on: 0, active: false }
     const mobile = () => W < 768
-    const pointer = { x: 0, y: 0, tx: 0, ty: 0, on: 0, active: false }
-    const centre = { x: 0, y: 0 }
 
-    // protected rectangles, relative to the section; measured on layout changes only
     const measure = () => {
       const s = section.getBoundingClientRect()
-      W = s.width
-      H = s.height
-      if (!centre.x) (centre.x = W / 2), (centre.y = H / 2)
       rects = []
       protectRef.current?.querySelectorAll<HTMLElement>('[data-protect]').forEach((el) => {
         let rs: DOMRect[]
         if (el.dataset.protect === 'text') {
-          const r = document.createRange()
-          r.selectNodeContents(el)
-          rs = [...r.getClientRects()]
+          const range = document.createRange()
+          range.selectNodeContents(el)
+          rs = [...range.getClientRects()]
         } else rs = [el.getBoundingClientRect()]
-        for (const r of rs) if (r.width && r.height) rects.push(new DOMRect(r.x - s.x, r.y - s.y, r.width, r.height))
+        for (const r of rs) if (r.width && r.height) rects.push({ l: r.left - s.left, t: r.top - s.top, r: r.right - s.left, b: r.bottom - s.top })
       })
     }
-    const pad = () => (mobile() ? 20 : 40)
-    const fade = () => (mobile() ? 70 : 150)
-
-    /** Distance from an item's rotated, scaled box to the nearest protected rect (0 = touching). */
-    const clearance = (cx: number, cy: number, hx: number, hy: number) => {
-      let d = Infinity
+    // distance from an item's box to the nearest protected rectangle (0 when overlapping)
+    const clearance = (x: number, y: number, hw: number, hh: number) => {
+      let m = Infinity
       for (const r of rects) {
-        const dx = Math.max(r.x - (cx + hx), cx - hx - (r.x + r.width), 0)
-        const dy = Math.max(r.y - (cy + hy), cy - hy - (r.y + r.height), 0)
-        d = Math.min(d, Math.hypot(dx, dy))
+        const dx = Math.max(r.l - (x + hw), x - hw - r.r, 0)
+        const dy = Math.max(r.t - (y + hh), y - hh - r.b, 0)
+        m = Math.min(m, Math.hypot(dx, dy))
       }
-      return d
-    }
-    const halfExtents = (it: Item, scale: number, rot: number) => {
-      const c = Math.abs(Math.cos(rot)), s = Math.abs(Math.sin(rot))
-      return [(scale * (it.w * c + it.h * s)) / 2, (scale * (it.w * s + it.h * c)) / 2] as const
+      return m
     }
 
-    // denser towards the edges, never inside the protected zone, little overlap
-    const place = (it: Item) => {
-      const cx = W / 2, cy = H / 2
-      for (let k = 0; k < 24; k++) {
-        const x = rnd(-0.02, 1.02) * W, y = rnd(0.02, 0.98) * H
-        const edge = Math.hypot((x - cx) / cx, (y - cy) / cy)
-        if (Math.random() > 0.25 + edge * 0.75) continue
-        const [hx, hy] = halfExtents(it, it.scale, it.rot)
-        if (clearance(x, y, hx, hy) < pad() + fade() * 0.6) continue
-        if (items.some((o) => o !== it && Math.abs(o.x - x) < (o.w + it.w) / 2 && Math.abs(o.y - y) < (o.h + it.h) / 2)) continue
-        it.x = x
-        it.y = y
-        return
-      }
-      it.x = Math.random() < 0.5 ? rnd(0, 0.12) * W : rnd(0.88, 1) * W
-      it.y = rnd(0.05, 0.95) * H
-    }
-
-    // first frame: spread over the whole hero; later: reborn near an edge, far from the centre
-    const spawn = (it: Item, first = false) => {
-      it.scale = 1
-      it.rot = rnd(-0.18, 0.18)
-      it.spin = rnd(-0.015, 0.015)
-      it.speed = [rnd(10, 18), rnd(18, 32), rnd(30, 46)][it.layer]
-      it.swirl = (Math.random() < 0.5 ? -1 : 1) * rnd(0.15, 0.6)
-      it.vx = it.vy = 0
-      it.life = rnd(16, 34)
-      it.age = first ? rnd(0, it.life * 0.6) : 0
-      it.phase = rnd(0, 6.28)
-      if (first) place(it)
-      else {
-        const side = (Math.random() * 4) | 0
-        it.x = side === 0 ? rnd(-0.04, 0.04) * W : side === 1 ? rnd(0.96, 1.04) * W : rnd(0, 1) * W
-        it.y = side === 2 ? rnd(-0.04, 0.04) * H : side === 3 ? rnd(0.96, 1.04) * H : rnd(0, 1) * H
-      }
-    }
-
+    // evenly spread homes: a jittered grid with one item per cell
     const build = () => {
-      box.textContent = ''
-      items = []
-      const n = countFor(W)
-      for (let i = 0; i < n; i++) {
+      built = W
+      const css = getComputedStyle(document.documentElement)
+      const n = Math.round(Math.min(110, Math.max(18, (W * H) / (mobile() ? 16000 : 12500))))
+      const cols = Math.max(3, Math.round(Math.sqrt((n * W) / H))), rows = Math.ceil(n / cols)
+      const cells = Array.from({ length: cols * rows }, (_, i) => i).sort(() => Math.random() - 0.5).slice(0, n)
+      items = cells.map((cell, i) => {
         const r = i / n
-        const layer: 0 | 1 | 2 = r < 0.38 ? 0 : r < 0.9 ? 1 : 2
-        const el = document.createElement('div')
-        const kind = layer === 0 ? (Math.random() < 0.55 ? 'sym' : 'tex') : Math.random() < 0.18 ? 'svg' : 'tex'
-        el.innerHTML = kind === 'svg' ? pick(diagrams) : tex(kind === 'sym' ? pick(symbols) : pick(formulas))
-        const size = layer === 0 ? rnd(12, 18) : layer === 1 ? rnd(18, 28) : rnd(34, mobile() ? 40 : 54)
-        el.style.cssText = `position:absolute;left:0;top:0;white-space:nowrap;font-size:${size}px;color:${pick(COLORS)};will-change:transform,opacity;opacity:0;${layer === 2 ? 'filter:blur(1.2px);' : layer === 0 ? 'filter:blur(0.4px);' : ''}`
-        if (kind === 'svg') el.firstElementChild!.setAttribute('style', `width:${size * 3}px;height:auto`)
-        box.appendChild(el)
-        const it = { el, layer, w: 0, h: 0, base: [rnd(0.14, 0.2), rnd(0.24, 0.36), rnd(0.13, 0.2)][layer] } as unknown as Item // rest is set by spawn()
-        items.push(it)
-      }
-      for (const it of items) {
-        it.w = it.el.offsetWidth
-        it.h = it.el.offsetHeight
-        spawn(it, true)
-      }
+        const layer: 0 | 1 | 2 = r < 0.4 ? 0 : r < 0.88 ? 1 : 2
+        const kind = layer === 0 ? (Math.random() < 0.6 ? 'sym' : 'tex') : Math.random() < 0.14 ? 'svg' : 'tex'
+        const [a, b] = SIZE[layer]
+        const size = rnd(a, mobile() && layer === 2 ? 34 : b)
+        const color = css.getPropertyValue(pick(COLORS)).trim() || '#888'
+        const sp = makeSprite(kind, size, color, dpr, () => !raf && draw())
+        const hx = ((cell % cols) + rnd(0.15, 0.85)) / cols, hy = (((cell / cols) | 0) + rnd(0.15, 0.85)) / rows
+        const k = rnd(10, 26) * [0.8, 1, 1.25][layer]
+        return {
+          sprite: sp.c, w: sp.w, h: sp.h, layer, hx, hy, x: hx * W, y: hy * H, vx: 0, vy: 0,
+          k, c: 2 * Math.sqrt(k) * rnd(0.55, 0.8), dr: rnd(6, 18) * (layer + 1) * 0.6,
+          ws: rnd(0.15, 0.4) * (Math.random() < 0.5 ? -1 : 1), ph: rnd(0, 6.28),
+          base: [rnd(0.22, 0.32), rnd(0.32, 0.48), rnd(0.18, 0.26)][layer],
+        }
+      })
     }
 
     const step = (dt: number) => {
-      pointer.x += (pointer.tx - pointer.x) * (1 - Math.exp(-dt * 14))
-      pointer.y += (pointer.ty - pointer.y) * (1 - Math.exp(-dt * 14))
-      pointer.on += ((pointer.active ? 1 : 0) - pointer.on) * (1 - Math.exp(-dt * 6))
-      // the centre is the cursor while it is over the page, otherwise the middle of the hero
-      const ease = 1 - Math.exp(-dt * 4)
-      centre.x += (W / 2 + (pointer.x - W / 2) * pointer.on - centre.x) * ease
-      centre.y += (H / 2 + (pointer.y - H / 2) * pointer.on - centre.y) * ease
-      const turn = 1 - Math.exp(-dt * 1.4)
+      time += dt
+      pointer.on += ((pointer.active ? 1 : 0) - pointer.on) * (1 - Math.exp(-dt * 5))
+      const R = mobile() ? 170 : 260, ring = mobile() ? 80 : 130
       for (const it of items) {
-        it.age += dt
-        const dx = centre.x - it.x, dy = centre.y - it.y
-        const d = Math.hypot(dx, dy) || 1
-        // head for the centre along a gentle curve; each item has its own speed and curve
-        const wob = Math.sin(it.age * 0.5 + it.phase) * 0.25
-        const ux = dx / d, uy = dy / d, sw = it.swirl + wob
-        it.vx += ((ux - uy * sw) * it.speed - it.vx) * turn
-        it.vy += ((uy + ux * sw) * it.speed - it.vy) * turn
+        // idle: a slow loop around home, each with its own speed and phase
+        let tx = it.hx * W + Math.cos(time * it.ws + it.ph) * it.dr
+        let ty = it.hy * H + Math.sin(time * it.ws * 0.8 + it.ph) * it.dr
+        if (pointer.on > 0.01) {
+          const dx = tx - pointer.x, dy = ty - pointer.y
+          const d = Math.hypot(dx, dy) || 1
+          const infl = (1 - smooth(0, R, d)) * pointer.on * [0.7, 0.9, 1.1][it.layer]
+          if (infl > 0) {
+            // pushed out to a ring around the cursor, swirling along it
+            const a = Math.atan2(dy, dx) + infl * 0.9 * Math.sign(it.ws)
+            const nd = d + (Math.max(ring, d) - d) * infl + infl * 40
+            const m = Math.min(1, infl * 1.4)
+            tx += (pointer.x + Math.cos(a) * nd - tx) * m
+            ty += (pointer.y + Math.sin(a) * nd - ty) * m
+          }
+        }
+        it.vx += (it.k * (tx - it.x) - it.c * it.vx) * dt
+        it.vy += (it.k * (ty - it.y) - it.c * it.vy) * dt
         it.x += it.vx * dt
         it.y += it.vy * dt
-        it.rot += it.spin * dt
-        // arriving: fade out over ~1.5 s, then be reborn at an edge
-        if (d < 90 + it.w * 0.3 && it.life - it.age > 1.5) it.life = it.age + 1.5
-        const out = it.x < -W * 0.15 || it.x > W * 1.15 || it.y < -H * 0.2 || it.y > H * 1.2
-        if (it.age > it.life || out) spawn(it)
       }
     }
 
     const draw = () => {
-      const p = pad(), f = fade()
+      ctx.clearRect(0, 0, cv.width, cv.height)
+      const pad = mobile() ? 14 : 28, fade = mobile() ? 60 : 120
       for (const it of items) {
-        const rot = it.rot, x = it.x, y = it.y
-        const [hx, hy] = halfExtents(it, it.scale, rot)
-        // behind the headline and buttons the formulas stay faint (35 %), never hidden
-        const prot = 0.35 + 0.65 * smooth(p, p + f, clearance(x, y, hx, hy))
-        const life = smooth(0, 2.5, it.age) * smooth(0, 2.5, it.life - it.age)
-        const op = it.base * prot * life
-        it.el.style.opacity = op < 0.01 ? '0' : op.toFixed(3)
-        it.el.style.transform = `translate3d(${(x - it.w / 2).toFixed(1)}px,${(y - it.h / 2).toFixed(1)}px,0) rotate(${rot.toFixed(3)}rad) scale(${it.scale.toFixed(3)})`
+        // behind protected text: faint (35 %), never hidden
+        const prot = 0.35 + 0.65 * smooth(pad, pad + fade, clearance(it.x, it.y, it.w / 2, it.h / 2))
+        ctx.globalAlpha = it.base * prot
+        // no rotation and whole device pixels: a plain blit, which stays fast even without a GPU
+        ctx.drawImage(it.sprite, Math.round((it.x - it.w / 2) * dpr), Math.round((it.y - it.h / 2) * dpr))
       }
+      ctx.globalAlpha = 1
+    }
+
+    const resize = () => {
+      const s = section.getBoundingClientRect()
+      W = s.width
+      H = s.height
+      cv.width = Math.round(W * dpr)
+      cv.height = Math.round(H * dpr)
+      if (!items.length || Math.abs(W - built) > 80) build()
+      measure()
+      draw()
     }
 
     const loop = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000)
+      step(Math.min(0.05, (now - last) / 1000))
       last = now
-      step(dt)
       draw()
       raf = requestAnimationFrame(loop)
     }
     const start = () => {
       cancelAnimationFrame(raf)
+      raf = 0
       if (!paused && visible && !document.hidden) {
         last = performance.now()
         raf = requestAnimationFrame(loop)
@@ -213,28 +196,23 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
 
     const toLocal = (e: PointerEvent) => {
       const s = section.getBoundingClientRect()
-      pointer.tx = e.clientX - s.left
-      pointer.ty = e.clientY - s.top
-      if (!pointer.active) (pointer.x = pointer.tx), (pointer.y = pointer.ty)
-      pointer.active = pointer.ty >= 0 && pointer.ty <= s.height
+      pointer.x = e.clientX - s.left
+      pointer.y = e.clientY - s.top
+      pointer.active = pointer.y >= 0 && pointer.y <= s.height
     }
     const onMove = (e: PointerEvent) => (e.pointerType !== 'touch' || e.buttons) && toLocal(e)
     const onEnd = (e: PointerEvent) => e.pointerType === 'touch' && (pointer.active = false)
     const onLeave = () => (pointer.active = false)
-
-    let lastW = 0
-    const relayout = () => {
-      measure()
-      if (Math.abs(W - lastW) > 80 || !items.length) {
-        lastW = W
-        build()
-      }
-      start()
+    // theme or font change: redraw the sprites
+    const rebuild = () => {
+      if (cancelled) return
+      build()
+      draw()
     }
-    const ro = new ResizeObserver(relayout)
+
+    const ro = new ResizeObserver(resize)
     ro.observe(section)
     if (protectRef.current) ro.observe(protectRef.current)
-    document.fonts?.ready.then(() => measure())
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting
       start()
@@ -245,10 +223,14 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
     window.addEventListener('pointerup', onEnd, { passive: true })
     window.addEventListener('pointercancel', onEnd, { passive: true })
     document.documentElement.addEventListener('pointerleave', onLeave)
+    window.addEventListener('ed-theme', rebuild)
     document.addEventListener('visibilitychange', start)
-    relayout()
-
+    resize()
+    start()
+    // KaTeX's italic font gives the formulas a proper math look; redraw once it has loaded
+    document.fonts?.load(`italic 20px ${FONT}`).then(rebuild, () => {})
     return () => {
+      cancelled = true
       cancelAnimationFrame(raf)
       ro.disconnect()
       io.disconnect()
@@ -257,9 +239,10 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
       window.removeEventListener('pointerup', onEnd)
       window.removeEventListener('pointercancel', onEnd)
       document.documentElement.removeEventListener('pointerleave', onLeave)
+      window.removeEventListener('ed-theme', rebuild)
       document.removeEventListener('visibilitychange', start)
     }
   }, [paused, protectRef])
 
-  return <div ref={root} aria-hidden="true" className="pointer-events-none absolute inset-0 select-none overflow-hidden" />
+  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full will-change-transform" />
 }
