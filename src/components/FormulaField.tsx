@@ -5,26 +5,22 @@ import { diagrams, formulas, symbols } from './formulaLibrary'
 
 /*
  * Hero background: physics formulas, symbols and small diagrams on three depth layers.
- * Every item moves on its own (drift, orbit or approach). When the pointer moves, the field's
- * centre trails it, so the formulas follow behind the cursor (orbiting items circle it), each
- * through a damped spring with a depth-dependent strength. Items fade out before reaching the text
- * marked with [data-protect] inside `protectRef`. Items are DOM nodes rendered once with
+ * Every item travels on its own curved path towards a centre: the cursor while it is over the
+ * page, otherwise the middle of the hero. Items fade out as they arrive and are reborn at the
+ * edges. Behind the text
+ * marked with [data-protect] inside `protectRef` they stay faint, so it remains readable. Items are DOM nodes rendered once with
  * KaTeX; each frame only writes transform/opacity, so there is no React work per frame.
  */
 
-type Mode = 'drift' | 'orbit' | 'approach'
 interface Item {
   el: HTMLElement
   w: number; h: number // unscaled size
   layer: 0 | 1 | 2
-  mode: Mode
-  x: number; y: number // natural position (centre)
+  x: number; y: number // position (centre of the item)
   vx: number; vy: number
-  oa: number; ow: number; orx: number; ory: number // orbit angle, angular speed, radii
-  scale: number; grow: number
+  speed: number; swirl: number // own speed and sideways curve, so every path differs
+  scale: number
   rot: number; spin: number
-  ox: number; oy: number; ovx: number; ovy: number // follow offset and its velocity
-  push: number // per-item response strength
   age: number; life: number
   base: number // base opacity
   phase: number
@@ -43,7 +39,6 @@ const smooth = (a: number, b: number, x: number) => {
 }
 const rnd = (a: number, b: number) => a + Math.random() * (b - a)
 const pick = <T,>(a: T[]) => a[(Math.random() * a.length) | 0]
-const FOLLOW = [0.45, 0.7, 0.95] // how strongly each depth layer follows the pointer
 
 function countFor(w: number) {
   return w >= 1536 ? 100 : w >= 1280 ? 84 : w >= 1024 ? 68 : w >= 768 ? 48 : w >= 400 ? 28 : 22
@@ -116,26 +111,22 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
       it.y = rnd(0.05, 0.95) * H
     }
 
+    // first frame: spread over the whole hero; later: reborn near an edge, far from the centre
     const spawn = (it: Item, first = false) => {
-      it.mode = it.layer === 2 ? (Math.random() < 0.6 ? 'approach' : 'drift') : Math.random() < 0.3 ? 'orbit' : Math.random() < 0.2 ? 'approach' : 'drift'
-      it.scale = it.mode === 'approach' ? 0.85 : 1
-      it.grow = it.mode === 'approach' ? rnd(0.012, 0.02) : 0
+      it.scale = 1
       it.rot = rnd(-0.18, 0.18)
       it.spin = rnd(-0.015, 0.015)
-      const sp = [rnd(3, 7), rnd(7, 15), rnd(10, 18)][it.layer]
-      const dir = rnd(0, Math.PI * 2)
-      it.vx = Math.cos(dir) * sp
-      it.vy = Math.sin(dir) * sp * 0.6
-      it.life = rnd(18, 40)
-      it.age = first ? rnd(0, it.life * 0.7) : 0
+      it.speed = [rnd(10, 18), rnd(18, 32), rnd(30, 46)][it.layer]
+      it.swirl = (Math.random() < 0.5 ? -1 : 1) * rnd(0.15, 0.6)
+      it.vx = it.vy = 0
+      it.life = rnd(16, 34)
+      it.age = first ? rnd(0, it.life * 0.6) : 0
       it.phase = rnd(0, 6.28)
-      place(it)
-      if (it.mode === 'orbit') {
-        const cx = W / 2, cy = H / 2
-        it.orx = Math.max(Math.abs(it.x - cx), W * 0.3)
-        it.ory = Math.max(Math.abs(it.y - cy), H * 0.3)
-        it.oa = Math.atan2((it.y - cy) / it.ory, (it.x - cx) / it.orx)
-        it.ow = (Math.random() < 0.5 ? -1 : 1) * rnd(0.012, 0.028)
+      if (first) place(it)
+      else {
+        const side = (Math.random() * 4) | 0
+        it.x = side === 0 ? rnd(-0.04, 0.04) * W : side === 1 ? rnd(0.96, 1.04) * W : rnd(0, 1) * W
+        it.y = side === 2 ? rnd(-0.04, 0.04) * H : side === 3 ? rnd(0.96, 1.04) * H : rnd(0, 1) * H
       }
     }
 
@@ -153,7 +144,7 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
         el.style.cssText = `position:absolute;left:0;top:0;white-space:nowrap;font-size:${size}px;color:${pick(COLORS)};will-change:transform,opacity;opacity:0;${layer === 2 ? 'filter:blur(1.2px);' : layer === 0 ? 'filter:blur(0.4px);' : ''}`
         if (kind === 'svg') el.firstElementChild!.setAttribute('style', `width:${size * 3}px;height:auto`)
         box.appendChild(el)
-        const it = { el, layer, w: 0, h: 0, ox: 0, oy: 0, ovx: 0, ovy: 0, push: rnd(0.7, 1.3), base: [rnd(0.14, 0.2), rnd(0.24, 0.36), rnd(0.13, 0.2)][layer] } as unknown as Item // rest is set by spawn()
+        const it = { el, layer, w: 0, h: 0, base: [rnd(0.14, 0.2), rnd(0.24, 0.36), rnd(0.13, 0.2)][layer] } as unknown as Item // rest is set by spawn()
         items.push(it)
       }
       for (const it of items) {
@@ -167,45 +158,26 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
       pointer.x += (pointer.tx - pointer.x) * (1 - Math.exp(-dt * 14))
       pointer.y += (pointer.ty - pointer.y) * (1 - Math.exp(-dt * 14))
       pointer.on += ((pointer.active ? 1 : 0) - pointer.on) * (1 - Math.exp(-dt * 6))
-      // the field's centre trails the pointer; without a pointer it returns to the middle
-      const ease = 1 - Math.exp(-dt * 2.2)
+      // the centre is the cursor while it is over the page, otherwise the middle of the hero
+      const ease = 1 - Math.exp(-dt * 4)
       centre.x += (W / 2 + (pointer.x - W / 2) * pointer.on - centre.x) * ease
       centre.y += (H / 2 + (pointer.y - H / 2) * pointer.on - centre.y) * ease
-      const cx = centre.x, cy = centre.y
+      const turn = 1 - Math.exp(-dt * 1.4)
       for (const it of items) {
         it.age += dt
-        if (it.mode === 'orbit') {
-          it.oa += it.ow * dt
-          it.x = cx + Math.cos(it.oa) * it.orx
-          it.y = cy + Math.sin(it.oa) * it.ory
-        } else {
-          it.x += (it.vx + Math.sin(it.age * 0.4 + it.phase) * 2) * dt
-          it.y += (it.vy + Math.cos(it.age * 0.33 + it.phase) * 2) * dt
-          if (it.mode === 'approach') it.scale += it.grow * dt
-        }
+        const dx = centre.x - it.x, dy = centre.y - it.y
+        const d = Math.hypot(dx, dy) || 1
+        // head for the centre along a gentle curve; each item has its own speed and curve
+        const wob = Math.sin(it.age * 0.5 + it.phase) * 0.25
+        const ux = dx / d, uy = dy / d, sw = it.swirl + wob
+        it.vx += ((ux - uy * sw) * it.speed - it.vx) * turn
+        it.vy += ((uy + ux * sw) * it.speed - it.vy) * turn
+        it.x += it.vx * dt
+        it.y += it.vy * dt
         it.rot += it.spin * dt
-        // gentle separation so drifting items do not pile up on each other
-        if (it.mode !== 'orbit')
-          for (const o of items) {
-            if (o === it) continue
-            const dx = it.x - o.x, dy = it.y - o.y
-            const ox = (it.w + o.w) / 2 - Math.abs(dx), oy = (it.h + o.h) / 2 - Math.abs(dy)
-            if (ox > 0 && oy > 0) {
-              it.vx += Math.sign(dx || 1) * Math.min(ox, 40) * 0.6 * dt
-              it.vy += Math.sign(dy || 1) * Math.min(oy, 40) * 0.6 * dt
-            }
-          }
-        const sp = Math.hypot(it.vx, it.vy)
-        if (sp > 24) (it.vx *= 24 / sp), (it.vy *= 24 / sp)
-        // follow the moving centre through a damped spring (front layers follow more); orbiting
-        // items already circle the centre, so they need no extra offset
-        const k = it.mode === 'orbit' ? 0 : FOLLOW[it.layer] * it.push
-        const tx = (cx - W / 2) * k, ty = (cy - H / 2) * k
-        it.ovx += (9 * (tx - it.ox) - 5.5 * it.ovx) * dt
-        it.ovy += (9 * (ty - it.oy) - 5.5 * it.ovy) * dt
-        it.ox += it.ovx * dt
-        it.oy += it.ovy * dt
-        const out = it.x < -W * 0.08 || it.x > W * 1.08 || it.y < -H * 0.1 || it.y > H * 1.1
+        // arriving: fade out over ~1.5 s, then be reborn at an edge
+        if (d < 90 + it.w * 0.3 && it.life - it.age > 1.5) it.life = it.age + 1.5
+        const out = it.x < -W * 0.15 || it.x > W * 1.15 || it.y < -H * 0.2 || it.y > H * 1.2
         if (it.age > it.life || out) spawn(it)
       }
     }
@@ -213,10 +185,10 @@ export function FormulaField({ protectRef }: { protectRef: RefObject<HTMLElement
     const draw = () => {
       const p = pad(), f = fade()
       for (const it of items) {
-        const rot = it.rot + it.ovx * 0.0012
-        const x = it.x + it.ox, y = it.y + it.oy
+        const rot = it.rot, x = it.x, y = it.y
         const [hx, hy] = halfExtents(it, it.scale, rot)
-        const prot = smooth(p, p + f, clearance(x, y, hx, hy))
+        // behind the headline and buttons the formulas stay faint (35 %), never hidden
+        const prot = 0.35 + 0.65 * smooth(p, p + f, clearance(x, y, hx, hy))
         const life = smooth(0, 2.5, it.age) * smooth(0, 2.5, it.life - it.age)
         const op = it.base * prot * life
         it.el.style.opacity = op < 0.01 ? '0' : op.toFixed(3)
