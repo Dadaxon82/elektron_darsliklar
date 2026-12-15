@@ -41,9 +41,9 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
               aria-label={t('Tilni tanlash')}
               onClick={() => setLangOpen((v) => !v)}
               onBlur={() => setTimeout(() => setLangOpen(false), 150)}
-              className="flex h-10 items-center gap-1 rounded-full px-3 text-[15px] font-medium text-ink-2 transition-colors hover:bg-surface hover:text-ink"
+              className="flex h-10 items-center gap-1 rounded-full px-2 xs:px-3 text-[15px] font-medium text-ink-2 transition-colors hover:bg-surface hover:text-ink"
             >
-              {langs.find((l) => l.id === lang)!.short} <ChevronDown size={14} />
+              {langs.find((l) => l.id === lang)!.short} <ChevronDown size={14} className="hidden xs:block" />
             </button>
             <AnimatePresence>
               {langOpen && (
