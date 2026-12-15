@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
 import { ease } from './components/Reveal'
@@ -69,6 +70,7 @@ export default function App() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease }}
         >
+          <ErrorBoundary key={location.pathname}>
           <Suspense fallback={<div className="min-h-[70vh]" />}>
             <Routes location={location}>
               <Route path="/" element={<Home />} />
@@ -86,6 +88,7 @@ export default function App() {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
+          </ErrorBoundary>
         </motion.main>
       </AnimatePresence>
       <Footer />

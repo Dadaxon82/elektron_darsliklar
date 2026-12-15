@@ -561,4 +561,6 @@ export const ru: Record<string, string> = {
   "teskari": "обратное",
   "O‘rtacha harorat": "Средняя температура",
   "O‘q og‘ishi": "Наклон оси",
+  "Bu qismni ko‘rsatib bo‘lmadi.": "Не удалось показать этот раздел.",
+  "Sahifani yangilash": "Обновить страницу",
 }

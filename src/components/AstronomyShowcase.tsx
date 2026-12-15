@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { SolarExplorer } from '../sims/SolarExplorer'
+import { ErrorBoundary } from './ErrorBoundary'
 import { Reveal } from './Reveal'
 import { t } from '../i18n'
 
@@ -22,7 +23,9 @@ export function AstronomyShowcase() {
               </Link>
             </div>
             <div className="relative z-10 mt-8 px-2 pb-2 sm:mt-12 sm:px-4 sm:pb-4">
-              <SolarExplorer />
+              <ErrorBoundary fallback={<p className="p-8 text-white/60">{t('Bu qismni ko‘rsatib bo‘lmadi.')}</p>}>
+                <SolarExplorer />
+              </ErrorBoundary>
             </div>
           </div>
         </Reveal>

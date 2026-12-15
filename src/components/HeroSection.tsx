@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 import { useMotionPref } from '../hooks/motion'
 import { t } from '../i18n'
 import { LogoMark } from './Logo'
+import { ErrorBoundary } from './ErrorBoundary'
 import { FormulaField } from './FormulaField'
 import { ease } from './Reveal'
 import { useStartReading } from './useStartReading'
@@ -22,7 +23,7 @@ export function HeroSection() {
 
   return (
     <section className="relative flex min-h-[calc(100svh-122px)] items-center justify-center overflow-hidden" aria-labelledby="hero-title">
-      <FormulaField protectRef={content} />
+      <ErrorBoundary fallback={null}><FormulaField protectRef={content} /></ErrorBoundary>
       <div className="container-x relative z-10 flex flex-col items-center py-24 text-center sm:py-28">
         <div ref={content} className="flex flex-col items-center">
         <motion.p {...rise(0.05)} data-protect="text" className="mb-6 flex items-center gap-2.5 text-[17px] font-[450] tracking-[-0.01em] text-ink sm:mb-8 sm:text-[20px]">

@@ -561,4 +561,6 @@ export const en: Record<string, string> = {
   "teskari": "retrograde",
   "O‘rtacha harorat": "Mean temperature",
   "O‘q og‘ishi": "Axial tilt",
+  "Bu qismni ko‘rsatib bo‘lmadi.": "This part could not be shown.",
+  "Sahifani yangilash": "Reload page",
 }
