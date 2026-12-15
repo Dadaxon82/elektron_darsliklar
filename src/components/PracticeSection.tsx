@@ -14,7 +14,7 @@ export function PracticeSection() {
         </Reveal>
         <div className="mt-14 grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
           <Reveal>
-            <Link to="/testlar" className="group panel flex h-full flex-col justify-between gap-10 p-8 transition-colors duration-500 hover:bg-[#f1f2f5] sm:p-12">
+            <Link to="/testlar" className="group panel flex h-full flex-col justify-between gap-10 p-8 transition-colors duration-500 hover:bg-surface-2 sm:p-12">
               <div>
                 <p className="text-[28px] font-[450] tracking-[-0.02em] sm:text-[34px]">{t('Testlar')}</p>
                 <p className="mt-3 max-w-[38ch] text-[17px] leading-relaxed text-ink-2 sm:text-[19px]">
@@ -33,7 +33,7 @@ export function PracticeSection() {
             </Link>
           </Reveal>
           <Reveal delay={0.08}>
-            <Link to="/masalalar" className="group panel flex h-full flex-col justify-between gap-10 p-8 transition-colors duration-500 hover:bg-[#f1f2f5] sm:p-12">
+            <Link to="/masalalar" className="group panel flex h-full flex-col justify-between gap-10 p-8 transition-colors duration-500 hover:bg-surface-2 sm:p-12">
               <div>
                 <p className="text-[28px] font-[450] tracking-[-0.02em] sm:text-[34px]">{t('Masalalar')}</p>
                 <p className="mt-3 max-w-[38ch] text-[17px] leading-relaxed text-ink-2 sm:text-[19px]">

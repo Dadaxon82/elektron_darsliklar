@@ -58,7 +58,7 @@ export default function TestsPage() {
             </select>
           </label>
           <label className="flex items-center gap-3 text-[16px]">
-            <input type="checkbox" checked={timer} onChange={(e) => { setTimer(e.target.checked); setRun(0) }} className="h-5 w-5 accent-[#121316]" />
+            <input type="checkbox" checked={timer} onChange={(e) => { setTimer(e.target.checked); setRun(0) }} className="h-5 w-5 accent-ink" />
             {t('Taymer (har bir savolga 1 daqiqa)')}
           </label>
           <button type="button" className="btn btn-dark btn-lg w-full" onClick={() => setRun((r) => r + 1)}>

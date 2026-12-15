@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Tex } from '../components/FormulaRenderer'
-import { fmt, Readout, SimLayout, Slider, useCanvas } from './common'
+import { fmt, Readout, SimLayout, Slider, useCanvas, pal } from './common'
 import { t } from '../i18n'
 
 const media = [
@@ -29,9 +29,9 @@ export function RefractionSim() {
     ctx.fillRect(0, 0, w, cy)
     ctx.fillStyle = `rgba(53,107,255,${0.04 + (n2 - 1) * 0.1})`
     ctx.fillRect(0, cy, w, h - cy)
-    ctx.strokeStyle = '#121316'; ctx.lineWidth = 1
+    ctx.strokeStyle = pal.ink; ctx.lineWidth = 1
     ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke()
-    ctx.setLineDash([4, 6]); ctx.strokeStyle = '#A0A3AA'
+    ctx.setLineDash([4, 6]); ctx.strokeStyle = pal.faint
     ctx.beginPath(); ctx.moveTo(cx, 10); ctx.lineTo(cx, h - 10); ctx.stroke()
     ctx.setLineDash([])
     const ray = (ang: number, len: number, color: string, alpha: number, width = 2.5) => {
@@ -47,11 +47,11 @@ export function RefractionSim() {
     ray(-Math.PI / 2 + a * deg, L, '#FF4949', tir ? 1 : 0.25, tir ? 2.5 : 1.6)
     if (!tir) ray(Math.PI / 2 - b * deg, L, '#FF8B32', 1)
     // angle arcs
-    ctx.strokeStyle = '#121316'; ctx.lineWidth = 1
+    ctx.strokeStyle = pal.ink; ctx.lineWidth = 1
     ctx.beginPath(); ctx.arc(cx, cy, 46, -Math.PI / 2 - a * deg, -Math.PI / 2); ctx.stroke()
     if (!tir) { ctx.beginPath(); ctx.arc(cx, cy, 46, Math.PI / 2 - b * deg, Math.PI / 2); ctx.stroke() }
     ctx.font = '500 14px "Google Sans Flex Variable", sans-serif'
-    ctx.fillStyle = '#121316'
+    ctx.fillStyle = pal.ink
     ctx.fillText(`${t(media[i1].name)}, n₁ = ${fmt(n1)}`, 16, 26)
     ctx.fillText(`${t(media[i2].name)}, n₂ = ${fmt(n2)}`, 16, h - 16)
     ctx.fillText('α', cx - 28, cy - 54)

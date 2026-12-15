@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Tex } from '../components/FormulaRenderer'
-import { Controls, fmt, Readout, SimLayout, Slider, tfmt, useCanvas } from './common'
+import { Controls, fmt, Readout, SimLayout, Slider, tfmt, useCanvas, pal } from './common'
 import { t } from '../i18n'
 
 /** Horizontal spring oscillator m·x'' = −k·x, integrated with velocity Verlet; no friction. */
@@ -37,13 +37,13 @@ export function SpringSim() {
     const bw = 34 + m * 14
     const bx = eq + st.x * scale
     // wall & floor
-    ctx.fillStyle = '#E7E8EC'
+    ctx.fillStyle = pal.line
     ctx.fillRect(wallX - 10, top - 50, 10, 100)
     ctx.fillRect(wallX - 10, top + 50, w - 40, 2)
     // spring zigzag from wall to block
     const coils = 14
     const len = bx - bw / 2 - wallX
-    ctx.strokeStyle = '#121316'; ctx.lineWidth = 1.5
+    ctx.strokeStyle = pal.ink; ctx.lineWidth = 1.5
     ctx.beginPath(); ctx.moveTo(wallX, top)
     for (let i = 1; i < coils * 2; i++) ctx.lineTo(wallX + 12 + ((len - 24) * i) / (coils * 2), top + (i % 2 ? -12 : 12))
     ctx.lineTo(bx - bw / 2, top); ctx.stroke()
@@ -51,7 +51,7 @@ export function SpringSim() {
     ctx.fillStyle = '#356BFF'
     ctx.fillRect(bx - bw / 2, top + 50 - bw, bw, bw)
     // equilibrium line
-    ctx.setLineDash([3, 5]); ctx.strokeStyle = '#A0A3AA'
+    ctx.setLineDash([3, 5]); ctx.strokeStyle = pal.faint
     ctx.beginPath(); ctx.moveTo(eq, top - 60); ctx.lineTo(eq, h - 20); ctx.stroke(); ctx.setLineDash([])
     // x(t) trace scrolling downwards
     ctx.strokeStyle = '#FF4949'; ctx.lineWidth = 1.5
@@ -63,7 +63,7 @@ export function SpringSim() {
     })
     ctx.stroke()
     ctx.font = '13px "Google Sans Flex Variable", sans-serif'
-    ctx.fillStyle = '#80848C'
+    ctx.fillStyle = pal.ink3
     ctx.fillText(`x = ${fmt(st.x * 100, 1)} ${t('sm')}`, 16, h - 16)
   }, running)
 

@@ -110,7 +110,7 @@ function Art({ kind }: { kind: CoverArt }) {
 /** Flat cover face (also used inside the 3D book). */
 export function CoverFace({ book, className = '' }: { book: Textbook; className?: string }) {
   return (
-    <div className={`relative h-full w-full overflow-hidden ${className}`} style={{ background: book.accent, containerType: 'inline-size' }}>
+    <div className={`palette-light relative h-full w-full overflow-hidden ${className}`} style={{ background: book.accent, containerType: 'inline-size' }}>
       <svg viewBox="0 0 300 400" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         {/* keep artwork in the lower part so it never collides with the title */}
         <g transform={book.cover === 'cosmos' ? undefined : 'translate(40 86) scale(0.73)'}>

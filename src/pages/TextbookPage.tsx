@@ -63,7 +63,7 @@ export default function TextbookPage() {
           <div className="flex items-center gap-3">
             <p className="eyebrow">{subjectName(book.subject)}</p>
             {site ? (
-              <span className="inline-flex h-6 items-center gap-1.5 rounded-full bg-[#34A853]/10 px-2.5 text-[12px] font-medium text-[#1E7A3A]">
+              <span className="inline-flex h-6 items-center gap-1.5 rounded-full bg-[#34A853]/10 px-2.5 text-[12px] font-medium text-ok">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#34A853]" /> {t('Darslik sayti ochiq')}
               </span>
             ) : (

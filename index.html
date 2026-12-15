@@ -7,6 +7,15 @@
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Elektron Darslik — Fizika va astronomiya</title>
+    <script>
+      // theme before first paint (no white flash): saved choice, else the system setting
+      try {
+        var t = JSON.parse(localStorage.getItem('ed:theme'))
+        if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = t
+        document.documentElement.style.colorScheme = t
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

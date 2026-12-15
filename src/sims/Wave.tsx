@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Tex } from '../components/FormulaRenderer'
-import { Controls, fmt, Readout, SimLayout, Slider, tfmt, useCanvas } from './common'
+import { Controls, fmt, Readout, SimLayout, Slider, tfmt, useCanvas, pal } from './common'
 import { t } from '../i18n'
 
 /** Harmonic wave y = A·sin(2π(t/T − x/λ)); particles only oscillate, the waveform travels at v = λν. */
@@ -22,7 +22,7 @@ export function WaveSim() {
     const cy = h / 2
     const x0 = 30
     const phase = (x: number) => 2 * Math.PI * (f * clock.current - x / lam)
-    ctx.strokeStyle = '#E7E8EC'
+    ctx.strokeStyle = pal.line
     ctx.lineWidth = 1
     ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x0 + L * sx, cy); ctx.stroke()
     const n = 64
@@ -42,10 +42,10 @@ export function WaveSim() {
     }
     if (!longi) {
       // wavelength marker
-      ctx.strokeStyle = '#121316'
+      ctx.strokeStyle = pal.ink
       ctx.beginPath(); ctx.moveTo(x0, h - 28); ctx.lineTo(x0 + lam * sx, h - 28); ctx.stroke()
       ctx.font = '500 13px "Google Sans Flex Variable", sans-serif'
-      ctx.fillStyle = '#121316'
+      ctx.fillStyle = pal.ink
       ctx.fillText(`λ = ${fmt(lam, 1)} m`, x0 + 6, h - 36)
     }
   }, running)

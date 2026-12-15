@@ -37,7 +37,7 @@ export function ProblemCard({ p, dark = false }: { p: Problem; dark?: boolean })
               <p className={`${label} mt-5`}>{t('Yechish')}</p>
               <div className="mt-2 space-y-2">{p.steps.map((s) => <Tex key={s} block tex={s} />)}</div>
               <p className={`${label} mt-5`}>{t('Javob')}</p>
-              <p className={`mt-2 inline-flex rounded-full bg-[#34A853]/12 px-4 py-2 text-[17px] font-medium ${dark ? 'text-[#7EE2A0]' : 'text-[#1E7A3A]'}`}>{p.answer}</p>
+              <p className={`mt-2 inline-flex rounded-full bg-[#34A853]/12 px-4 py-2 text-[17px] font-medium ${dark ? 'text-[#7EE2A0]' : 'text-ok'}`}>{p.answer}</p>
             </div>
           </motion.div>
         )}

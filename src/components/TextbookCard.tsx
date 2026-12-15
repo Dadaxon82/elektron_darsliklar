@@ -18,7 +18,7 @@ export function TextbookCard({ book }: { book: Textbook }) {
       onBlur={() => setHover(false)}
       aria-label={t('{book} darsligini ochish', { book: bookLabel(book) })}
     >
-      <div className="relative rounded-[24px] bg-surface px-[14%] pb-4 pt-7 sm:pb-6 sm:pt-10 transition-colors duration-500 group-hover:bg-[#f1f2f5]">
+      <div className="relative rounded-[24px] bg-surface px-[14%] pb-4 pt-7 sm:pb-6 sm:pt-10 transition-colors duration-500 group-hover:bg-surface-2">
         <Book3D book={book} hovered={hover} />
         <span
           className="absolute bottom-4 right-4 inline-flex h-9 items-center rounded-full bg-ink px-4 text-[14px] font-medium text-white"

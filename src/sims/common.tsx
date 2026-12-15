@@ -1,6 +1,17 @@
 import { Pause, Play, RotateCcw } from 'lucide-react'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Tex } from '../components/FormulaRenderer'
+import { getTheme } from '../hooks/theme'
+
+/** Canvas colours for the current theme (canvas cannot read CSS variables directly). */
+const palettes = {
+  light: { ink: '#121316', ink3: '#80848C', faint: '#A0A3AA', line: '#E7E8EC', bg: '#FFFFFF' },
+  dark: { ink: '#E6EAF2', ink3: '#8B95A8', faint: '#56617A', line: '#222C40', bg: '#0D1322' },
+}
+export const pal = { ...palettes.light }
+const syncPal = () => Object.assign(pal, palettes[getTheme()])
+syncPal()
+window.addEventListener('ed-theme', syncPal)
 import { t } from '../i18n'
 
 /** Keeps a canvas sized to its box at devicePixelRatio and returns a draw-ready context. */
@@ -44,6 +55,7 @@ export function useCanvas(draw: (ctx: CanvasRenderingContext2D, w: number, h: nu
     }
     const ro = new ResizeObserver(size)
     ro.observe(c)
+    window.addEventListener('ed-theme', size)
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting
       start()
@@ -55,6 +67,7 @@ export function useCanvas(draw: (ctx: CanvasRenderingContext2D, w: number, h: nu
       cancelAnimationFrame(raf)
       ro.disconnect()
       io.disconnect()
+      window.removeEventListener('ed-theme', size)
     }
   }, [running])
   return ref

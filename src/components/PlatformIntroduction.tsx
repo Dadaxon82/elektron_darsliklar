@@ -5,8 +5,8 @@ import { AnimatedIconWave } from './AnimatedIconWave'
 
 function Word({ word, i, n, progress }: { word: string; i: number; n: number; progress: MotionValue<number> }) {
   const start = i / n
-  const color = useTransform(progress, [start, Math.min(1, start + 2.5 / n)], ['#C9CBD1', '#121316'])
-  return <motion.span style={{ color }}>{word} </motion.span>
+  const opacity = useTransform(progress, [start, Math.min(1, start + 2.5 / n)], [0.22, 1])
+  return <motion.span style={{ opacity }}>{word} </motion.span>
 }
 
 export function PlatformIntroduction() {
