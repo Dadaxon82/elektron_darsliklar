@@ -1,12 +1,10 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { ChevronDown, Moon, Search, Sun } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useState } from 'react'
 import { useTheme } from '../hooks/theme'
 import { langs, t, useI18n } from '../i18n'
 import { Logo } from './Logo'
 import { ease } from './Reveal'
-import { useStartReading } from './useStartReading'
 
 function ThemeToggle() {
   const [theme, toggle] = useTheme()
@@ -22,15 +20,8 @@ function ThemeToggle() {
 }
 
 export function Navbar({ onSearch }: { onSearch: () => void }) {
-  const [open, setOpen] = useState(false)
   const [langOpen, setLangOpen] = useState(false)
   const { lang, setLang } = useI18n()
-  const { pathname } = useLocation()
-  const start = useStartReading()
-  useEffect(() => setOpen(false), [pathname])
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-  }, [open])
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-[2px]">
@@ -42,7 +33,7 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
             <Search size={19} strokeWidth={1.6} />
           </button>
           <ThemeToggle />
-          <div className="relative hidden sm:block">
+          <div className="relative">
             <button
               type="button"
               aria-haspopup="listbox"
@@ -81,60 +72,9 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
               )}
             </AnimatePresence>
           </div>
-          <Link to="/kirish" className="btn btn-outline btn-sm hidden md:inline-flex">
-            {t('Kirish')}
-          </Link>
-          <button type="button" onClick={start} className="btn btn-dark btn-sm hidden md:inline-flex">
-            {t('O‘qishni boshlash')}
-          </button>
-          <button
-            type="button"
-            className="relative flex h-10 w-10 items-center justify-center rounded-full hover:bg-surface lg:hidden"
-            aria-label={t('Menyu')}
-            aria-expanded={open}
-            onClick={() => setOpen((o) => !o)}
-          >
-            <span className={`absolute h-[1.5px] w-5 bg-ink transition-transform duration-300 ${open ? 'rotate-45' : '-translate-y-[4px]'}`} />
-            <span className={`absolute h-[1.5px] w-5 bg-ink transition-transform duration-300 ${open ? '-rotate-45' : 'translate-y-[4px]'}`} />
-          </button>
         </div>
       </nav>
 
-      {/* explicit height: the header's backdrop-filter makes it the containing block of this fixed panel */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3, ease }}
-            className="fixed inset-x-0 top-[64px] h-[calc(100dvh-64px)] z-40 overflow-y-auto bg-white lg:hidden"
-          >
-            <motion.div
-              initial={{ y: -12 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.45, ease }}
-              className="container-x flex flex-col gap-8 py-8"
-            >
-              <div className="flex flex-col gap-3">
-                <button type="button" onClick={start} className="btn btn-dark btn-lg">
-                  {t('O‘qishni boshlash')} <span className="arrow">→</span>
-                </button>
-                <Link to="/kirish" className="btn btn-outline btn-lg">
-                  {t('Kirish')}
-                </Link>
-                <div className="flex justify-center gap-2" role="group" aria-label={t('Tilni tanlash')}>
-                  {langs.map((l) => (
-                    <button key={l.id} type="button" lang={l.id} aria-pressed={l.id === lang} onClick={() => setLang(l.id)} className="chip">
-                      {l.name}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
   )
 }
