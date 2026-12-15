@@ -1,0 +1,1003 @@
+{
+ "fizika-6": {
+  "repo": "6-Fizika",
+  "siteTitle": "Tabiiy fanlar · 6-sinf",
+  "chapters": [
+   {
+    "title": "1-bob. Tabiatni o‘rganish",
+    "meta": "1–4-mavzular · 1-chorak",
+    "topics": [
+     {
+      "n": 1,
+      "href": "mavzu1.html",
+      "badge": "1-mavzu",
+      "title": "Tabiiy fanlarning tadqiqot obyekti",
+      "desc": "Tirik va jonsiz tabiat jismlarini, moddalar va hodisalarni farqlaysiz."
+     },
+     {
+      "n": 2,
+      "href": "mavzu2.html",
+      "badge": "2-mavzu",
+      "title": "Ilmiy tadqiqotni rejalashtirish",
+      "desc": "Ilmiy tadqiqot bosqichlarini to‘g‘ri tartibda sanaysiz."
+     },
+     {
+      "n": 3,
+      "href": "mavzu3.html",
+      "badge": "3-mavzu · Amaliy mashg‘ulot",
+      "title": "Ma’lumotlarni grafikda tasvirlash",
+      "desc": "Tajriba natijalarini jadvalga yozasiz."
+     },
+     {
+      "n": 4,
+      "href": "mavzu4.html",
+      "badge": "4-mavzu · Loyiha ishi",
+      "title": "Biosfera modelini yasash",
+      "desc": "Biosfera tushunchasini model orqali tushuntirasiz."
+     }
+    ]
+   },
+   {
+    "title": "2-bob. Modda va uning xossalari",
+    "meta": "5–15-mavzular · 1-chorak",
+    "topics": [
+     {
+      "n": 5,
+      "href": "mavzu5.html",
+      "badge": "5-mavzu",
+      "title": "Modda tuzilishi",
+      "desc": "Moddalar juda mayda zarralar — atom va molekulalardan tuzilganini dalillar bilan tushuntirasiz."
+     },
+     {
+      "n": 6,
+      "href": "mavzu6.html",
+      "badge": "6-mavzu · Amaliy mashg‘ulot",
+      "title": "Moddaning uch holatini kuzatish",
+      "desc": "Muz, suv va suv bug‘ining xossalarini kuzatib taqqoslaysiz."
+     },
+     {
+      "n": 7,
+      "href": "mavzu7.html",
+      "badge": "7-mavzu",
+      "title": "Gazlar",
+      "desc": "Gazlarning shakli va hajmi yo‘qligini, berilgan butun hajmni egallashini tushuntirasiz."
+     },
+     {
+      "n": 8,
+      "href": "mavzu8.html",
+      "badge": "8-mavzu",
+      "title": "Suyuqliklar",
+      "desc": "Suyuqliklar aniq hajmga ega, lekin idish shaklini olishini tushuntirasiz."
+     },
+     {
+      "n": 9,
+      "href": "mavzu9.html",
+      "badge": "9-mavzu",
+      "title": "Diffuziya hodisasini o‘rganish",
+      "desc": "Diffuziya hodisasini ta’riflab, kundalik misollar keltirasiz."
+     },
+     {
+      "n": 10,
+      "href": "mavzu10.html",
+      "badge": "10-mavzu",
+      "title": "Qattiq moddalar",
+      "desc": "Qattiq jismlar shakl va hajmini saqlashini tushuntirasiz."
+     },
+     {
+      "n": 11,
+      "href": "mavzu11.html",
+      "badge": "11-mavzu",
+      "title": "Moddaning zichligi",
+      "desc": "Zichlikni \\(\\rho = m/V\\) formula bilan hisoblaysiz."
+     },
+     {
+      "n": 12,
+      "href": "mavzu12.html",
+      "badge": "12-mavzu · Amaliy mashg‘ulot",
+      "title": "Turli shaklga ega bo‘lgan jismlarning zichligini aniqlash",
+      "desc": "To‘g‘ri va noto‘g‘ri shakldagi jismlarning massasi va hajmini o‘lchaysiz."
+     },
+     {
+      "n": 13,
+      "href": "mavzu13.html",
+      "badge": "13-mavzu",
+      "title": "Qaynash, bug‘lanish va kondensatsiya",
+      "desc": "Bug‘lanish, qaynash va kondensatsiya jarayonlarini ta’riflaysiz."
+     },
+     {
+      "n": 14,
+      "href": "mavzu14.html",
+      "badge": "14-mavzu · Amaliy mashg‘ulot",
+      "title": "Sun’iy yomg‘ir hosil qilish",
+      "desc": "Sun’iy yomg‘ir modeli orqali bug‘lanish va kondensatsiyani kuzatasiz."
+     },
+     {
+      "n": 15,
+      "href": "mavzu15.html",
+      "badge": "15-mavzu · Loyiha ishi",
+      "title": "Novvot tayyorlash texnologiyasi",
+      "desc": "To‘yingan eritma va kristallanish tushunchalarini tushuntirasiz."
+     }
+    ]
+   },
+   {
+    "title": "3-bob. Tirik organizmlar xilma-xilligi",
+    "meta": "16–20-mavzular · 1-chorak",
+    "topics": [
+     {
+      "n": 16,
+      "href": "mavzu16.html",
+      "badge": "16-mavzu",
+      "title": "Tirik organizmlar klassifikatsiyasi",
+      "desc": "Tirik organizmlarni guruhlarga ajratish (klassifikatsiya) nima uchun kerakligini tushuntirasiz."
+     },
+     {
+      "n": 17,
+      "href": "mavzu17.html",
+      "badge": "17-mavzu",
+      "title": "O‘simliklar dunyosi",
+      "desc": "O‘simliklarning asosiy belgisi — fotosintezni tushuntirasiz."
+     },
+     {
+      "n": 18,
+      "href": "mavzu18.html",
+      "badge": "18-mavzu",
+      "title": "Hayvonot dunyosi",
+      "desc": "Hayvonlarning asosiy belgilarini (geterotrof oziqlanish, faol harakat) aytib berasiz."
+     },
+     {
+      "n": 19,
+      "href": "mavzu19.html",
+      "badge": "19-mavzu · Amaliy mashg‘ulot",
+      "title": "O‘simliklar sistematikasini o‘rganish",
+      "desc": "O‘simliklarni tashqi belgilariga ko‘ra aniqlaysiz."
+     },
+     {
+      "n": 20,
+      "href": "mavzu20.html",
+      "badge": "20-mavzu · Amaliy mashg‘ulot",
+      "title": "Hayvonlar sistematikasini o‘rganish",
+      "desc": "Hayvonlarni tashqi tuzilishi bo‘yicha sinflarga ajratasiz."
+     }
+    ]
+   },
+   {
+    "title": "4-bob. Tirik organizmlarning tuzilishi",
+    "meta": "21–29-mavzular · 2-chorak",
+    "topics": [
+     {
+      "n": 21,
+      "href": "mavzu21.html",
+      "badge": "21-mavzu",
+      "title": "Tirik organizmlarning tuzilishi",
+      "desc": "Hujayra — tirik organizmning eng kichik tuzilish va hayotiy birligi ekanini tushuntirasiz."
+     },
+     {
+      "n": 22,
+      "href": "mavzu22.html",
+      "badge": "22-mavzu",
+      "title": "Tirik organizmlarning oziqlanishi",
+      "desc": "Avtotrof va geterotrof oziqlanishni farqlaysiz."
+     },
+     {
+      "n": 23,
+      "href": "mavzu23.html",
+      "badge": "23-mavzu",
+      "title": "Odamning ovqat hazm qilish sistemasi",
+      "desc": "Ovqat hazm qilish sistemasi organlarini ketma-ketlikda sanaysiz."
+     },
+     {
+      "n": 24,
+      "href": "mavzu24.html",
+      "badge": "24-mavzu · Amaliy mashg‘ulot",
+      "title": "Ratsional ovqatlanish. Kunlik ovqat ratsionini tuzish",
+      "desc": "Oziq moddalar (oqsil, yog‘, uglevod, vitamin, mineral tuz, suv) vazifalarini bilasiz."
+     },
+     {
+      "n": 25,
+      "href": "mavzu25.html",
+      "badge": "25-mavzu",
+      "title": "Tirik organizmlarning nafas olishi",
+      "desc": "Nafas olish organik moddalarni parchalab energiya olish jarayoni ekanini tushuntirasiz."
+     },
+     {
+      "n": 26,
+      "href": "mavzu26.html",
+      "badge": "26-mavzu",
+      "title": "Tirik organizmlarda oziq moddalar transporti",
+      "desc": "O‘simliklarda suv va moddalar ksilema va floema orqali harakatlanishini tushuntirasiz."
+     },
+     {
+      "n": 27,
+      "href": "mavzu27.html",
+      "badge": "27-mavzu",
+      "title": "Tirik organizmlarning ayirishi",
+      "desc": "Ayirish moddalar almashinuvining zararli mahsulotlarini chiqarish ekanini tushuntirasiz."
+     },
+     {
+      "n": 28,
+      "href": "mavzu28.html",
+      "badge": "28-mavzu",
+      "title": "Tirik organizmlarning ta’sirlanishi",
+      "desc": "Ta’sirlanish tirik organizmlarning umumiy xossasi ekanini tushuntirasiz."
+     },
+     {
+      "n": 29,
+      "href": "mavzu29.html",
+      "badge": "29-mavzu · Amaliy mashg‘ulot",
+      "title": "Tirik organizm — yaxlit sistema",
+      "desc": "Organ sistemalari o‘zaro bog‘liq ishlashini tajribada ko‘rsatasiz."
+     }
+    ]
+   },
+   {
+    "title": "5-bob. Ekologiya va barqaror rivojlanish",
+    "meta": "30–35-mavzular · 2-chorak",
+    "topics": [
+     {
+      "n": 30,
+      "href": "mavzu30.html",
+      "badge": "30-mavzu",
+      "title": "Iqlim",
+      "desc": "Ob-havo va iqlimni farqlaysiz."
+     },
+     {
+      "n": 31,
+      "href": "mavzu31.html",
+      "badge": "31-mavzu",
+      "title": "Iqlimga ta’sir etuvchi omillar",
+      "desc": "Iqlimni belgilovchi omillar (geografik kenglik, balandlik, okeandan uzoqlik, relyef, okean oqimlari)ni sanaysiz."
+     },
+     {
+      "n": 32,
+      "href": "mavzu32.html",
+      "badge": "32-mavzu",
+      "title": "Iqlim o‘zgarishining yer tabiatiga ta’siri",
+      "desc": "Global isish va uning sabablari (issiqxona gazlari)ni tushuntirasiz."
+     },
+     {
+      "n": 33,
+      "href": "mavzu33.html",
+      "badge": "33-mavzu",
+      "title": "Ekosistemalardagi o‘zaro munosabatlar",
+      "desc": "Ekosistema tarkibiy qismlarini (tirik va jonsiz) aytib berasiz."
+     },
+     {
+      "n": 34,
+      "href": "mavzu34.html",
+      "badge": "34-mavzu",
+      "title": "Ekosistemalarda energiya oqimi",
+      "desc": "Ekosistemada energiyaning asosiy manbai Quyosh ekanini tushuntirasiz."
+     },
+     {
+      "n": 35,
+      "href": "mavzu35.html",
+      "badge": "35-mavzu · Loyiha ishi",
+      "title": "Toza ichimlik suvini olish",
+      "desc": "Suvni tozalash bosqichlari (tindirish, filtrlash, adsorbsiya, zararsizlantirish)ni tushuntirasiz."
+     }
+    ]
+   },
+   {
+    "title": "6-bob. Quyosh sistemasi va koinot",
+    "meta": "36–40-mavzular · 2-chorak",
+    "topics": [
+     {
+      "n": 36,
+      "href": "mavzu36.html",
+      "badge": "36-mavzu",
+      "title": "Quyosh sistemasi",
+      "desc": "Quyosh sistemasining tarkibini (Quyosh, 8 sayyora, yo‘ldoshlar, mitti sayyoralar, asteroid va kometalar) sanaysiz."
+     },
+     {
+      "n": 37,
+      "href": "mavzu37.html",
+      "badge": "37-mavzu",
+      "title": "Yulduzlar",
+      "desc": "Yulduzlar qizigan gaz sharlari ekanini tushuntirasiz."
+     },
+     {
+      "n": 38,
+      "href": "mavzu38.html",
+      "badge": "38-mavzu",
+      "title": "Qutb yulduziga qarab mo‘ljal olish",
+      "desc": "Qutb yulduzini Katta Ayiq yulduz turkumi yordamida topasiz."
+     },
+     {
+      "n": 39,
+      "href": "mavzu39.html",
+      "badge": "39-mavzu",
+      "title": "Oy — Yerning tabiiy yo‘ldoshi",
+      "desc": "Oyni Yerning tabiiy yo‘ldoshi sifatida tavsiflaysiz."
+     },
+     {
+      "n": 40,
+      "href": "mavzu40.html",
+      "badge": "40-mavzu · Loyiha ishi",
+      "title": "Oy holatini kuzatish",
+      "desc": "Oy fazalarini bir oy davomida kuzatib, kundalik yuritasiz."
+     }
+    ]
+   },
+   {
+    "title": "7-bob. Geografik xaritalar",
+    "meta": "41–45-mavzular · 3-chorak",
+    "topics": [
+     {
+      "n": 41,
+      "href": "mavzu41.html",
+      "badge": "41-mavzu",
+      "title": "Geografik xaritalar",
+      "desc": "Geografik xarita va globusni solishtirasiz."
+     },
+     {
+      "n": 42,
+      "href": "mavzu42.html",
+      "badge": "42-mavzu · Amaliy mashg‘ulot",
+      "title": "Masshtab",
+      "desc": "Masshtabning sonli, nomli va chiziqli turlarini bir-biriga aylantirasiz."
+     },
+     {
+      "n": 43,
+      "href": "mavzu43.html",
+      "badge": "43-mavzu",
+      "title": "Geografik koordinatalar",
+      "desc": "Parallel va meridianlarni farqlaysiz."
+     },
+     {
+      "n": 44,
+      "href": "mavzu44.html",
+      "badge": "44-mavzu",
+      "title": "Joy balandligini o‘lchash",
+      "desc": "Mutlaq va nisbiy balandlikni farqlaysiz."
+     },
+     {
+      "n": 45,
+      "href": "mavzu45.html",
+      "badge": "45-mavzu · Amaliy mashg‘ulot",
+      "title": "Relyefning xaritalarda gorizontallar bilan tasvirlanishi",
+      "desc": "Gorizontallar (izogipslar) va bergshtrixlar ma’nosini tushuntirasiz."
+     }
+    ]
+   },
+   {
+    "title": "8-bob. Yer qobiqlari",
+    "meta": "46–53-mavzular · 3-chorak",
+    "topics": [
+     {
+      "n": 46,
+      "href": "mavzu46.html",
+      "badge": "46-mavzu",
+      "title": "Litosfera plitalari",
+      "desc": "Yerning ichki tuzilishi (yadro, mantiya, po‘st) va litosferani tavsiflaysiz."
+     },
+     {
+      "n": 47,
+      "href": "mavzu47.html",
+      "badge": "47-mavzu · Amaliy mashg‘ulot",
+      "title": "Vulqon maketini yasash",
+      "desc": "Vulqonning tuzilishi (magma o‘chog‘i, bo‘g‘iz, krater, konus)ni tushuntirasiz."
+     },
+     {
+      "n": 48,
+      "href": "mavzu48.html",
+      "badge": "48-mavzu",
+      "title": "Gidrosfera va uning qismlari",
+      "desc": "Gidrosferaning qismlari (okean, quruqlik suvlari, muzliklar, yer osti suvlari, atmosfera namligi)ni sanaysiz."
+     },
+     {
+      "n": 49,
+      "href": "mavzu49.html",
+      "badge": "49-mavzu",
+      "title": "Atmosfera tuzilishi",
+      "desc": "Atmosfera tarkibini (azot 78%, kislorod 21%, boshqa gazlar 1%) bilasiz."
+     },
+     {
+      "n": 50,
+      "href": "mavzu50.html",
+      "badge": "50-mavzu",
+      "title": "Havo bosimi",
+      "desc": "Atmosfera bosimi havoning og‘irligi tufayli yuzaga kelishini tushuntirasiz."
+     },
+     {
+      "n": 51,
+      "href": "mavzu51.html",
+      "badge": "51-mavzu",
+      "title": "Havo harorati",
+      "desc": "Havo Quyosh nurlaridan emas, isigan Yer yuzasidan isishini tushuntirasiz."
+     },
+     {
+      "n": 52,
+      "href": "mavzu52.html",
+      "badge": "52-mavzu · Amaliy mashg‘ulot",
+      "title": "Havo haroratining sutkalik va yillik amplitudasini aniqlash",
+      "desc": "Havo haroratining sutkalik va yillik amplitudasini hisoblaysiz."
+     },
+     {
+      "n": 53,
+      "href": "mavzu53.html",
+      "badge": "53-mavzu",
+      "title": "Biosfera",
+      "desc": "Biosfera chegaralari va boshqa qobiqlar bilan bog‘liqligini tushuntirasiz."
+     }
+    ]
+   },
+   {
+    "title": "9-bob. Mening Vatanim",
+    "meta": "54–58-mavzular · 3-chorak",
+    "topics": [
+     {
+      "n": 54,
+      "href": "mavzu54.html",
+      "badge": "54-mavzu",
+      "title": "O‘zbekiston dunyo xaritasida",
+      "desc": "O‘zbekistonning geografik o‘rnini dunyo xaritasida aniqlaysiz."
+     },
+     {
+      "n": 55,
+      "href": "mavzu55.html",
+      "badge": "55-mavzu · Amaliy mashg‘ulot",
+      "title": "O‘zbekistonning ma’muriy-hududiy bo‘linishi va chegaradosh davlatlar mozaikasi",
+      "desc": "O‘zbekistonning ma’muriy-hududiy tuzilishi (Qoraqalpog‘iston Respublikasi, 12 viloyat, Toshkent shahri)ni bilasiz."
+     },
+     {
+      "n": 56,
+      "href": "mavzu56.html",
+      "badge": "56-mavzu",
+      "title": "Mamlakatimizdagi mashhur tabiiy obyektlar",
+      "desc": "O‘zbekistonning yirik tabiiy obyektlari (daryolar, cho‘llar, tog‘lar, ko‘llar)ni xaritada ko‘rsatasiz."
+     },
+     {
+      "n": 57,
+      "href": "mavzu57.html",
+      "badge": "57-mavzu",
+      "title": "Vatanimizning muhofaza etiladigan tabiiy obyektlari",
+      "desc": "Qo‘riqxona, milliy bog‘ va buyurtmaxonalarning farqini tushuntirasiz."
+     },
+     {
+      "n": 58,
+      "href": "mavzu58.html",
+      "badge": "58-mavzu",
+      "title": "O‘zbekiston iqlimining o‘ziga xos jihatlari",
+      "desc": "O‘zbekiston iqlimining keskin kontinentalligini dalillar bilan tushuntirasiz."
+     }
+    ]
+   },
+   {
+    "title": "10-bob. Harakat va kuch",
+    "meta": "59–70-mavzular · 3-chorak",
+    "topics": [
+     {
+      "n": 59,
+      "href": "mavzu59.html",
+      "badge": "59-mavzu",
+      "title": "Harakat turlari",
+      "desc": "Mexanik harakat, trayektoriya va yo‘lni ta’riflaysiz."
+     },
+     {
+      "n": 60,
+      "href": "mavzu60.html",
+      "badge": "60-mavzu",
+      "title": "Kuch",
+      "desc": "Kuchni jismlarning o‘zaro ta’siri o‘lchovi sifatida ta’riflaysiz."
+     },
+     {
+      "n": 61,
+      "href": "mavzu61.html",
+      "badge": "61-mavzu",
+      "title": "Oddiy mexanizmlar",
+      "desc": "Oddiy mexanizmlar (richag, blok, qiya tekislik, pona, vint)ni tanib olasiz."
+     },
+     {
+      "n": 62,
+      "href": "mavzu62.html",
+      "badge": "62-mavzu",
+      "title": "Odamning tayanch-harakat sistemasi",
+      "desc": "Tayanch-harakat sistemasi skelet va muskullardan iboratligini bilasiz."
+     },
+     {
+      "n": 63,
+      "href": "mavzu63.html",
+      "badge": "63-mavzu · Amaliy mashg‘ulot",
+      "title": "Richagni muvozanatga keltirish",
+      "desc": "Richagning muvozanat shartini tajribada tekshirasiz."
+     },
+     {
+      "n": 64,
+      "href": "mavzu64.html",
+      "badge": "64-mavzu",
+      "title": "Suyuqlik va gazlarda bosim",
+      "desc": "Bosimni sirtga tik kuchning yuzaga nisbati sifatida ta’riflaysiz."
+     },
+     {
+      "n": 65,
+      "href": "mavzu65.html",
+      "badge": "65-mavzu · Amaliy mashg‘ulot",
+      "title": "Bosim tirik organizmlar hayotida",
+      "desc": "Hayvon va o‘simliklarning bosimni oshirish yoki kamaytirishga moslashuvlarini aniqlaysiz."
+     },
+     {
+      "n": 66,
+      "href": "mavzu66.html",
+      "badge": "66-mavzu",
+      "title": "Suyuqliklarda bosim",
+      "desc": "Suyuqlik og‘irligi tufayli idish tubi va devorlariga bosim berishini tushuntirasiz."
+     },
+     {
+      "n": 67,
+      "href": "mavzu67.html",
+      "badge": "67-mavzu",
+      "title": "Tutash idishlar",
+      "desc": "Tutash idishlar tushunchasini ta’riflaysiz."
+     },
+     {
+      "n": 68,
+      "href": "mavzu68.html",
+      "badge": "68-mavzu · Amaliy mashg‘ulot",
+      "title": "Tutash idishlarda suyuqliklarning joylashuvi",
+      "desc": "Tutash idishlarda bir jinsli suyuqlik sathlari tenglashishini tajribada tekshirasiz."
+     },
+     {
+      "n": 69,
+      "href": "mavzu69.html",
+      "badge": "69-mavzu",
+      "title": "Nima uchun kemalar cho‘kmaydi?",
+      "desc": "Arximed kuchini ta’riflaysiz va u siqib chiqarilgan suyuqlik og‘irligiga tengligini bilasiz."
+     },
+     {
+      "n": 70,
+      "href": "mavzu70.html",
+      "badge": "70-mavzu · Amaliy mashg‘ulot",
+      "title": "Jismlarning suzish shartlari",
+      "desc": "Jismning cho‘kish, suzish va muallaq turish shartlarini tajribada aniqlaysiz."
+     }
+    ]
+   },
+   {
+    "title": "11-bob. Energiya",
+    "meta": "71–79-mavzular · 4-chorak",
+    "topics": [
+     {
+      "n": 71,
+      "href": "mavzu71.html",
+      "badge": "71-mavzu",
+      "title": "Yorug‘lik hodisalari",
+      "desc": "Tabiiy va sun’iy yorug‘lik manbalarini farqlaysiz."
+     },
+     {
+      "n": 72,
+      "href": "mavzu72.html",
+      "badge": "72-mavzu",
+      "title": "Linzalar",
+      "desc": "Yig‘uvchi (qavariq) va sochuvchi (botiq) linzalarni farqlaysiz."
+     },
+     {
+      "n": 73,
+      "href": "mavzu73.html",
+      "badge": "73-mavzu · Amaliy mashg‘ulot",
+      "title": "Shisha prizmada yorug‘likning o‘tishi",
+      "desc": "Oq yorug‘likni prizma yordamida spektrga ajratasiz."
+     },
+     {
+      "n": 74,
+      "href": "mavzu74.html",
+      "badge": "74-mavzu",
+      "title": "Jismlarning issiqlikdan kengayishi",
+      "desc": "Qattiq jism, suyuqlik va gazlarning issiqlikdan kengayishini kuzatasiz."
+     },
+     {
+      "n": 75,
+      "href": "mavzu75.html",
+      "badge": "75-mavzu",
+      "title": "Issiqlikning uzatilishi. Qanday jismlar issiqlikni yaxshi o‘tkazadi?",
+      "desc": "Issiqlik issiq jismdan sovuq jismga uzatilishini bilasiz."
+     },
+     {
+      "n": 76,
+      "href": "mavzu76.html",
+      "badge": "76-mavzu",
+      "title": "Energiya va ekologiya",
+      "desc": "Qazilma yoqilg‘ilarning atrof-muhitga ta’sirini tushuntirasiz."
+     },
+     {
+      "n": 77,
+      "href": "mavzu77.html",
+      "badge": "77-mavzu",
+      "title": "Energiyani tejash",
+      "desc": "Energiyani tejashning iqtisodiy va ekologik ahamiyatini tushuntirasiz."
+     },
+     {
+      "n": 78,
+      "href": "mavzu78.html",
+      "badge": "78-mavzu",
+      "title": "Energiya turlari",
+      "desc": "Energiyani ish bajarish qobiliyati sifatida ta’riflaysiz."
+     },
+     {
+      "n": 79,
+      "href": "mavzu79.html",
+      "badge": "79-mavzu · Amaliy mashg‘ulot",
+      "title": "Energiya almashinuvi",
+      "desc": "Energiyaning bir turdan boshqasiga aylanishini tajribalarda kuzatasiz."
+     }
+    ]
+   },
+   {
+    "title": "12-bob. Elektr va magnit hodisalar",
+    "meta": "80–86-mavzular · 4-chorak",
+    "topics": [
+     {
+      "n": 80,
+      "href": "mavzu80.html",
+      "badge": "80-mavzu · Amaliy mashg‘ulot",
+      "title": "Jismlarning elektrlanishi",
+      "desc": "Ishqalash orqali jismlarni elektrlaysiz."
+     },
+     {
+      "n": 81,
+      "href": "mavzu81.html",
+      "badge": "81-mavzu · Amaliy mashg‘ulot",
+      "title": "Meva va sabzavotlardan elektr olish",
+      "desc": "Limon yoki kartoshkadan galvanik element (batareya) yasaysiz."
+     },
+     {
+      "n": 82,
+      "href": "mavzu82.html",
+      "badge": "82-mavzu · Amaliy mashg‘ulot",
+      "title": "Sodda elektr zanjiri",
+      "desc": "Sodda elektr zanjirini yig‘asiz va sxemasini shartli belgilar bilan chizasiz."
+     },
+     {
+      "n": 83,
+      "href": "mavzu83.html",
+      "badge": "83-mavzu",
+      "title": "Lampochkalarning ulanish shakllari",
+      "desc": "Iste’molchilarni ketma-ket va parallel ulashni farqlaysiz."
+     },
+     {
+      "n": 84,
+      "href": "mavzu84.html",
+      "badge": "84-mavzu",
+      "title": "Elektr xavfsizligi choralari",
+      "desc": "Elektr tokining inson organizmiga xavfini tushuntirasiz."
+     },
+     {
+      "n": 85,
+      "href": "mavzu85.html",
+      "badge": "85-mavzu",
+      "title": "Magnit bizning hayotimizda",
+      "desc": "Doimiy magnit va uning qutblarini tavsiflaysiz."
+     },
+     {
+      "n": 86,
+      "href": "mavzu86.html",
+      "badge": "86-mavzu · Amaliy mashg‘ulot",
+      "title": "Magnitdan foydalanish",
+      "desc": "Igna va magnit yordamida qo‘lbola kompas yasaysiz."
+     }
+    ]
+   }
+  ],
+  "pages": [
+   "annotatsiya.html",
+   "oqituvchi.html",
+   "laboratoriya.html"
+  ]
+ },
+ "fizika-7": {
+  "repo": "7-Fizika",
+  "siteTitle": "Fizika 7",
+  "chapters": [
+   {
+    "title": "I chorak. Fizika — tabiat haqidagi fan. O‘lchashlar",
+    "meta": "1–11-mavzular",
+    "topics": [
+     {
+      "n": 1,
+      "href": "mavzu1.html",
+      "badge": "1-mavzu · 2 soat",
+      "title": "Fizika fani nimani o‘rganadi? Fizik hodisalar",
+      "desc": "Fizika tabiat hodisalarini o‘rganuvchi fan ekanini tushunish; jism, modda va fizik hodisani farqlash."
+     },
+     {
+      "n": 2,
+      "href": "mavzu2.html",
+      "badge": "2-mavzu · 1 soat",
+      "title": "Fizika fanini o‘rganishdagi muhim tamoyillar",
+      "desc": "Ilmiy bilish bosqichlarini (kuzatish, faraz, tajriba, xulosa) tushunish va qo‘llash."
+     },
+     {
+      "n": 3,
+      "href": "mavzu3.html",
+      "badge": "3-mavzu · 2 soat",
+      "title": "Fizika fanini o‘rganishda qanday ko‘nikmalarga ega bo‘lish kerak?",
+      "desc": "Kuzatish, o‘lchash, ma’lumotni qayd etish va tahlil qilish ko‘nikmalarini rivojlantirish."
+     },
+     {
+      "n": 4,
+      "href": "mavzu4.html",
+      "badge": "4-mavzu · 2 soat",
+      "title": "Laboratoriya jihozlari va qurilmalar",
+      "desc": "Asosiy o‘lchov asboblarini tanish, ularning bo‘linish qiymati va o‘lchash chegarasini aniqlash."
+     },
+     {
+      "n": 5,
+      "href": "mavzu5.html",
+      "badge": "5-mavzu · 1 soat",
+      "title": "Fizika laboratoriya xonasida texnika xavfsizligi qoidalari",
+      "desc": "Laboratoriyada xavfsiz ishlash qoidalarini bilish va favqulodda holatlarda to‘g‘ri harakat qilish."
+     },
+     {
+      "n": 6,
+      "href": "mavzu6.html",
+      "badge": "6-mavzu · 1 soat",
+      "title": "Fizika va texnologiya",
+      "desc": "Fizika yutuqlari zamonaviy texnika va texnologiyalarning asosi ekanini tushunish."
+     },
+     {
+      "n": 7,
+      "href": "mavzu7.html",
+      "badge": "7-mavzu · 1 soat",
+      "title": "Nima uchun o‘lchashlarni amalga oshirish kerak?",
+      "desc": "O‘lchash zaruriyatini, sezgi organlarimiz aldanishi mumkinligini va o‘lchov birligining ahamiyatini tushunish."
+     },
+     {
+      "n": 8,
+      "href": "mavzu8.html",
+      "badge": "8-mavzu · 1 soat",
+      "title": "Fizik kattaliklar va Xalqaro birliklar sistemasi (XBS)",
+      "desc": "Fizik kattalik, uning birligi va XBS asosiy birliklarini bilish; karrali va ulushli birliklarni o‘tkazish."
+     },
+     {
+      "n": 9,
+      "href": "mavzu9.html",
+      "badge": "9-mavzu · 1 soat",
+      "title": "Uzunlikni qanday o‘lchaymiz?",
+      "desc": "Chizg‘ich, o‘lchov tasmasi va shtangensirkul bilan uzunlikni o‘lchash; kichik va katta uzunliklarni o‘lchash usullarini bilish."
+     },
+     {
+      "n": 10,
+      "href": "mavzu10.html",
+      "badge": "10-mavzu · 2 soat",
+      "title": "Yuzani qanday o‘lchaymiz?",
+      "desc": "To‘g‘ri va noto‘g‘ri shakldagi sirtlar yuzini o‘lchash va hisoblash; yuza birliklarini o‘tkazish."
+     },
+     {
+      "n": 11,
+      "href": "mavzu11.html",
+      "badge": "11-mavzu · 1 soat",
+      "title": "Amaliy topshiriq: Inson tanasi qismlarining uzunligini o‘lchash",
+      "desc": "O‘lchov tasmasi va chizg‘ich bilan tana qismlari uzunligini o‘lchash, natijalarni jadvalga yozish va nisbatlarni tahlil qilish."
+     }
+    ]
+   },
+   {
+    "title": "II chorak. O‘lchashlar va mexanik harakat",
+    "meta": "12–18-mavzular",
+    "topics": [
+     {
+      "n": 12,
+      "href": "mavzu12.html",
+      "badge": "12-mavzu · 2 soat",
+      "title": "Hajmni qanday o‘lchaymiz?",
+      "desc": "Suyuqlik va qattiq jismlar hajmini menzurka va hisoblash yo‘li bilan aniqlash; hajm birliklarini o‘tkazish."
+     },
+     {
+      "n": 13,
+      "href": "mavzu13.html",
+      "badge": "13-mavzu · 2 soat",
+      "title": "Massani qanday o‘lchaymiz?",
+      "desc": "Massani jismning inertlik va tortishish xossasi o‘lchovi sifatida tushunish, tarozida o‘lchash; zichlik tushunchasi bilan tanishish."
+     },
+     {
+      "n": 14,
+      "href": "mavzu14.html",
+      "badge": "14-mavzu · 2 soat",
+      "title": "Vaqtni qanday o‘lchaymiz?",
+      "desc": "Vaqt birliklarini bilish, sekundomer bilan vaqt oralig‘ini o‘lchash, davriy jarayonlar orqali vaqt o‘lchash tamoyilini tushunish."
+     },
+     {
+      "n": 15,
+      "href": "mavzu15.html",
+      "badge": "15-mavzu · 1 soat",
+      "title": "Jismlarning mexanik harakati",
+      "desc": "Mexanik harakat, sanoq jismi, trayektoriya va yo‘l tushunchalarini bilish; harakat nisbiyligini tushuntirish."
+     },
+     {
+      "n": 16,
+      "href": "mavzu16.html",
+      "badge": "16-mavzu · 2 soat",
+      "title": "Tezlik",
+      "desc": "Tekis harakat tezligini hisoblash, tezlik birliklarini o‘tkazish va o‘rtacha tezlik tushunchasini qo‘llash."
+     },
+     {
+      "n": 17,
+      "href": "mavzu17.html",
+      "badge": "17-mavzu · 1 soat",
+      "title": "Tezlikni o‘lchash",
+      "desc": "Yo‘l va vaqtni o‘lchab tezlikni tajribada aniqlash, o‘lchash xatoligini baholash."
+     },
+     {
+      "n": 18,
+      "href": "mavzu18.html",
+      "badge": "18-mavzu · 1 soat",
+      "title": "Yo‘l va tezlik grafiklari",
+      "desc": "Tekis harakatning yo‘l–vaqt va tezlik–vaqt grafiklarini chizish va ulardan ma’lumot o‘qish."
+     }
+    ]
+   },
+   {
+    "title": "III chorak. Kuchlar, ish va energiya",
+    "meta": "19–30-mavzular",
+    "topics": [
+     {
+      "n": 19,
+      "href": "mavzu19.html",
+      "badge": "19-mavzu · 1 soat",
+      "title": "Kuchlar",
+      "desc": "Kuchni jismlarning o‘zaro ta’siri o‘lchovi sifatida tushunish; kuch ta’sirida tezlik va shakl o‘zgarishini tushuntirish."
+     },
+     {
+      "n": 20,
+      "href": "mavzu20.html",
+      "badge": "20-mavzu · 1 soat",
+      "title": "Kuchning son qiymati va yo‘nalishi",
+      "desc": "Kuchni vektor kattalik sifatida tasvirlash; bir to‘g‘ri chiziq bo‘ylab yo‘nalgan kuchlarni qo‘shish (teng ta’sir etuvchi kuch)."
+     },
+     {
+      "n": 21,
+      "href": "mavzu21.html",
+      "badge": "21-mavzu · 2 soat",
+      "title": "Gravitatsiya kuchi",
+      "desc": "Butun olam tortishishi va og‘irlik kuchini tushunish; F=mg formulasi bilan og‘irlik kuchini hisoblash; massa va og‘irlikni farqlash."
+     },
+     {
+      "n": 22,
+      "href": "mavzu22.html",
+      "badge": "22-mavzu · 2 soat",
+      "title": "Ishqalanish kuchi",
+      "desc": "Ishqalanish kuchining sabablari, turlari va bog‘liqliklarini tushunish; ishqalanishni oshirish va kamaytirish usullarini baholash."
+     },
+     {
+      "n": 23,
+      "href": "mavzu23.html",
+      "badge": "23-mavzu · 1 soat",
+      "title": "Havoning qarshiligi",
+      "desc": "Havo qarshiligi kuchini tushunish, uning tezlik, shakl va yuzaga bog‘liqligini tushuntirish."
+     },
+     {
+      "n": 24,
+      "href": "mavzu24.html",
+      "badge": "24-mavzu · 1 soat",
+      "title": "Elastiklik kuchi",
+      "desc": "Deformatsiya va elastiklik kuchini tushunish; Guk qonunini qo‘llash."
+     },
+     {
+      "n": 25,
+      "href": "mavzu25.html",
+      "badge": "25-mavzu · 1 soat",
+      "title": "Laboratoriya ishi. Prujina bikrligini aniqlash",
+      "desc": "Prujinaga osilgan yuklar yordamida Guk qonunini tekshirish va prujina bikrligini aniqlash."
+     },
+     {
+      "n": 26,
+      "href": "mavzu26.html",
+      "badge": "26-mavzu · 1 soat",
+      "title": "Mexanik ish deganda nimani tushunamiz?",
+      "desc": "Mexanik ish tushunchasini, uning bajarilish shartlarini bilish va A=F s bilan hisoblash."
+     },
+     {
+      "n": 27,
+      "href": "mavzu27.html",
+      "badge": "27-mavzu · 2 soat",
+      "title": "Energiya nima?",
+      "desc": "Energiyani jismning ish bajara olish qobiliyati sifatida tushunish; energiya birligi va manbalarini bilish."
+     },
+     {
+      "n": 28,
+      "href": "mavzu28.html",
+      "badge": "28-mavzu · 3 soat",
+      "title": "Energiyaning qanday turlari bor?",
+      "desc": "Kinetik va potensial energiyani hisoblash; energiyaning boshqa turlari (issiqlik, kimyoviy, elektr, yorug‘lik, tovush, yadro) bilan tanishish."
+     },
+     {
+      "n": 29,
+      "href": "mavzu29.html",
+      "badge": "29-mavzu · 1 soat",
+      "title": "Loyiha ishlari taqdimoti",
+      "desc": "Energiya mavzusidagi mini-loyihani rejalashtirish, bajarish va taqdim etish; tengdoshlar ishini mezon asosida baholash."
+     },
+     {
+      "n": 30,
+      "href": "mavzu30.html",
+      "badge": "30-mavzu · 1 soat",
+      "title": "Energiyaning bir turdan boshqa turga aylanishi va uzatilishi",
+      "desc": "Energiya aylanishlari zanjirini tuzish, energiya uzatilish usullarini va foydali ish koeffitsiyentini tushunish."
+     }
+    ]
+   },
+   {
+    "title": "IV chorak. Energiya saqlanishi, quvvat va koinot",
+    "meta": "31–40-mavzular",
+    "topics": [
+     {
+      "n": 31,
+      "href": "mavzu31.html",
+      "badge": "31-mavzu · 2 soat",
+      "title": "Energiya saqlanishi",
+      "desc": "Energiyaning saqlanish qonunini tushunish va mexanik energiya saqlanishini masalalarda qo‘llash."
+     },
+     {
+      "n": 32,
+      "href": "mavzu32.html",
+      "badge": "32-mavzu · 1 soat",
+      "title": "Mexanik quvvat",
+      "desc": "Quvvatni ish bajarish tezligi sifatida tushunish va N=A/t bilan hisoblash."
+     },
+     {
+      "n": 33,
+      "href": "mavzu33.html",
+      "badge": "33-mavzu · 1 soat",
+      "title": "Laboratoriya ishi. Jismni vertikal ko‘tarishda va gorizontal ko‘chirishda bajarilgan ishni hisoblash",
+      "desc": "Dinamometr va chizg‘ich yordamida jismni vertikal ko‘tarishda va gorizontal sirt bo‘ylab tekis ko‘chirishda bajarilgan ishni o‘lchash va taqqoslash."
+     },
+     {
+      "n": 34,
+      "href": "mavzu34.html",
+      "badge": "34-mavzu · 1 soat",
+      "title": "Quyosh, Yer va Oy",
+      "desc": "Yerning sutkalik va yillik harakatini, Oy fazalarini, Quyosh va Oy tutilishlarini tushuntirish."
+     },
+     {
+      "n": 35,
+      "href": "mavzu35.html",
+      "badge": "35-mavzu · 1 soat",
+      "title": "Quyosh sistemasi",
+      "desc": "Quyosh sistemasining tuzilishi, sayyoralar va boshqa jismlarni bilish; masofa va o‘lchamlar masshtabini tasavvur qilish."
+     },
+     {
+      "n": 36,
+      "href": "mavzu36.html",
+      "badge": "36-mavzu · 1 soat",
+      "title": "Quyosh sistemasidan tashqaridagi koinot",
+      "desc": "Yulduzlar, galaktikalar va koinot masshtablari haqida tasavvur hosil qilish; yorug‘lik yilidan foydalanish."
+     },
+     {
+      "n": 37,
+      "href": "mavzu37.html",
+      "badge": "37-mavzu · 2 soat",
+      "title": "Amaliy ish: Tungi osmonda yulduzlar turkumlarini kuzatish va qutb yulduzi orqali ufq tomonlarini aniqlash",
+      "desc": "Katta Ayiq yulduz turkumini topish, u orqali Qutb yulduzini aniqlash va ufq tomonlarini belgilash; joyning geografik kengligini baholash."
+     },
+     {
+      "n": 38,
+      "href": "mavzu38.html",
+      "badge": "38-mavzu · 2 soat",
+      "title": "Koinotni o‘rganish",
+      "desc": "Koinotni o‘rganish usullari (teleskoplar, kosmik apparatlar, sun’iy yo‘ldoshlar) va kosmonavtika yutuqlarini bilish."
+     },
+     {
+      "n": 39,
+      "href": "mavzu39.html",
+      "badge": "39-mavzu · 1 soat",
+      "title": "Astronomiya fanining qisqacha rivojlanish tarixi",
+      "desc": "Astronomiya rivojining asosiy bosqichlari va Markaziy Osiyo olimlarining hissasini bilish."
+     },
+     {
+      "n": 40,
+      "href": "mavzu40.html",
+      "badge": "40-mavzu · 1 soat",
+      "title": "«Olamning fizik manzarasi» mavzusida erkin suhbat (yoki ekskursiya)",
+      "desc": "Yil davomida o‘rganilgan bilimlarni umumlashtirish: mikrodunyodan koinotgacha olamning yaxlit fizik manzarasini shakllantirish."
+     }
+    ]
+   }
+  ],
+  "pages": [
+   "annotatsiya.html",
+   "nazorat.html",
+   "standartlar.html",
+   "laboratoriya.html"
+  ]
+ }
+}

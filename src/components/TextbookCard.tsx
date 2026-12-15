@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Textbook } from '../data/types'
-import { bookPath, subjectName } from '../services/content'
+import { bookPath, getSite, siteTopicCount, subjectName } from '../services/content'
 import { Book3D } from './BookCover'
 
 export function TextbookCard({ book }: { book: Textbook }) {
   const [hover, setHover] = useState(false)
+  const site = getSite(book.id)
   return (
     <Link
       to={bookPath(book)}
@@ -31,6 +32,10 @@ export function TextbookCard({ book }: { book: Textbook }) {
             {book.grade}-sinf — {subjectName[book.subject]}
           </p>
           <p className="mt-1 text-[13px] text-ink-2 sm:text-[15px]">{book.tagline}</p>
+          <p className="mt-2 flex items-center gap-1.5 text-[12px] text-ink-3 sm:text-[13px]">
+            <span className={`h-1.5 w-1.5 rounded-full ${site ? 'bg-[#34A853]' : 'bg-line'}`} aria-hidden="true" />
+            {site ? `${siteTopicCount(site)} ta mavzu · sayt ochiq` : 'Sayt tayyorlanmoqda'}
+          </p>
         </div>
       </div>
     </Link>

@@ -1,9 +1,10 @@
+import { repoUrl, textbookRepos } from './sites'
 import type { Textbook } from './types'
 
 // NAMUNA: chapter and lesson titles below are illustrative samples written for this prototype.
 // They are NOT the official curriculum. Replace them with the real textbook content (see README).
 
-const repo = (name: string) => `https://github.com/Dadaxon82/${name}`
+const repo = (id: string) => repoUrl(textbookRepos[id])
 
 export const textbooks: Textbook[] = [
   {
@@ -14,7 +15,7 @@ export const textbooks: Textbook[] = [
     tagline: 'Harakat va o‘lchash',
     accent: '#356BFF',
     cover: 'measure',
-    repo: repo('6-Fizika'),
+    repo: repo('fizika-6'),
     chapters: [
       {
         id: 'b1',
@@ -84,7 +85,7 @@ export const textbooks: Textbook[] = [
     tagline: 'Kuch va mexanik harakat',
     accent: '#34A853',
     cover: 'force',
-    repo: repo('7-Fizika'),
+    repo: repo('fizika-7'),
     chapters: [
       {
         id: 'b1',
@@ -136,7 +137,7 @@ export const textbooks: Textbook[] = [
     tagline: 'Elektr va magnit maydon',
     accent: '#FF8B32',
     cover: 'field',
-    repo: repo('8-Fizika'),
+    repo: repo('fizika-8'),
     chapters: [
       {
         id: 'b1',
@@ -188,7 +189,7 @@ export const textbooks: Textbook[] = [
     tagline: 'Molekulalar va issiqlik',
     accent: '#8756E8',
     cover: 'molecules',
-    repo: repo('9-Fizika'),
+    repo: repo('fizika-9'),
     chapters: [
       {
         id: 'b1',
@@ -227,7 +228,7 @@ export const textbooks: Textbook[] = [
     tagline: 'Mexanik tizimlar va tebranishlar',
     accent: '#1E40AF',
     cover: 'oscillation',
-    repo: repo('10-Fizika'),
+    repo: repo('fizika-10'),
     chapters: [
       {
         id: 'b1',
@@ -294,7 +295,7 @@ export const textbooks: Textbook[] = [
     tagline: 'Atom va kvant fizikasi',
     accent: '#FF4949',
     cover: 'atom',
-    repo: repo('11-Fizika'),
+    repo: repo('fizika-11'),
     chapters: [
       {
         id: 'b1',
@@ -358,7 +359,7 @@ export const textbooks: Textbook[] = [
     tagline: 'Sayyoralar, yulduzlar va orbitalar',
     accent: '#16234A',
     cover: 'cosmos',
-    repo: repo('11-Astronomiya'),
+    repo: repo('astronomiya-11'),
     chapters: [
       {
         id: 'b1',

@@ -1,11 +1,11 @@
-import { Download, FileText, FolderGit2, Search } from 'lucide-react'
+import { ArrowUpRight, Download, FileText, FolderGit2, Search } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Book3D } from '../components/BookCover'
-import { ChapterAccordion, useBookmarks, useCompleted } from '../components/ChapterAccordion'
+import { ChapterAccordion, SiteChapterAccordion, useBookmarks, useCompleted } from '../components/ChapterAccordion'
 import { Reveal, SampleBadge } from '../components/Reveal'
 import { norm } from '../components/SearchModal'
-import { bookLabel, firstReadableLesson, flatLessons, getTextbook, lessonPath, subjectName } from '../services/content'
+import { bookLabel, firstReadableLesson, flatLessons, getSite, getTextbook, lessonPath, sitePageLabel, siteTopicCount, subjectName } from '../services/content'
 import { keys, useStored, type LastRead } from '../services/storage'
 import NotFound from './NotFound'
 
@@ -19,6 +19,7 @@ export default function TextbookPage() {
   const done = useCompleted()
   if (!book) return <NotFound />
 
+  const site = getSite(book.id)
   const lessons = flatLessons(book)
   const completed = lessons.filter((l) => done.has(`${book.id}/${l.id}`)).length
   const pct = Math.round((completed / lessons.length) * 100)
@@ -26,6 +27,23 @@ export default function TextbookPage() {
   const saved = bm.list.filter((b) => b.book === bookLabel(book))
   const words = norm(q).split(/\s+/).filter(Boolean)
   const filter = words.length ? (title: string) => words.every((w) => norm(title).includes(w)) : undefined
+  const siteHits = site && filter ? site.chapters.some((c) => c.topics.some((t) => filter(`${t.title} ${t.desc}`))) : true
+  const sampleHits = !filter || lessons.some((l) => filter(l.title))
+
+  const searchBox = (
+    <label className="flex h-12 w-full items-center gap-3 rounded-full border border-line px-5 sm:w-[300px]">
+      <Search size={17} className="text-ink-3" />
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Mavzuni qidirish" className="flex-1 bg-transparent text-[16px] outline-none placeholder:text-ink-3" aria-label="Mavzuni qidirish" />
+    </label>
+  )
+  const samples = (
+    <div className="mt-6 border-t border-line">
+      {book.chapters.map((c, i) => (
+        <ChapterAccordion key={c.id} book={book} chapter={c} defaultOpen={!site && i === 0} filter={filter} />
+      ))}
+      {!sampleHits && <p className="py-10 text-ink-2">Mos mavzu topilmadi.</p>}
+    </div>
+  )
 
   return (
     <div className="container-x py-12 sm:py-20">
@@ -43,29 +61,43 @@ export default function TextbookPage() {
         <Reveal delay={0.08}>
           <div className="flex items-center gap-3">
             <p className="eyebrow">{subjectName[book.subject]}</p>
-            <SampleBadge />
+            {site ? (
+              <span className="inline-flex h-6 items-center gap-1.5 rounded-full bg-[#34A853]/10 px-2.5 text-[12px] font-medium text-[#1E7A3A]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#34A853]" /> Darslik sayti ochiq
+              </span>
+            ) : (
+              <span className="inline-flex h-6 items-center rounded-full border border-line bg-surface px-2.5 text-[12px] font-medium text-ink-2">Sayt tayyorlanmoqda</span>
+            )}
           </div>
           <h1 className="display mt-4 text-[clamp(44px,6vw,84px)]">{book.grade}-sinf {book.title}</h1>
-          <p className="mt-4 text-[20px] text-ink-2 sm:text-[22px]">{book.tagline}</p>
-
-          <div className="mt-8 max-w-[520px]">
-            <div className="flex justify-between text-[14px] text-ink-2">
-              <span>O‘zlashtirish darajasi</span>
-              <span className="tabular-nums">{completed}/{lessons.length} mavzu · {pct}%</span>
-            </div>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="O‘qish jarayoni">
-              <div className="h-full rounded-full transition-[width] duration-700" style={{ width: `${pct}%`, background: book.accent }} />
-            </div>
-          </div>
+          <p className="mt-4 text-[20px] text-ink-2 sm:text-[22px]">
+            {site ? `${site.siteTitle} · ${siteTopicCount(site)} ta mavzu · ${site.chapters.length} bo‘lim` : book.tagline}
+          </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link to={continuePath} className="btn btn-dark btn-lg">
-              {last && continuePath === last.path ? 'O‘qishni davom ettirish' : 'O‘qishni boshlash'} <span className="arrow">→</span>
-            </Link>
+            {site ? (
+              <a href={site.url} target="_blank" rel="noreferrer" className="btn btn-dark btn-lg">
+                Darslikni ochish <ArrowUpRight size={18} className="arrow" />
+              </a>
+            ) : (
+              <Link to={continuePath} className="btn btn-dark btn-lg">
+                {last && continuePath === last.path ? 'O‘qishni davom ettirish' : 'Namuna darsni ochish'} <span className="arrow">→</span>
+              </Link>
+            )}
             <a href={book.repo} target="_blank" rel="noreferrer" className="btn btn-light btn-lg">
-              <FolderGit2 size={18} strokeWidth={1.6} /> Darslik repozitoriysi
+              <FolderGit2 size={18} strokeWidth={1.6} /> Repozitoriy
             </a>
           </div>
+
+          {site && site.pages.length > 0 && (
+            <div className="mt-6 flex flex-wrap gap-2">
+              {site.pages.map((p) => (
+                <a key={p} href={site.url + p} target="_blank" rel="noreferrer" className="chip h-9 gap-1.5 text-[14px]">
+                  {sitePageLabel[p] ?? p.replace('.html', '')} <ArrowUpRight size={14} />
+                </a>
+              ))}
+            </div>
+          )}
 
           <div className="mt-6 flex flex-wrap items-center gap-3 text-[15px] text-ink-2">
             {book.pdf ? (
@@ -77,13 +109,13 @@ export default function TextbookPage() {
                   <Download size={16} /> Yuklab olish
                 </a>
               </>
-            ) : (
-              <span className="inline-flex items-center gap-2"><FileText size={16} /> PDF fayl hali qo‘shilmagan.</span>
-            )}
+            ) : null}
           </div>
-          <p className="mt-6 max-w-[60ch] text-[14px] leading-relaxed text-ink-3">
-            Bu sahifadagi boblar va mavzular — namuna. Rasmiy darslik matni hali qo‘shilmagan; u darslik repozitoriysiga yuklangach, shu yerda ko‘rinadi.
-          </p>
+          {!site && (
+            <p className="mt-2 max-w-[60ch] text-[14px] leading-relaxed text-ink-3">
+              Bu darslikning sayti hali e’lon qilinmagan. Repozitoriyga sayt (index.html) yuklangach, mundarija shu yerda avtomatik paydo bo‘ladi. Hozircha quyida namuna darslar bor.
+            </p>
+          )}
         </Reveal>
       </div>
 
@@ -94,26 +126,50 @@ export default function TextbookPage() {
       )}
 
       <div className="mt-20 grid gap-12 lg:grid-cols-[1fr_320px] lg:gap-16">
-        <section aria-labelledby="toc">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <h2 id="toc" className="headline text-[36px] sm:text-[44px]">Mundarija</h2>
-            <label className="flex h-12 w-full items-center gap-3 rounded-full border border-line px-5 sm:w-[300px]">
-              <Search size={17} className="text-ink-3" />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Mavzuni qidirish" className="flex-1 bg-transparent text-[16px] outline-none placeholder:text-ink-3" aria-label="Mavzuni qidirish" />
-            </label>
-          </div>
-          <div className="mt-6 border-t border-line">
-            {book.chapters.map((c, i) => (
-              <ChapterAccordion key={c.id} book={book} chapter={c} defaultOpen={i === 0} filter={filter} />
-            ))}
-            {filter && !lessons.some((l) => filter(l.title)) && <p className="py-10 text-ink-2">Mos mavzu topilmadi.</p>}
-          </div>
-        </section>
+        <div className="min-w-0">
+          <section aria-labelledby="toc">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2 id="toc" className="headline text-[36px] sm:text-[44px]">Mundarija</h2>
+                {site && <p className="mt-2 text-[15px] text-ink-2">Mavzular darslik saytida yangi oynada ochiladi.</p>}
+              </div>
+              {searchBox}
+            </div>
+            {site ? (
+              <div className="mt-6 border-t border-line">
+                {site.chapters.map((c, i) => (
+                  <SiteChapterAccordion key={c.title} chapter={c} base={site.url} accent={book.accent} defaultOpen={i === 0} filter={filter} />
+                ))}
+                {!siteHits && <p className="py-10 text-ink-2">Mos mavzu topilmadi.</p>}
+              </div>
+            ) : (
+              samples
+            )}
+          </section>
+
+          {site && (
+            <section aria-labelledby="samples" className="mt-20">
+              <div className="flex flex-wrap items-center gap-3">
+                <h2 id="samples" className="headline text-[28px] sm:text-[34px]">Interaktiv namuna darslar</h2>
+                <SampleBadge />
+              </div>
+              <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-ink-2">
+                Shu platformadagi qo‘shimcha darslar: formulalar, simulyatsiyalar va testlar bilan. Ular darslik matni emas.
+              </p>
+              {samples}
+            </section>
+          )}
+        </div>
         <aside className="lg:pt-[88px]">
           <div className="panel p-6">
-            <p className="text-[17px] font-medium">Saqlanganlar</p>
+            <p className="text-[17px] font-medium">O‘zlashtirish darajasi</p>
+            <p className="mt-1 text-[14px] text-ink-2">Namuna darslar bo‘yicha · {completed}/{lessons.length}</p>
+            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="O‘qish jarayoni">
+              <div className="h-full rounded-full transition-[width] duration-700" style={{ width: `${pct}%`, background: book.accent }} />
+            </div>
+            <p className="mt-6 text-[17px] font-medium">Saqlanganlar</p>
             {saved.length === 0 ? (
-              <p className="mt-2 text-[15px] leading-relaxed text-ink-2">Mavzu yonidagi belgi orqali kerakli darslarni saqlab qo‘ying.</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-2">Namuna dars yonidagi belgi orqali kerakli darslarni saqlab qo‘ying.</p>
             ) : (
               <ul className="mt-3 space-y-1">
                 {saved.map((b) => (

@@ -6,15 +6,25 @@ Maktab o‘quvchilari uchun xalqaro talablar asosida elektron darslik: 6–11-si
 
 > Saytdagi boblar, mavzular, test savollari va masalalar — **namuna** (prototip uchun yozilgan). Ular rasmiy darslik matni emas. Haqiqiy darslik materiallari quyidagi repozitoriylarga yuklangach, ularni `src/data/` fayllariga ko‘chirish kerak.
 
-| Darslik | Repozitoriy |
-|---|---|
-| 6-sinf Fizika | https://github.com/Dadaxon82/6-Fizika |
-| 7-sinf Fizika | https://github.com/Dadaxon82/7-Fizika |
-| 8-sinf Fizika | https://github.com/Dadaxon82/8-Fizika |
-| 9-sinf Fizika | https://github.com/Dadaxon82/9-Fizika |
-| 10-sinf Fizika | https://github.com/Dadaxon82/10-Fizika |
-| 11-sinf Fizika | https://github.com/Dadaxon82/11-Fizika |
-| 11-sinf Astronomiya | https://github.com/Dadaxon82/11-Astronomiya |
+| Darslik | Sayt | Repozitoriy |
+|---|---|---|
+| 6-sinf Fizika (Tabiiy fanlar) | https://dadaxon82.github.io/6-Fizika/ | https://github.com/Dadaxon82/6-Fizika |
+| 7-sinf Fizika | https://dadaxon82.github.io/7-Fizika/ | https://github.com/Dadaxon82/7-Fizika |
+| 8-sinf Fizika | https://dadaxon82.github.io/8-Fizika/ | https://github.com/Dadaxon82/8-Fizika |
+| 9-sinf Fizika | https://dadaxon82.github.io/9-Fizika/ | https://github.com/Dadaxon82/9-Fizika |
+| 10-sinf Fizika | https://dadaxon82.github.io/10-Fizika/ | https://github.com/Dadaxon82/10-Fizika |
+| 11-sinf Fizika | https://dadaxon82.github.io/11-Fizika/ | https://github.com/Dadaxon82/11-Fizika |
+| 11-sinf Astronomiya | https://dadaxon82.github.io/11-Astranomiya/ | https://github.com/Dadaxon82/11-Astranomiya |
+
+## Darslik saytlarini ulash
+
+Har bir darslik o‘z repozitoriysida alohida sayt sifatida yuritiladi. Asosiy sayt ularni shunday birlashtiradi:
+
+- Repozitoriy nomlari faqat bitta joyda: `src/data/sites.ts`. Yangi darslik qo‘shish yoki nomni o‘zgartirish uchun shu faylni tahrirlang.
+- `npm run sync` har bir darslik reposidagi `index.html` dan mundarijani (boblar, mavzular, qo‘shimcha sahifalar) o‘qib, `src/data/generated/sites.json` ga yozadi. Darslik saytlaridagi yangi alifbo harflari (Ö, Ğ, Ş, Ç) asosiy saytda O‘, G‘, Sh, Ch shaklida ko‘rsatiladi.
+- GitHub Actions har push’da va har kuni soat 06:00 da (Toshkent vaqti) `sync` ni ishga tushirib, saytni qayta joylaydi. Shuning uchun darslik saytiga kiritilgan yangi mavzular bir kun ichida asosiy saytda paydo bo‘ladi. Darhol yangilash uchun Actions bo‘limida “Run workflow” tugmasini bosing.
+- Sayti hali yo‘q darslik “Sayt tayyorlanmoqda” deb ko‘rsatiladi va namuna darslar ochiladi. Repo vaqtincha o‘qilmasa, oldingi mundarija saqlanib qoladi.
+- Mundarija olinishi uchun darslik sayti `index.html` da 6-Fizika va 7-Fizika’dagi tuzilmani saqlashi kerak: `id="mavzular"` bo‘limi, `h3.mod-h` bob sarlavhalari va `a.card[href="mavzuN.html"]` mavzu kartalari.
 
 ## Texnologiyalar
 

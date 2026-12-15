@@ -1,9 +1,9 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { Bookmark, BookmarkCheck, CircleCheck, Plus } from 'lucide-react'
+import { ArrowUpRight, Bookmark, BookmarkCheck, CircleCheck, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Chapter, Textbook } from '../data/types'
-import { bookLabel, lessonPath } from '../services/content'
+import { bookLabel, lessonPath, type SiteChapter } from '../services/content'
 import { keys, useStored, type LastRead } from '../services/storage'
 import { ease } from './Reveal'
 
@@ -86,6 +86,50 @@ export function ChapterAccordion({ book, chapter, defaultOpen, filter }: { book:
                 </li>
               )
             })}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+/** Chapter of a textbook's own website: topics open the live page in a new tab. */
+export function SiteChapterAccordion({ chapter, base, accent, defaultOpen, filter }: { chapter: SiteChapter; base: string; accent: string; defaultOpen?: boolean; filter?: (title: string) => boolean }) {
+  const [open, setOpen] = useState(!!defaultOpen)
+  const topics = chapter.topics.filter((t) => !filter || filter(`${t.title} ${t.desc}`))
+  if (filter && topics.length === 0) return null
+  const isOpen = open || !!filter
+  const id = `site-${base}-${chapter.title}`.replace(/\W+/g, '-')
+  return (
+    <div className="border-b border-line">
+      <h3>
+        <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={() => setOpen((o) => !o)} className="flex w-full items-center justify-between gap-4 py-6 text-left">
+          <span>
+            <span className="block text-[19px] font-[450] tracking-[-0.01em] sm:text-[22px]">{chapter.title}</span>
+            {chapter.meta && <span className="mt-1 block text-[14px] text-ink-3">{chapter.meta}</span>}
+          </span>
+          <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line transition-transform duration-500 ${isOpen ? 'rotate-45' : ''}`} style={{ transitionTimingFunction: 'cubic-bezier(.22,1,.36,1)' }}>
+            <Plus size={16} />
+          </span>
+        </button>
+      </h3>
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.ul id={id} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.5, ease }} className="overflow-hidden">
+            {topics.map((t) => (
+              <li key={t.n} className="pb-2">
+                <a href={base + t.href} target="_blank" rel="noreferrer" className="group flex items-start gap-4 rounded-2xl px-3 py-3 transition-colors hover:bg-surface sm:px-4">
+                  <span className="mt-0.5 flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full px-1.5 text-[12px] font-medium tabular-nums text-white" style={{ background: accent }}>{t.n}</span>
+                  <span className="flex-1">
+                    <span className="block text-[16px] text-ink sm:text-[17px]">{t.title}</span>
+                    {t.desc && <span className="mt-1 block text-[14px] leading-snug text-ink-2">{t.desc}</span>}
+                    {t.badge.includes('·') && <span className="mt-1.5 inline-block text-[12px] text-ink-3">{t.badge.split('·').slice(1).join('·').trim()}</span>}
+                  </span>
+                  <ArrowUpRight size={18} className="mt-1 shrink-0 text-ink-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                  <span className="sr-only">(yangi oynada ochiladi)</span>
+                </a>
+              </li>
+            ))}
           </motion.ul>
         )}
       </AnimatePresence>

@@ -1,13 +1,13 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { BookOpen, Calculator, CornerDownLeft, FlaskConical, Search, X } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Calculator, CornerDownLeft, FlaskConical, Search, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { bookLabel, bookPath, flatLessons, getProblems, getTextbooks, lessonPath } from '../services/content'
+import { bookLabel, bookPath, flatLessons, getProblems, getSite, getTextbooks, lessonPath } from '../services/content'
 import { sims } from '../sims'
 import { ease } from './Reveal'
 
 interface Hit {
-  kind: 'book' | 'lesson' | 'sim' | 'problem'
+  kind: 'book' | 'lesson' | 'sim' | 'problem' | 'topic'
   title: string
   sub: string
   to: string
@@ -20,6 +20,10 @@ export const norm = (s: string) => s.toLowerCase().replace(/[‘’ʻʼ`']/g, "'
 function buildIndex(): Hit[] {
   const hits: Hit[] = []
   for (const b of getTextbooks()) {
+    const site = getSite(b.id)
+    for (const c of site?.chapters ?? [])
+      for (const t of c.topics)
+        hits.push({ kind: 'topic', title: t.title, sub: `${bookLabel(b)} · ${t.badge.split('·')[0].trim()} · darslik sayti`, to: site!.url + t.href, text: `${t.title} ${t.desc} ${c.title}` })
     hits.push({ kind: 'book', title: bookLabel(b), sub: b.tagline, to: bookPath(b), text: `${bookLabel(b)} ${b.tagline}` })
     for (const l of flatLessons(b)) {
       const body = (l.blocks ?? []).map((x) => ('text' in x ? x.text : 'items' in x ? x.items.join(' ') : 'title' in x ? x.title : '')).join(' ')
@@ -31,7 +35,7 @@ function buildIndex(): Hit[] {
   return hits
 }
 
-const icons = { book: BookOpen, lesson: BookOpen, sim: FlaskConical, problem: Calculator }
+const icons = { book: BookOpen, lesson: BookOpen, sim: FlaskConical, problem: Calculator, topic: ArrowUpRight }
 
 export function SearchModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [q, setQ] = useState('')
@@ -61,7 +65,8 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
   const go = (h?: Hit) => {
     if (!h) return
     onClose()
-    navigate(h.to)
+    if (h.kind === 'topic') window.open(h.to, '_blank', 'noopener')
+    else navigate(h.to)
   }
 
   return (

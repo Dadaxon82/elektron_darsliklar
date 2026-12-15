@@ -2,7 +2,26 @@
 // without touching UI components.
 import { textbooks } from '../data/textbooks'
 import { problems, questions } from '../data/questions'
+import sitesJson from '../data/generated/sites.json'
+import { siteUrl } from '../data/sites'
 import type { Lesson, Subject, Textbook } from '../data/types'
+
+export interface SiteTopic { n: number; href: string; badge: string; title: string; desc: string }
+export interface SiteChapter { title: string; meta: string; topics: SiteTopic[] }
+export interface TextbookSite { repo: string; siteTitle: string; chapters: SiteChapter[]; pages: string[]; url: string }
+
+const sites = sitesJson as Record<string, Omit<TextbookSite, 'url'>>
+/** Live textbook website (own GitHub Pages repo), when it has published a table of contents. */
+export const getSite = (bookId: string): TextbookSite | undefined =>
+  sites[bookId] && { ...sites[bookId], url: siteUrl(sites[bookId].repo) }
+export const siteTopicCount = (s: TextbookSite) => s.chapters.reduce((n, c) => n + c.topics.length, 0)
+export const sitePageLabel: Record<string, string> = {
+  'laboratoriya.html': 'Laboratoriya ishlari',
+  'annotatsiya.html': 'Darslik haqida',
+  'oqituvchi.html': 'O‘qituvchi uchun',
+  'nazorat.html': 'BSB va CHSB testlari',
+  'standartlar.html': 'Xalqaro standartlar',
+}
 
 export const getTextbooks = () => textbooks
 export const getTextbook = (subject: string | undefined, grade: string | number | undefined) =>

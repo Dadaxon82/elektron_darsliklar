@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # pick up changes in the textbook sites (their own repos) once a day, 06:00 Tashkent
+  schedule:
+    - cron: '0 1 * * *'
 
 permissions:
   contents: read
@@ -24,6 +27,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm test
+      - run: npm run sync
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/

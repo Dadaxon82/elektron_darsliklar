@@ -1,7 +1,8 @@
 import { FolderGit2 } from 'lucide-react'
 import { Tex } from '../components/FormulaRenderer'
 import { Reveal } from '../components/Reveal'
-import { bookLabel, flatLessons, getTextbooks } from '../services/content'
+import { Link } from 'react-router-dom'
+import { bookLabel, bookPath, flatLessons, getSite, getTextbooks } from '../services/content'
 
 export default function ResourcesPage() {
   const books = getTextbooks()
@@ -14,19 +15,23 @@ export default function ResourcesPage() {
       </Reveal>
 
       <section className="mt-16" aria-labelledby="repos">
-        <h2 id="repos" className="headline text-[36px] sm:text-[44px]">Darslik repozitoriylari</h2>
-        <p className="mt-3 max-w-[60ch] text-[17px] text-ink-2">Har bir darslikning manba fayllari (PDF, rasmlar, matnlar) alohida GitHub repozitoriyda saqlanadi.</p>
+        <h2 id="repos" className="headline text-[36px] sm:text-[44px]">Darslik saytlari</h2>
+        <p className="mt-3 max-w-[60ch] text-[17px] text-ink-2">Har bir darslik alohida GitHub repozitoriyda yuritiladi va o‘z saytiga ega. Sayt e’lon qilingach, uning mundarijasi bu platformaga avtomatik qo‘shiladi.</p>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {books.map((b) => (
-            <li key={b.id}>
-              <a href={b.repo} target="_blank" rel="noreferrer" className="group flex items-center gap-4 rounded-[24px] border border-line p-5 transition-colors hover:bg-surface">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full" style={{ background: b.accent, color: '#fff' }}><FolderGit2 size={19} strokeWidth={1.6} /></span>
-                <span className="flex-1">
-                  <span className="block text-[17px]">{bookLabel(b)}</span>
-                  <span className="block text-[13px] text-ink-3">{b.repo.replace('https://github.com/', '')}</span>
+            <li key={b.id} className="flex items-center gap-4 rounded-[24px] border border-line p-5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full" style={{ background: b.accent, color: '#fff' }}><FolderGit2 size={19} strokeWidth={1.6} /></span>
+              <span className="min-w-0 flex-1">
+                <Link to={bookPath(b)} className="block text-[17px] hover:underline">{bookLabel(b)}</Link>
+                <span className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
+                  {getSite(b.id) ? (
+                    <a href={getSite(b.id)!.url} target="_blank" rel="noreferrer" className="text-ink hover:underline">Sayt ↗</a>
+                  ) : (
+                    <span className="text-ink-3">Sayt tayyorlanmoqda</span>
+                  )}
+                  <a href={b.repo} target="_blank" rel="noreferrer" className="text-ink-2 hover:underline">Repozitoriy ↗</a>
                 </span>
-                <span className="text-ink-3 transition-transform duration-300 group-hover:translate-x-1">↗</span>
-              </a>
+              </span>
             </li>
           ))}
         </ul>
