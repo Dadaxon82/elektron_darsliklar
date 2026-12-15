@@ -1,9 +1,11 @@
 import { Pause, Play } from 'lucide-react'
+import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { useMotionPref } from '../hooks/motion'
 import { t } from '../i18n'
 import { bookLabel, bookPath, getTextbooks } from '../services/content'
 import { Logo } from './Logo'
+import { ease } from './Reveal'
 
 const cols = () => [
   {
@@ -67,12 +69,17 @@ export function Footer() {
           {paused ? t('Animatsiyalarni yoqish') : t('Animatsiyalarni to‘xtatish')}
         </button>
       </div>
-      {/* giant wordmark, Antigravity-style closing gesture */}
-      <div className="overflow-hidden" aria-hidden="true">
-        <p className="container-x select-none whitespace-nowrap pb-4 text-[clamp(56px,13.2vw,210px)] font-[420] leading-[0.9] tracking-[-0.05em] text-ink">
-          Elektron Darslik
-        </p>
-      </div>
+      {/* closing wordmark: real text, centred, never stretched or cropped */}
+      <motion.p
+        aria-hidden="true"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+        transition={{ duration: 0.9, ease }}
+        className="container-x select-none text-balance pt-6 pb-10 text-center text-[clamp(2rem,11.6vw,11.5rem)] font-[500] leading-[1.02] tracking-[-0.055em] text-ink sm:pb-14"
+      >
+        Elektron Darslik
+      </motion.p>
     </footer>
   )
 }

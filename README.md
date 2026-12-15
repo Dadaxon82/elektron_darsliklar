@@ -28,9 +28,15 @@ Har bir darslik o‘z repozitoriysida alohida sayt sifatida yuritiladi. Asosiy s
 
 ## Texnologiyalar
 
-React 19 · TypeScript · Vite · Tailwind CSS 4 · Motion (Framer Motion) · KaTeX · Lucide · HTML5 Canvas · Google Sans Flex shrifti (OFL litsenziyasi, `@fontsource`).
+React 19 · TypeScript · Vite · Tailwind CSS 4 · Motion (Framer Motion) · KaTeX · Lucide · Three.js · HTML5 Canvas · Google Sans Flex shrifti (OFL litsenziyasi, `@fontsource`).
 
-Zarrachalar maydoni, ikonka to‘lqini, simulyatsiyalar va Quyosh sistemasi Canvas 2D bilan chizilgan: bu sahifani yengil qiladi va Three.js kabi og‘ir kutubxonani talab qilmaydi.
+Bosh sahifadagi formulalar maydoni haqiqiy KaTeX formulalari va SVG chizmalaridan iborat DOM qatlami (video yoki tayyor animatsiya emas). Ikonka to‘lqini va laboratoriya simulyatsiyalari Canvas 2D bilan chizilgan.
+
+Quyosh sistemasi Three.js bilan uch o‘lchamli (`src/sims/Solar3DScene.ts`). Modul sahifada bo‘limga yaqinlashilganda alohida yuklanadi; WebGL bo‘lmasa avvalgi 2D model ko‘rsatiladi.
+
+**Teksturalar:** barcha sayyora teksturalari kodda protsedura usulida chiziladi (`src/sims/solarTextures.ts`, Web Worker ichida). Uchinchi tomon rasmlari ishlatilmagan, shuning uchun litsenziya talabi yo‘q. Keyinchalik haqiqiy teksturalar qo‘shilsa, faqat ochiq litsenziyalilarini (masalan, NASA/JPL — jamoat mulki, Solar System Scope — CC BY 4.0) `public/` ga saqlang va mualliflikni shu yerda ko‘rsating.
+
+**Mavzu:** yorug‘ va qorong‘i rejim navbardagi Quyosh/Oy tugmasi bilan almashtiriladi, `localStorage` da saqlanadi va birinchi kirishda tizim sozlamasi (`prefers-color-scheme`) olinadi. Ranglar `src/index.css` dagi tokenlar orqali; `index.html` dagi kichik skript mavzuni sahifa chizilishidan oldin qo‘yadi.
 
 ## O‘rnatish va ishga tushirish
 
@@ -57,11 +63,13 @@ src/
     storage.ts       localStorage: o‘qish jarayoni, xatcho‘plar, test natijalari, sozlamalar
   i18n/uz.ts       Interfeys matnlari (ru/en keyin qo‘shiladi)
   hooks/motion.tsx Animatsiyani to‘xtatish, prefers-reduced-motion
-  components/      Navbar, AnnouncementBar, HeroSection, ParticleBackground, AnimatedIconWave,
+  components/      Navbar, AnnouncementBar, HeroSection, FormulaField, AnimatedIconWave,
                    PlatformIntroduction, TextbookCollection, TextbookCard, BookCover,
                    ChapterAccordion, LessonReader, FormulaRenderer, QuizEngine, ProblemSolver,
                    AstronomyShowcase, LabPreview, SearchModal, Footer
-  sims/            Pendulum, Ohm, Refraction, Spring, Wave, SolarSystem va umumiy boshqaruv elementlari
+  sims/            Pendulum, Ohm, Refraction, Spring, Wave, SolarSystem (2D), SolarExplorer + Solar3DScene (3D)
+                   va umumiy boshqaruv elementlari
+  hooks/theme.ts   Yorug‘/qorong‘i mavzu
   pages/           Home, TextbookPage, LessonPage, LabPage, TestsPage, ProblemsPage, ResourcesPage
 ```
 
