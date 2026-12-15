@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "sync": "node scripts/sync-textbooks.mjs",
-    "test": "node scripts/sync-textbooks.test.mjs",
+    "test": "node scripts/sync-textbooks.test.mjs && node --experimental-strip-types src/i18n/alphabet.test.mjs && node scripts/i18n-check.mjs",
+    "i18n": "node scripts/i18n-check.mjs",
     "build": "tsc -b && vite build && cp dist/index.html dist/404.html",
     "preview": "vite preview"
   },

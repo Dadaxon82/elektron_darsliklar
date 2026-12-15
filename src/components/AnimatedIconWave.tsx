@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useMotionPref } from '../hooks/motion'
 import { accentCycle, waveIcons } from './ScienceIcons'
+import { t } from '../i18n'
 
 // Two copies so the loop is always wider than the viewport
 const items = [...waveIcons, ...waveIcons]
@@ -90,7 +91,7 @@ export function AnimatedIconWave() {
   }, [paused])
 
   return (
-    <div ref={wrap} className="relative w-full overflow-hidden" style={{ height: 240 }} role="list" aria-label="Ilmiy mavzular">
+    <div ref={wrap} className="relative w-full overflow-hidden" style={{ height: 240 }} role="list" aria-label={t('Ilmiy mavzular')}>
       {items.map((it, i) => {
         const active = hover === i
         const color = accentCycle[i % accentCycle.length]
@@ -105,7 +106,7 @@ export function AnimatedIconWave() {
             href={it.to}
             tabIndex={dup ? -1 : 0}
             aria-hidden={dup || undefined}
-            aria-label={it.name}
+            aria-label={t(it.name)}
             onClick={(e) => {
               e.preventDefault()
               navigate(it.to)
@@ -133,7 +134,7 @@ export function AnimatedIconWave() {
                 transition: 'opacity 250ms cubic-bezier(.22,1,.36,1), transform 250ms cubic-bezier(.22,1,.36,1)',
               }}
             >
-              {it.name}
+              {t(it.name)}
             </span>
           </a>
         )

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { t } from '../i18n'
 
 /** Original mark: open book + orbital ellipse + electron (multicolour accent). */
 export function LogoMark({ size = 28 }: { size?: number }) {
@@ -25,7 +26,7 @@ export function LogoMark({ size = 28 }: { size?: number }) {
 
 export function Logo({ className = '' }: { className?: string }) {
   return (
-    <Link to="/" className={`flex items-center gap-2.5 rounded-full text-ink ${className}`} aria-label="Elektron Darslik — bosh sahifa">
+    <Link to="/" className={`flex items-center gap-2.5 rounded-full text-ink ${className}`} aria-label={`Elektron Darslik — ${t('bosh sahifa')}`}>
       <LogoMark />
       <span className="text-[19px] font-[480] tracking-[-0.02em]">Elektron Darslik</span>
     </Link>

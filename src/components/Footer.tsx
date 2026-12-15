@@ -1,27 +1,27 @@
 import { Pause, Play } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useMotionPref } from '../hooks/motion'
-import { t } from '../i18n/uz'
+import { t } from '../i18n'
 import { bookLabel, bookPath, getTextbooks } from '../services/content'
 import { Logo } from './Logo'
 
-const cols = [
+const cols = () => [
   {
-    title: 'Imkoniyatlar',
+    title: t('Imkoniyatlar'),
     links: [
-      { to: '/laboratoriya', label: 'Virtual laboratoriya' },
-      { to: '/testlar', label: 'Testlar' },
-      { to: '/masalalar', label: 'Masalalar' },
-      { to: '/resurslar#formulalar', label: 'Formulalar' },
-      { to: '/natijalar', label: 'Natijalarim' },
+      { to: '/laboratoriya', label: t('Virtual laboratoriya') },
+      { to: '/testlar', label: t('Testlar') },
+      { to: '/masalalar', label: t('Masalalar') },
+      { to: '/resurslar#formulalar', label: t('Formulalar') },
+      { to: '/natijalar', label: t('Natijalarim') },
     ],
   },
   {
-    title: 'Platforma',
+    title: t('Platforma'),
     links: [
-      { to: '/biz-haqimizda', label: 'Biz haqimizda' },
-      { to: '/boglanish', label: 'Bog‘lanish' },
-      { to: '/yordam', label: 'Yordam' },
+      { to: '/biz-haqimizda', label: t('Biz haqimizda') },
+      { to: '/boglanish', label: t('Bog‘lanish') },
+      { to: '/yordam', label: t('Yordam') },
     ],
   },
 ]
@@ -34,11 +34,11 @@ export function Footer() {
         <div className="flex flex-col items-start gap-5">
           <Logo />
           <p className="max-w-[32ch] text-[16px] leading-relaxed text-ink-2">
-            6–11-sinflar uchun fizika va 11-sinf uchun astronomiya bo‘yicha interaktiv elektron darsliklar.
+            {t('6–11-sinflar uchun fizika va 11-sinf uchun astronomiya bo‘yicha interaktiv elektron darsliklar.')}
           </p>
         </div>
-        <nav aria-label="Darsliklar">
-          <p className="mb-4 text-[15px] font-medium">Darsliklar</p>
+        <nav aria-label={t('Darsliklar')}>
+          <p className="mb-4 text-[15px] font-medium">{t('Darsliklar')}</p>
           <ul className="space-y-3">
             {getTextbooks().map((b) => (
               <li key={b.id}>
@@ -47,7 +47,7 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        {cols.map((c) => (
+        {cols().map((c) => (
           <nav key={c.title} aria-label={c.title}>
             <p className="mb-4 text-[15px] font-medium">{c.title}</p>
             <ul className="space-y-3">
@@ -61,10 +61,10 @@ export function Footer() {
         ))}
       </div>
       <div className="container-x flex flex-col gap-4 border-t border-line py-8 text-[14px] text-ink-3 sm:flex-row sm:items-center sm:justify-between">
-        <p>© 2026 Elektron Darslik. Barcha huquqlar himoyalangan.</p>
+        <p>© 2026 Elektron Darslik. {t('Barcha huquqlar himoyalangan.')}</p>
         <button type="button" onClick={toggle} className="inline-flex items-center gap-2 self-start rounded-full transition-colors hover:text-ink sm:self-auto">
           {paused ? <Play size={14} /> : <Pause size={14} />}
-          {paused ? t.playMotion : t.pauseMotion}
+          {paused ? t('Animatsiyalarni yoqish') : t('Animatsiyalarni to‘xtatish')}
         </button>
       </div>
       {/* giant wordmark, Antigravity-style closing gesture */}

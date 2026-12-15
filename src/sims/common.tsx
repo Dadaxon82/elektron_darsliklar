@@ -1,6 +1,7 @@
 import { Pause, Play, RotateCcw } from 'lucide-react'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Tex } from '../components/FormulaRenderer'
+import { t } from '../i18n'
 
 /** Keeps a canvas sized to its box at devicePixelRatio and returns a draw-ready context. */
 export function useCanvas(draw: (ctx: CanvasRenderingContext2D, w: number, h: number, dt: number) => void, running: boolean) {
@@ -78,13 +79,13 @@ export function Controls({ running, setRunning, reset }: { running: boolean; set
   return (
     <div className="flex flex-wrap gap-2">
       <button type="button" className="btn btn-dark btn-sm" onClick={() => setRunning(true)} disabled={running} aria-disabled={running}>
-        <Play size={15} /> Boshlash
+        <Play size={15} /> {t('Boshlash')}
       </button>
       <button type="button" className="btn btn-outline btn-sm" onClick={() => setRunning(false)} disabled={!running}>
-        <Pause size={15} /> To‘xtatish
+        <Pause size={15} /> {t('To‘xtatish')}
       </button>
       <button type="button" className="btn btn-outline btn-sm" onClick={reset}>
-        <RotateCcw size={15} /> Qayta boshlash
+        <RotateCcw size={15} /> {t('Qayta boshlash')}
       </button>
     </div>
   )

@@ -5,9 +5,10 @@ import { Book3D } from '../components/BookCover'
 import { ChapterAccordion, SiteChapterAccordion, useBookmarks, useCompleted } from '../components/ChapterAccordion'
 import { Reveal, SampleBadge } from '../components/Reveal'
 import { norm } from '../components/SearchModal'
-import { bookLabel, firstReadableLesson, flatLessons, getSite, getTextbook, lessonPath, sitePageLabel, siteTopicCount, subjectName } from '../services/content'
+import { bookLabel, describePath, firstReadableLesson, flatLessons, getSite, getTextbook, lessonPath, sitePageLabel, siteTopicCount, subjectName } from '../services/content'
 import { keys, useStored, type LastRead } from '../services/storage'
 import NotFound from './NotFound'
+import { t } from '../i18n'
 
 export default function TextbookPage() {
   const { subject, grade } = useParams()
@@ -24,16 +25,16 @@ export default function TextbookPage() {
   const completed = lessons.filter((l) => done.has(`${book.id}/${l.id}`)).length
   const pct = Math.round((completed / lessons.length) * 100)
   const continuePath = last?.path.startsWith(`/darsliklar/${book.subject}/${book.grade}/`) ? last.path : lessonPath(book, firstReadableLesson(book).id)
-  const saved = bm.list.filter((b) => b.book === bookLabel(book))
+  const saved = bm.list.filter((b) => b.path.startsWith(`/darsliklar/${book.subject}/${book.grade}/`)).map(describePath)
   const words = norm(q).split(/\s+/).filter(Boolean)
   const filter = words.length ? (title: string) => words.every((w) => norm(title).includes(w)) : undefined
-  const siteHits = site && filter ? site.chapters.some((c) => c.topics.some((t) => filter(`${t.title} ${t.desc}`))) : true
+  const siteHits = site && filter ? site.chapters.some((c) => c.topics.some((tp) => filter(`${tp.title} ${tp.desc}`))) : true
   const sampleHits = !filter || lessons.some((l) => filter(l.title))
 
   const searchBox = (
     <label className="flex h-12 w-full items-center gap-3 rounded-full border border-line px-5 sm:w-[300px]">
       <Search size={17} className="text-ink-3" />
-      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Mavzuni qidirish" className="flex-1 bg-transparent text-[16px] outline-none placeholder:text-ink-3" aria-label="Mavzuni qidirish" />
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Mavzuni qidirish')} className="flex-1 bg-transparent text-[16px] outline-none placeholder:text-ink-3" aria-label={t('Mavzuni qidirish')} />
     </label>
   )
   const samples = (
@@ -41,15 +42,15 @@ export default function TextbookPage() {
       {book.chapters.map((c, i) => (
         <ChapterAccordion key={c.id} book={book} chapter={c} defaultOpen={!site && i === 0} filter={filter} />
       ))}
-      {!sampleHits && <p className="py-10 text-ink-2">Mos mavzu topilmadi.</p>}
+      {!sampleHits && <p className="py-10 text-ink-2">{t('Mos mavzu topilmadi.')}</p>}
     </div>
   )
 
   return (
     <div className="container-x py-12 sm:py-20">
-      <nav aria-label="Yo‘l" className="mb-10 text-[14px] text-ink-3">
-        <Link to="/" className="hover:text-ink">Bosh sahifa</Link> <span className="mx-1.5">/</span>
-        <Link to="/#darsliklar" className="hover:text-ink">Darsliklar</Link> <span className="mx-1.5">/</span>
+      <nav aria-label={t('Yo‘l')} className="mb-10 text-[14px] text-ink-3">
+        <Link to="/" className="hover:text-ink">{t('Bosh sahifa')}</Link> <span className="mx-1.5">/</span>
+        <Link to="/#darsliklar" className="hover:text-ink">{t('Darsliklar')}</Link> <span className="mx-1.5">/</span>
         <span className="text-ink">{bookLabel(book)}</span>
       </nav>
       <div className="grid gap-12 lg:grid-cols-[minmax(260px,400px)_1fr] lg:gap-20">
@@ -60,40 +61,40 @@ export default function TextbookPage() {
         </Reveal>
         <Reveal delay={0.08}>
           <div className="flex items-center gap-3">
-            <p className="eyebrow">{subjectName[book.subject]}</p>
+            <p className="eyebrow">{subjectName(book.subject)}</p>
             {site ? (
               <span className="inline-flex h-6 items-center gap-1.5 rounded-full bg-[#34A853]/10 px-2.5 text-[12px] font-medium text-[#1E7A3A]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#34A853]" /> Darslik sayti ochiq
+                <span className="h-1.5 w-1.5 rounded-full bg-[#34A853]" /> {t('Darslik sayti ochiq')}
               </span>
             ) : (
-              <span className="inline-flex h-6 items-center rounded-full border border-line bg-surface px-2.5 text-[12px] font-medium text-ink-2">Sayt tayyorlanmoqda</span>
+              <span className="inline-flex h-6 items-center rounded-full border border-line bg-surface px-2.5 text-[12px] font-medium text-ink-2">{t('Sayt tayyorlanmoqda')}</span>
             )}
           </div>
-          <h1 className="display mt-4 text-[clamp(44px,6vw,84px)]">{book.grade}-sinf {book.title}</h1>
+          <h1 className="display mt-4 text-[clamp(44px,6vw,84px)]">{bookLabel(book)}</h1>
           <p className="mt-4 text-[20px] text-ink-2 sm:text-[22px]">
-            {site ? `${site.siteTitle} · ${siteTopicCount(site)} ta mavzu · ${site.chapters.length} bo‘lim` : book.tagline}
+            {site ? `${site.siteTitle} · ${t('{n} ta mavzu', { n: siteTopicCount(site) })} · ${t('{n} bo‘lim', { n: site.chapters.length })}` : book.tagline}
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
             {site ? (
               <a href={site.url} target="_blank" rel="noreferrer" className="btn btn-dark btn-lg">
-                Darslikni ochish <ArrowUpRight size={18} className="arrow" />
+                {t('Darslikni ochish')} <ArrowUpRight size={18} className="arrow" />
               </a>
             ) : (
               <Link to={continuePath} className="btn btn-dark btn-lg">
-                {last && continuePath === last.path ? 'O‘qishni davom ettirish' : 'Namuna darsni ochish'} <span className="arrow">→</span>
+                {last && continuePath === last.path ? t('O‘qishni davom ettirish') : t('Namuna darsni ochish')} <span className="arrow">→</span>
               </Link>
             )}
             <a href={book.repo} target="_blank" rel="noreferrer" className="btn btn-light btn-lg">
-              <FolderGit2 size={18} strokeWidth={1.6} /> Repozitoriy
+              <FolderGit2 size={18} strokeWidth={1.6} /> {t('Repozitoriy')}
             </a>
           </div>
 
-          {site && site.pages.length > 0 && (
+          {site && site.pages.some(sitePageLabel) && (
             <div className="mt-6 flex flex-wrap gap-2">
-              {site.pages.map((p) => (
+              {site.pages.filter(sitePageLabel).map((p) => (
                 <a key={p} href={site.url + p} target="_blank" rel="noreferrer" className="chip h-9 gap-1.5 text-[14px]">
-                  {sitePageLabel[p] ?? p.replace('.html', '')} <ArrowUpRight size={14} />
+                  {sitePageLabel(p)} <ArrowUpRight size={14} />
                 </a>
               ))}
             </div>
@@ -103,17 +104,17 @@ export default function TextbookPage() {
             {book.pdf ? (
               <>
                 <button type="button" className="btn btn-outline btn-sm" onClick={() => setPdfOpen((v) => !v)}>
-                  <FileText size={16} /> {pdfOpen ? 'PDF’ni yopish' : 'PDF’ni ko‘rish'}
+                  <FileText size={16} /> {pdfOpen ? t('PDF’ni yopish') : t('PDF’ni ko‘rish')}
                 </button>
                 <a className="btn btn-outline btn-sm" href={book.pdf} download>
-                  <Download size={16} /> Yuklab olish
+                  <Download size={16} /> {t('Yuklab olish')}
                 </a>
               </>
             ) : null}
           </div>
           {!site && (
             <p className="mt-2 max-w-[60ch] text-[14px] leading-relaxed text-ink-3">
-              Bu darslikning sayti hali e’lon qilinmagan. Repozitoriyga sayt (index.html) yuklangach, mundarija shu yerda avtomatik paydo bo‘ladi. Hozircha quyida namuna darslar bor.
+              {t('Bu darslikning sayti hali e’lon qilinmagan. Repozitoriyga sayt (index.html) yuklangach, mundarija shu yerda avtomatik paydo bo‘ladi. Hozircha quyida namuna darslar bor.')}
             </p>
           )}
         </Reveal>
@@ -130,8 +131,8 @@ export default function TextbookPage() {
           <section aria-labelledby="toc">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2 id="toc" className="headline text-[36px] sm:text-[44px]">Mundarija</h2>
-                {site && <p className="mt-2 text-[15px] text-ink-2">Mavzular darslik saytida yangi oynada ochiladi.</p>}
+                <h2 id="toc" className="headline text-[36px] sm:text-[44px]">{t('Mundarija')}</h2>
+                {site && <p className="mt-2 text-[15px] text-ink-2">{t('Mavzular darslik saytida yangi oynada ochiladi.')}</p>}
               </div>
               {searchBox}
             </div>
@@ -140,7 +141,7 @@ export default function TextbookPage() {
                 {site.chapters.map((c, i) => (
                   <SiteChapterAccordion key={c.title} chapter={c} base={site.url} accent={book.accent} defaultOpen={i === 0} filter={filter} />
                 ))}
-                {!siteHits && <p className="py-10 text-ink-2">Mos mavzu topilmadi.</p>}
+                {!siteHits && <p className="py-10 text-ink-2">{t('Mos mavzu topilmadi.')}</p>}
               </div>
             ) : (
               samples
@@ -150,11 +151,11 @@ export default function TextbookPage() {
           {site && (
             <section aria-labelledby="samples" className="mt-20">
               <div className="flex flex-wrap items-center gap-3">
-                <h2 id="samples" className="headline text-[28px] sm:text-[34px]">Interaktiv namuna darslar</h2>
+                <h2 id="samples" className="headline text-[28px] sm:text-[34px]">{t('Interaktiv namuna darslar')}</h2>
                 <SampleBadge />
               </div>
               <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-ink-2">
-                Shu platformadagi qo‘shimcha darslar: formulalar, simulyatsiyalar va testlar bilan. Ular darslik matni emas.
+                {t('Shu platformadagi qo‘shimcha darslar: formulalar, simulyatsiyalar va testlar bilan. Ular darslik matni emas.')}
               </p>
               {samples}
             </section>
@@ -162,14 +163,14 @@ export default function TextbookPage() {
         </div>
         <aside className="lg:pt-[88px]">
           <div className="panel p-6">
-            <p className="text-[17px] font-medium">O‘zlashtirish darajasi</p>
-            <p className="mt-1 text-[14px] text-ink-2">Namuna darslar bo‘yicha · {completed}/{lessons.length}</p>
-            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="O‘qish jarayoni">
+            <p className="text-[17px] font-medium">{t('O‘zlashtirish darajasi')}</p>
+            <p className="mt-1 text-[14px] text-ink-2">{t('Namuna darslar bo‘yicha')} · {completed}/{lessons.length}</p>
+            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={t('O‘qish jarayoni')}>
               <div className="h-full rounded-full transition-[width] duration-700" style={{ width: `${pct}%`, background: book.accent }} />
             </div>
-            <p className="mt-6 text-[17px] font-medium">Saqlanganlar</p>
+            <p className="mt-6 text-[17px] font-medium">{t('Saqlanganlar')}</p>
             {saved.length === 0 ? (
-              <p className="mt-2 text-[15px] leading-relaxed text-ink-2">Namuna dars yonidagi belgi orqali kerakli darslarni saqlab qo‘ying.</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{t('Namuna dars yonidagi belgi orqali kerakli darslarni saqlab qo‘ying.')}</p>
             ) : (
               <ul className="mt-3 space-y-1">
                 {saved.map((b) => (

@@ -10,19 +10,12 @@ const repos = Object.fromEntries([...config.matchAll(/'([a-z]+-\d+)':\s*'([^']+)
 const user = config.match(/GITHUB_USER = '([^']+)'/)[1]
 const old = (() => { try { return JSON.parse(readFileSync(OUT, 'utf8')) } catch { return {} } })()
 
-// The textbook sites use the 2026 alphabet (Ö Ğ Ş Ç); this site uses O‘ G‘ Sh Ch.
-export function toClassic(s) {
-  return s
-    .replace(/Ş(?=[A-ZÖĞŞÇ])/g, 'SH').replace(/Ç(?=[A-ZÖĞŞÇ])/g, 'CH')
-    .replace(/Ş/g, 'Sh').replace(/ş/g, 'sh').replace(/Ç/g, 'Ch').replace(/ç/g, 'ch')
-    .replace(/Ö/g, 'O‘').replace(/ö/g, 'o‘').replace(/Ğ/g, 'G‘').replace(/ğ/g, 'g‘')
-}
+// Text stays in the books' own spelling (2026 alphabet: Ö Ğ Ş Ç), which this site also uses.
 const text = (html) =>
-  toClassic(
-    html.replace(/<[^>]+>/g, '')
-      .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
-      .replace(/\s+/g, ' ').trim(),
-  ).replace(/(?<=[oOgG])'/g, '‘').replace(/'/g, '’')
+  html.replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ').trim()
+    .replace(/'/g, '’')
 
 export function parseIndex(html) {
   const a = html.indexOf('id="mavzular"')
@@ -41,7 +34,7 @@ export function parseIndex(html) {
   if (!chapters.length) return null
   const pages = [...new Set([...html.matchAll(/href="([a-z0-9_-]+\.html)"/g)].map((m) => m[1]))]
     .filter((p) => !/^mavzu\d+\.html$|^index\.html$/.test(p))
-  const siteTitle = text((html.match(/<title>([\s\S]*?)<\/title>/) ?? ['', ''])[1]).replace(/^Bosh sahifa — /, '')
+  const siteTitle = text((html.match(/<title>([\s\S]*?)<\/title>/) ?? ['', ''])[1]).replace(/^Bo(?:ş|sh) sahifa — /, '')
   return { siteTitle, chapters, pages }
 }
 

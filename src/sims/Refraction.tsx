@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Tex } from '../components/FormulaRenderer'
 import { fmt, Readout, SimLayout, Slider, useCanvas } from './common'
+import { t } from '../i18n'
 
 const media = [
   { n: 1.0, name: 'Havo' },
@@ -51,11 +52,11 @@ export function RefractionSim() {
     if (!tir) { ctx.beginPath(); ctx.arc(cx, cy, 46, Math.PI / 2 - b * deg, Math.PI / 2); ctx.stroke() }
     ctx.font = '500 14px "Google Sans Flex Variable", sans-serif'
     ctx.fillStyle = '#121316'
-    ctx.fillText(`${media[i1].name}, n₁ = ${fmt(n1)}`, 16, 26)
-    ctx.fillText(`${media[i2].name}, n₂ = ${fmt(n2)}`, 16, h - 16)
+    ctx.fillText(`${t(media[i1].name)}, n₁ = ${fmt(n1)}`, 16, 26)
+    ctx.fillText(`${t(media[i2].name)}, n₂ = ${fmt(n2)}`, 16, h - 16)
     ctx.fillText('α', cx - 28, cy - 54)
     if (!tir) ctx.fillText('β', cx + 18, cy + 64)
-    if (tir) { ctx.fillStyle = '#FF4949'; ctx.fillText('To‘liq ichki qaytish', cx + 16, cy - 16) }
+    if (tir) { ctx.fillStyle = '#FF4949'; ctx.fillText(t('To‘liq ichki qaytish'), cx + 16, cy - 16) }
   }, false)
 
   const mediumPicker = (label: string, value: number, set: (i: number) => void) => (
@@ -64,7 +65,7 @@ export function RefractionSim() {
       <div className="flex flex-wrap gap-2">
         {media.map((m, i) => (
           <button key={m.name} type="button" className="chip h-9 text-[14px]" aria-pressed={value === i} onClick={() => set(i)}>
-            {m.name}
+            {t(m.name)}
           </button>
         ))}
       </div>
@@ -73,22 +74,22 @@ export function RefractionSim() {
 
   return (
     <SimLayout
-      stage={<canvas ref={ref} className="absolute inset-0 h-full w-full" aria-label="Yorug‘lik sinishi chizmasi" />}
+      stage={<canvas ref={ref} className="absolute inset-0 h-full w-full" aria-label={t('Yorug‘lik sinishi chizmasi')} />}
       side={
         <>
           <div className="rounded-2xl bg-white px-4 py-4 text-center">
             <Tex block tex={`n_1 \\sin\\alpha = n_2 \\sin\\beta`} />
           </div>
-          <Slider label="Tushish burchagi, α" value={a} min={0} max={89} step={1} unit="°" onChange={setA} />
-          {mediumPicker('1-muhit (yuqori)', i1, setI1)}
-          {mediumPicker('2-muhit (pastki)', i2, setI2)}
+          <Slider label={t('Tushish burchagi, α')} value={a} min={0} max={89} step={1} unit="°" onChange={setA} />
+          {mediumPicker(t('1-muhit (yuqori)'), i1, setI1)}
+          {mediumPicker(t('2-muhit (pastki)'), i2, setI2)}
           <Readout items={[
-            { label: 'Sinish burchagi, β', value: tir ? '—' : `${fmt(b, 1)}°` },
-            { label: 'Chegaraviy burchak', value: n1 > n2 ? `${fmt(Math.asin(n2 / n1) / deg, 1)}°` : 'yo‘q' },
+            { label: t('Sinish burchagi, β'), value: tir ? '—' : `${fmt(b, 1)}°` },
+            { label: t('Chegaraviy burchak'), value: n1 > n2 ? `${fmt(Math.asin(n2 / n1) / deg, 1)}°` : t('yo‘q') },
           ]} />
         </>
       }
-      note="Sindirish ko‘rsatkichlari taxminiy (sariq yorug‘lik uchun). Nur zichroq muhitdan siyrakroq muhitga o‘tganda va tushish burchagi chegaraviy burchakdan katta bo‘lsa, to‘liq ichki qaytish ro‘y beradi."
+      note={t('Sindirish ko‘rsatkichlari taxminiy (sariq yorug‘lik uchun). Nur zichroq muhitdan siyrakroq muhitga o‘tganda va tushish burchagi chegaraviy burchakdan katta bo‘lsa, to‘liq ichki qaytish ro‘y beradi.')}
     />
   )
 }

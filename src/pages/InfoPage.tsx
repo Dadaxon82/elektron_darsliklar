@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Reveal } from '../components/Reveal'
+import { t } from '../i18n'
 
 const pages: Record<string, { title: string; body: string[] }> = {
   'biz-haqimizda': {
@@ -36,14 +37,14 @@ export default function InfoPage({ slug }: { slug: keyof typeof pages }) {
   return (
     <div className="container-x py-16 sm:py-28">
       <Reveal>
-        <h1 className="display text-[clamp(44px,6.4vw,88px)]">{p.title}</h1>
+        <h1 className="display text-[clamp(44px,6.4vw,88px)]">{t(p.title)}</h1>
         <div className="mt-10 max-w-[60ch] space-y-5 text-[19px] leading-relaxed text-ink-2 sm:text-[21px]">
-          {p.body.map((x) => <p key={x}>{x}</p>)}
+          {p.body.map((x) => <p key={x}>{t(x)}</p>)}
         </div>
         {slug === 'boglanish' && (
-          <a href="https://github.com/Dadaxon82/elektron_darsliklar/issues" target="_blank" rel="noreferrer" className="btn btn-dark btn-lg mt-10">Taklif yuborish <span className="arrow">→</span></a>
+          <a href="https://github.com/Dadaxon82/elektron_darsliklar/issues" target="_blank" rel="noreferrer" className="btn btn-dark btn-lg mt-10">{t('Taklif yuborish')} <span className="arrow">→</span></a>
         )}
-        {slug === 'kirish' && <Link to="/#darsliklar" className="btn btn-dark btn-lg mt-10">Darsliklarni ko‘rish <span className="arrow">→</span></Link>}
+        {slug === 'kirish' && <Link to="/#darsliklar" className="btn btn-dark btn-lg mt-10">{t('Darsliklarni ko‘rish')} <span className="arrow">→</span></Link>}
       </Reveal>
     </div>
   )

@@ -3,7 +3,7 @@ import { AArrowDown, AArrowUp, Bookmark, BookmarkCheck, CircleCheck, Maximize, M
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Block, Lesson, Textbook } from '../data/types'
-import { bookLabel, bookPath, flatLessons, getProblems, getQuestions, lessonPath } from '../services/content'
+import { bookLabel, bookPath, describePath, flatLessons, getProblems, getQuestions, lessonPath } from '../services/content'
 import { keys, read, useStored, write, type LastRead } from '../services/storage'
 import { sims } from '../sims'
 import { useBookmarks, useCompleted } from './ChapterAccordion'
@@ -12,6 +12,7 @@ import { ProblemCard } from './ProblemSolver'
 import { QuizEngine } from './QuizEngine'
 import { ease, SampleBadge } from './Reveal'
 import { norm } from './SearchModal'
+import { t } from '../i18n'
 
 const tabs = ['Nazariya', 'Videodars', 'Animatsiya', 'Masalalar', 'Testlar'] as const
 type Tab = (typeof tabs)[number]
@@ -44,14 +45,14 @@ function BlockView({ b, idx, dark }: { b: Block; idx: number; dark: boolean }) {
           <p className="text-[0.8em] font-medium uppercase tracking-[0.12em] opacity-55">{b.title}</p>
           <div className="mt-4 grid gap-6 sm:grid-cols-[180px_1fr]">
             <div className={`border-b pb-4 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-6 ${dark ? 'border-white/15' : 'border-line'}`}>
-              <p className="text-[0.85em] opacity-60">Berilgan:</p>
+              <p className="text-[0.85em] opacity-60">{t('Berilgan')}:</p>
               {b.given.map((g) => <p key={g} className="mt-1">{g}</p>)}
               <p className="mt-3 border-t border-current/20 pt-3">{b.find}</p>
             </div>
             <div>
-              <p className="text-[0.85em] opacity-60">Yechish:</p>
+              <p className="text-[0.85em] opacity-60">{t('Yechish')}:</p>
               {b.steps.map((s) => <Tex key={s} block tex={s} />)}
-              <p className="mt-3">Javob: <b className="font-medium">{b.answer}</b></p>
+              <p className="mt-3">{t('Javob')}: <b className="font-medium">{b.answer}</b></p>
             </div>
           </div>
         </section>
@@ -81,7 +82,7 @@ export function LessonReader({ book, lesson }: { book: Textbook; lesson: Lesson 
     return own.length ? own : getQuestions(book.id)
   }, [book.id, lesson.id])
   const problems = getProblems(book.id)
-  const sim = sims.find((s) => s.id === lesson.animation)
+  const sim = sims().find((s) => s.id === lesson.animation)
   const outline = (lesson.blocks ?? []).map((b, idx) => ({ b, idx })).filter((x) => x.b.t === 'h')
   const dark = prefs.dark
 
@@ -91,19 +92,19 @@ export function LessonReader({ book, lesson }: { book: Textbook; lesson: Lesson 
     write<LastRead>(keys.lastRead, { path, title: lesson.title, book: bookLabel(book) })
     const y = read<number>(keys.scroll(path), 0)
     requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior }))
-    let t = 0
+    let timer = 0
     const onScroll = () => {
       const el = root.current
       if (!el) return
       const max = el.offsetTop + el.offsetHeight - window.innerHeight
       setProgress(Math.max(0, Math.min(1, (window.scrollY - el.offsetTop + 80) / Math.max(1, max - el.offsetTop))))
-      clearTimeout(t)
-      t = window.setTimeout(() => write(keys.scroll(path), window.scrollY), 250)
+      clearTimeout(timer)
+      timer = window.setTimeout(() => write(keys.scroll(path), window.scrollY), 250)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
-      clearTimeout(t)
+      clearTimeout(timer)
       window.removeEventListener('scroll', onScroll)
     }
   }, [path, lesson.title, book])
@@ -138,9 +139,9 @@ export function LessonReader({ book, lesson }: { book: Textbook; lesson: Lesson 
             </div>
             <label className={`mt-5 flex h-10 items-center gap-2 rounded-full border ${line} px-4`}>
               <Search size={15} className="opacity-50" />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Qidirish" aria-label="Mavzularni qidirish" className="w-full bg-transparent text-[14px] outline-none placeholder:opacity-60" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Qidirish')} aria-label={t('Mavzularni qidirish')} className="w-full bg-transparent text-[14px] outline-none placeholder:opacity-60" />
             </label>
-            <nav className="mt-6 space-y-6" aria-label="Boblar va mavzular">
+            <nav className="mt-6 space-y-6" aria-label={t('Boblar va mavzular')}>
               {book.chapters.map((c) => {
                 const ls = c.lessons.filter((l) => visible(l.title))
                 if (!ls.length) return null
@@ -172,12 +173,12 @@ export function LessonReader({ book, lesson }: { book: Textbook; lesson: Lesson 
         <article className="min-w-0 py-8 sm:py-12">
           <div className={`flex flex-wrap items-center justify-between gap-3 border-b ${line} pb-4`}>
             <Link to={bookPath(book)} className="text-[14px] opacity-60 hover:opacity-100 lg:hidden">← {bookLabel(book)}</Link>
-            <div className="flex items-center gap-1" role="toolbar" aria-label="O‘qish sozlamalari">
-              <button type="button" className={iconBtn} aria-label="Shriftni kichraytirish" onClick={() => setPrefs({ ...prefs, size: Math.max(15, prefs.size - 1) })}><AArrowDown size={18} /></button>
-              <button type="button" className={iconBtn} aria-label="Shriftni kattalashtirish" onClick={() => setPrefs({ ...prefs, size: Math.min(26, prefs.size + 1) })}><AArrowUp size={18} /></button>
-              <button type="button" className={iconBtn} aria-label={dark ? 'Yorug‘ rejim' : 'Qorong‘i rejim'} onClick={() => setPrefs({ ...prefs, dark: !dark })}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
-              <button type="button" className={iconBtn} aria-label={fs ? 'To‘liq ekrandan chiqish' : 'To‘liq ekran'} onClick={toggleFs}>{fs ? <Minimize size={18} /> : <Maximize size={18} />}</button>
-              <button type="button" className={iconBtn} aria-pressed={saved} aria-label={saved ? 'Saqlanganlardan olib tashlash' : 'Saqlab qo‘yish'} onClick={() => bm.toggle({ path, title: lesson.title, book: bookLabel(book) })}>
+            <div className="flex items-center gap-1" role="toolbar" aria-label={t('O‘qish sozlamalari')}>
+              <button type="button" className={iconBtn} aria-label={t('Shriftni kichraytirish')} onClick={() => setPrefs({ ...prefs, size: Math.max(15, prefs.size - 1) })}><AArrowDown size={18} /></button>
+              <button type="button" className={iconBtn} aria-label={t('Shriftni kattalashtirish')} onClick={() => setPrefs({ ...prefs, size: Math.min(26, prefs.size + 1) })}><AArrowUp size={18} /></button>
+              <button type="button" className={iconBtn} aria-label={dark ? t('Yorug‘ rejim') : t('Qorong‘i rejim')} onClick={() => setPrefs({ ...prefs, dark: !dark })}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
+              <button type="button" className={iconBtn} aria-label={fs ? t('To‘liq ekrandan chiqish') : t('To‘liq ekran')} onClick={toggleFs}>{fs ? <Minimize size={18} /> : <Maximize size={18} />}</button>
+              <button type="button" className={iconBtn} aria-pressed={saved} aria-label={saved ? t('Saqlanganlardan olib tashlash') : t('Saqlab qo‘yish')} onClick={() => bm.toggle({ path, title: lesson.title, book: bookLabel(book) })}>
                 {saved ? <BookmarkCheck size={18} /> : <Bookmark size={18} />}
               </button>
             </div>
@@ -189,17 +190,17 @@ export function LessonReader({ book, lesson }: { book: Textbook; lesson: Lesson 
           </div>
           <h1 className="mt-3 text-[clamp(32px,4vw,52px)] font-[420] leading-[1.08] tracking-[-0.03em]">{lesson.title}</h1>
 
-          <div className="no-scrollbar -mx-1 mt-8 flex gap-1 overflow-x-auto px-1" role="tablist" aria-label="Dars bo‘limlari">
-            {tabs.map((t) => (
+          <div className="no-scrollbar -mx-1 mt-8 flex gap-1 overflow-x-auto px-1" role="tablist" aria-label={t('Dars bo‘limlari')}>
+            {tabs.map((tb) => (
               <button
-                key={t}
+                key={tb}
                 type="button"
                 role="tab"
-                aria-selected={tab === t}
-                onClick={() => setTab(t)}
-                className={`h-10 shrink-0 rounded-full px-4 text-[15px] transition-colors duration-300 ${tab === t ? (dark ? 'bg-white text-ink' : 'bg-ink text-white') : 'opacity-70 hover:opacity-100'}`}
+                aria-selected={tab === tb}
+                onClick={() => setTab(tb)}
+                className={`h-10 shrink-0 rounded-full px-4 text-[15px] transition-colors duration-300 ${tab === tb ? (dark ? 'bg-white text-ink' : 'bg-ink text-white') : 'opacity-70 hover:opacity-100'}`}
               >
-                {t}
+                {t(tb)}
               </button>
             ))}
           </div>
@@ -221,9 +222,9 @@ export function LessonReader({ book, lesson }: { book: Textbook; lesson: Lesson 
                   </div>
                 ) : (
                   <div className={`max-w-[60ch] rounded-[24px] ${dark ? 'bg-white/5' : 'bg-surface'} p-8`}>
-                    <p className="text-[19px]">Bu mavzu matni hali qo‘shilmagan.</p>
-                    <p className="mt-2 text-[16px] leading-relaxed opacity-70">Darslik materiallari repozitoriyga yuklangach, mavzu shu yerda paydo bo‘ladi. Hozircha boshqa namuna darslarni o‘qishingiz mumkin.</p>
-                    <a href={book.repo} target="_blank" rel="noreferrer" className="mt-4 inline-block text-[15px] underline underline-offset-4">Darslik repozitoriysini ochish</a>
+                    <p className="text-[19px]">{t('Bu mavzu matni hali qo‘shilmagan.')}</p>
+                    <p className="mt-2 text-[16px] leading-relaxed opacity-70">{t('Darslik materiallari repozitoriyga yuklangach, mavzu shu yerda paydo bo‘ladi. Hozircha boshqa namuna darslarni o‘qishingiz mumkin.')}</p>
+                    <a href={book.repo} target="_blank" rel="noreferrer" className="mt-4 inline-block text-[15px] underline underline-offset-4">{t('Darslik repozitoriysini ochish')}</a>
                   </div>
                 ))}
               {tab === 'Videodars' &&
@@ -232,7 +233,7 @@ export function LessonReader({ book, lesson }: { book: Textbook; lesson: Lesson 
                     <iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${lesson.video}`} title={lesson.title} allowFullScreen loading="lazy" />
                   </div>
                 ) : (
-                  <p className="max-w-[60ch] text-[17px] opacity-70">Bu mavzu uchun videodars hali qo‘shilmagan. Video havolasi kontent faylidagi <code>video</code> maydoniga YouTube identifikatori sifatida kiritiladi.</p>
+                  <p className="max-w-[60ch] text-[17px] opacity-70">{t('Bu mavzu uchun videodars hali qo‘shilmagan.')}</p>
                 ))}
               {tab === 'Animatsiya' &&
                 (sim ? (
@@ -241,13 +242,13 @@ export function LessonReader({ book, lesson }: { book: Textbook; lesson: Lesson 
                   </div>
                 ) : (
                   <div className="max-w-[60ch] text-[17px] opacity-80">
-                    <p>Bu mavzu uchun alohida animatsiya hali yo‘q.</p>
-                    <Link to="/laboratoriya" className="mt-3 inline-block underline underline-offset-4">Virtual laboratoriyadagi tajribalarni ko‘rish →</Link>
+                    <p>{t('Bu mavzu uchun alohida animatsiya hali yo‘q.')}</p>
+                    <Link to="/laboratoriya" className="mt-3 inline-block underline underline-offset-4">{t('Virtual laboratoriyadagi tajribalarni ko‘rish')} →</Link>
                   </div>
                 ))}
               {tab === 'Masalalar' && (
                 <div className="space-y-4">
-                  {problems.length ? problems.map((p) => <ProblemCard key={p.id} p={p} dark={dark} />) : <p className="opacity-70">Masalalar hali qo‘shilmagan.</p>}
+                  {problems.length ? problems.map((p) => <ProblemCard key={p.id} p={p} dark={dark} />) : <p className="opacity-70">{t('Masalalar hali qo‘shilmagan.')}</p>}
                 </div>
               )}
               {tab === 'Testlar' && <QuizEngine key={lesson.id} questions={questions} resultKey={completedId} dark={dark} />}
@@ -261,18 +262,18 @@ export function LessonReader({ book, lesson }: { book: Textbook; lesson: Lesson 
               aria-pressed={completed}
               className={`btn btn-sm self-start border ${completed ? 'border-[#34A853] text-[#34A853]' : line}`}
             >
-              <CircleCheck size={16} /> {completed ? 'Mavzu o‘zlashtirildi' : 'Mavzuni o‘zlashtirdim'}
+              <CircleCheck size={16} /> {completed ? t('Mavzu o‘zlashtirildi') : t('Mavzuni o‘zlashtirdim')}
             </button>
             <div className="grid gap-3 sm:grid-cols-2">
               {prev ? (
                 <Link to={lessonPath(book, prev.id)} className={`group rounded-[24px] border ${line} p-5 transition-colors hover:border-current`}>
-                  <span className="text-[13px] opacity-60">← Oldingi mavzu</span>
+                  <span className="text-[13px] opacity-60">← {t('Oldingi mavzu')}</span>
                   <span className="mt-1 block text-[17px]">{prev.title}</span>
                 </Link>
               ) : <span />}
               {next && (
                 <Link to={lessonPath(book, next.id)} className={`group rounded-[24px] border ${line} p-5 text-right transition-colors hover:border-current`}>
-                  <span className="text-[13px] opacity-60">Keyingi mavzu →</span>
+                  <span className="text-[13px] opacity-60">{t('Keyingi mavzu')} →</span>
                   <span className="mt-1 block text-[17px]">{next.title}</span>
                 </Link>
               )}
@@ -285,7 +286,7 @@ export function LessonReader({ book, lesson }: { book: Textbook; lesson: Lesson 
           <div className="sticky top-[96px] space-y-8 pt-8">
             {outline.length > 0 && (
               <div>
-                <p className="mb-3 text-[12px] font-medium uppercase tracking-[0.1em] opacity-50">Dars rejasi</p>
+                <p className="mb-3 text-[12px] font-medium uppercase tracking-[0.1em] opacity-50">{t('Dars rejasi')}</p>
                 <ul className="space-y-2 text-[14px]">
                   {outline.map(({ b, idx }) => (
                     <li key={idx}><a href={`#h-${idx}`} onClick={() => setTab('Nazariya')} className="opacity-70 hover:opacity-100">{'text' in b ? b.text : ''}</a></li>
@@ -295,7 +296,7 @@ export function LessonReader({ book, lesson }: { book: Textbook; lesson: Lesson 
             )}
             {lesson.formulas && (
               <div>
-                <p className="mb-3 text-[12px] font-medium uppercase tracking-[0.1em] opacity-50">Muhim formulalar</p>
+                <p className="mb-3 text-[12px] font-medium uppercase tracking-[0.1em] opacity-50">{t('Muhim formulalar')}</p>
                 <ul className="space-y-2">
                   {lesson.formulas.map((f) => (
                     <li key={f.tex} className={`rounded-2xl ${dark ? 'bg-white/5' : 'bg-surface'} px-4 py-3`}>
@@ -307,12 +308,12 @@ export function LessonReader({ book, lesson }: { book: Textbook; lesson: Lesson 
               </div>
             )}
             <div>
-              <p className="mb-3 text-[12px] font-medium uppercase tracking-[0.1em] opacity-50">Saqlanganlar</p>
+              <p className="mb-3 text-[12px] font-medium uppercase tracking-[0.1em] opacity-50">{t('Saqlanganlar')}</p>
               {bm.list.length === 0 ? (
-                <p className="text-[14px] opacity-60">Hali saqlangan mavzu yo‘q.</p>
+                <p className="text-[14px] opacity-60">{t('Hali saqlangan mavzu yo‘q.')}</p>
               ) : (
                 <ul className="space-y-1.5 text-[14px]">
-                  {bm.list.slice(-6).map((b) => (
+                  {bm.list.slice(-6).map(describePath).map((b) => (
                     <li key={b.path}><Link to={b.path} className="opacity-70 hover:opacity-100">{b.title}<span className="block text-[12px] opacity-60">{b.book}</span></Link></li>
                   ))}
                 </ul>

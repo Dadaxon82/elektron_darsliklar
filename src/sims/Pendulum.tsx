@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Tex } from '../components/FormulaRenderer'
 import { Controls, fmt, tfmt, Readout, SimLayout, Slider, useCanvas } from './common'
+import { t } from '../i18n'
 
 const deg = Math.PI / 180
 
@@ -83,26 +84,26 @@ export function PendulumSim() {
   const st = s.current
   return (
     <SimLayout
-      stage={<canvas ref={ref} className="absolute inset-0 h-full w-full" aria-label="Mayatnik tebranishi animatsiyasi" />}
+      stage={<canvas ref={ref} className="absolute inset-0 h-full w-full" aria-label={t('Mayatnik tebranishi animatsiyasi')} />}
       side={
         <>
           <div className="rounded-2xl bg-white px-4 py-4 text-center">
             <Tex block tex={`T = 2\\pi\\sqrt{\\frac{l}{g}} = 2\\pi\\sqrt{\\frac{${tfmt(l)}}{${tfmt(g, 1)}}} \\approx ${tfmt(T)}\\,\\text{s}`} />
           </div>
-          <Slider label="Ip uzunligi, l" value={l} min={0.2} max={2.5} step={0.05} unit="m" format={(v) => fmt(v)} onChange={(v) => { setL(v); reset() }} />
-          <Slider label="Erkin tushish tezlanishi, g" value={g} min={1.6} max={24.8} step={0.1} unit="m/s²" format={(v) => fmt(v, 1)} onChange={(v) => { setG(v); reset() }} />
-          <Slider label="Boshlang‘ich og‘ish burchagi" value={a0} min={5} max={80} step={1} unit="°" onChange={(v) => { setA0(v); reset(v) }} />
-          <Slider label="Yuk massasi, m" value={m} min={0.1} max={2} step={0.1} unit="kg" format={(v) => fmt(v, 1)} onChange={setM} />
+          <Slider label={t('Ip uzunligi, l')} value={l} min={0.2} max={2.5} step={0.05} unit="m" format={(v) => fmt(v)} onChange={(v) => { setL(v); reset() }} />
+          <Slider label={t('Erkin tushish tezlanishi, g')} value={g} min={1.6} max={24.8} step={0.1} unit="m/s²" format={(v) => fmt(v, 1)} onChange={(v) => { setG(v); reset() }} />
+          <Slider label={t('Boshlang‘ich og‘ish burchagi')} value={a0} min={5} max={80} step={1} unit="°" onChange={(v) => { setA0(v); reset(v) }} />
+          <Slider label={t('Yuk massasi, m')} value={m} min={0.1} max={2} step={0.1} unit="kg" format={(v) => fmt(v, 1)} onChange={setM} />
           <Readout items={[
-            { label: 'Davr (formula)', value: `${fmt(T)} s` },
-            { label: 'Davr (o‘lchangan)', value: st.period ? `${fmt(st.period)} s` : '—' },
-            { label: 'Chastota', value: `${fmt(1 / T)} Hz` },
-            { label: 'Massa ta’siri', value: 'yo‘q' },
+            { label: t('Davr (formula)'), value: `${fmt(T)} s` },
+            { label: t('Davr (o‘lchangan)'), value: st.period ? `${fmt(st.period)} s` : '—' },
+            { label: t('Chastota'), value: `${fmt(1 / T)} Hz` },
+            { label: t('Massa ta’siri'), value: t('yo‘q') },
           ]} />
           <Controls running={running} setRunning={setRunning} reset={() => reset()} />
         </>
       }
-      note="Model ipni vaznsiz va cho‘zilmaydigan, havo qarshiligini esa nolga teng deb oladi. Formula kichik burchaklar uchun aniq; katta burchaklarda o‘lchangan davr biroz uzunroq chiqadi. g qiymatlari: Oy ≈ 1,6, Mars ≈ 3,7, Yupiter ≈ 24,8 m/s²."
+      note={t('Model ipni vaznsiz va cho‘zilmaydigan, havo qarshiligini esa nolga teng deb oladi. Formula kichik burchaklar uchun aniq; katta burchaklarda o‘lchangan davr biroz uzunroq chiqadi. g qiymatlari: Oy ≈ 1,6, Mars ≈ 3,7, Yupiter ≈ 24,8 m/s².')}
     />
   )
 }

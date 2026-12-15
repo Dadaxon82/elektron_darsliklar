@@ -3,8 +3,10 @@ import { ArrowUpRight, BookOpen, Calculator, CornerDownLeft, FlaskConical, Searc
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { bookLabel, bookPath, flatLessons, getProblems, getSite, getTextbooks, lessonPath } from '../services/content'
+import { fold } from '../i18n/alphabet'
 import { sims } from '../sims'
 import { ease } from './Reveal'
+import { t } from '../i18n'
 
 interface Hit {
   kind: 'book' | 'lesson' | 'sim' | 'problem' | 'topic'
@@ -14,24 +16,24 @@ interface Hit {
   text: string
 }
 
-// Uzbek-friendly normalisation: unify apostrophe variants and case
-export const norm = (s: string) => s.toLowerCase().replace(/[‘’ʻʼ`']/g, "'")
+// Uzbek-friendly normalisation: both alphabets (ş = sh, ö = o‘ …), apostrophe variants and case
+export const norm = fold
 
 function buildIndex(): Hit[] {
   const hits: Hit[] = []
   for (const b of getTextbooks()) {
     const site = getSite(b.id)
     for (const c of site?.chapters ?? [])
-      for (const t of c.topics)
-        hits.push({ kind: 'topic', title: t.title, sub: `${bookLabel(b)} · ${t.badge.split('·')[0].trim()} · darslik sayti`, to: site!.url + t.href, text: `${t.title} ${t.desc} ${c.title}` })
+      for (const tp of c.topics)
+        hits.push({ kind: 'topic', title: tp.title, sub: `${bookLabel(b)} · ${tp.badge.split('·')[0].trim()} · ${t('darslik sayti')}`, to: site!.url + tp.href, text: `${tp.title} ${tp.desc} ${c.title}` })
     hits.push({ kind: 'book', title: bookLabel(b), sub: b.tagline, to: bookPath(b), text: `${bookLabel(b)} ${b.tagline}` })
     for (const l of flatLessons(b)) {
       const body = (l.blocks ?? []).map((x) => ('text' in x ? x.text : 'items' in x ? x.items.join(' ') : 'title' in x ? x.title : '')).join(' ')
       hits.push({ kind: 'lesson', title: l.title, sub: bookLabel(b), to: lessonPath(b, l.id), text: `${l.title} ${body}` })
     }
   }
-  for (const s of sims) hits.push({ kind: 'sim', title: s.title, sub: 'Virtual laboratoriya', to: `/laboratoriya#${s.id}`, text: `${s.title} ${s.description}` })
-  for (const p of getProblems()) hits.push({ kind: 'problem', title: p.title, sub: 'Masalalar', to: `/masalalar#${p.id}`, text: `${p.title} ${p.condition}` })
+  for (const s of sims()) hits.push({ kind: 'sim', title: s.title, sub: t('Virtual laboratoriya'), to: `/laboratoriya#${s.id}`, text: `${s.title} ${s.description}` })
+  for (const p of getProblems()) hits.push({ kind: 'problem', title: p.title, sub: t('Masalalar'), to: `/masalalar#${p.id}`, text: `${p.title} ${p.condition}` })
   return hits
 }
 
@@ -83,7 +85,7 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label="Qidirish"
+            aria-label={t('Qidirish')}
             initial={{ opacity: 0, y: -12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
@@ -103,16 +105,16 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                 autoFocus
                 value={q}
                 onChange={(e) => { setQ(e.target.value); setI(0) }}
-                placeholder="Mavzu, formula yoki tajribani qidiring…"
+                placeholder={t('Mavzu, formula yoki tajribani qidiring…')}
                 className="h-16 flex-1 bg-transparent text-[18px] outline-none placeholder:text-ink-3"
-                aria-label="Qidiruv so‘zi"
+                aria-label={t('Qidiruv so‘zi')}
               />
-              <button type="button" onClick={onClose} aria-label="Yopish" className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-surface">
+              <button type="button" onClick={onClose} aria-label={t('Yopish')} className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-surface">
                 <X size={18} />
               </button>
             </div>
             <ul className="max-h-[56vh] overflow-y-auto p-2" role="listbox">
-              {results.length === 0 && <li className="px-4 py-10 text-center text-ink-2">Hech narsa topilmadi. Boshqa so‘z bilan urinib ko‘ring.</li>}
+              {results.length === 0 && <li className="px-4 py-10 text-center text-ink-2">{t('Hech narsa topilmadi. Boshqa so‘z bilan urinib ko‘ring.')}</li>}
               {results.map((h, idx) => {
                 const Icon = icons[h.kind]
                 return (

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Tex } from '../components/FormulaRenderer'
 import { Controls, fmt, Readout, SimLayout, Slider, tfmt, useCanvas } from './common'
+import { t } from '../i18n'
 
 /** Horizontal spring oscillator m·x'' = −k·x, integrated with velocity Verlet; no friction. */
 export function SpringSim() {
@@ -63,32 +64,32 @@ export function SpringSim() {
     ctx.stroke()
     ctx.font = '13px "Google Sans Flex Variable", sans-serif'
     ctx.fillStyle = '#80848C'
-    ctx.fillText(`x = ${fmt(st.x * 100, 1)} sm`, 16, h - 16)
+    ctx.fillText(`x = ${fmt(st.x * 100, 1)} ${t('sm')}`, 16, h - 16)
   }, running)
 
   const T = 2 * Math.PI * Math.sqrt(m / k)
   const E = 0.5 * k * A * A
   return (
     <SimLayout
-      stage={<canvas ref={ref} className="absolute inset-0 h-full w-full" aria-label="Prujinali mayatnik animatsiyasi" />}
+      stage={<canvas ref={ref} className="absolute inset-0 h-full w-full" aria-label={t('Prujinali mayatnik animatsiyasi')} />}
       side={
         <>
           <div className="rounded-2xl bg-white px-4 py-4 text-center">
             <Tex block tex={`T = 2\\pi\\sqrt{\\frac{m}{k}} = 2\\pi\\sqrt{\\frac{${tfmt(m, 1)}}{${tfmt(k, 0)}}} \\approx ${tfmt(T)}\\,\\text{s}`} />
           </div>
-          <Slider label="Prujina bikrligi, k" value={k} min={5} max={200} step={1} unit="N/m" onChange={(v) => { setK(v); reset() }} />
-          <Slider label="Yuk massasi, m" value={m} min={0.1} max={3} step={0.1} unit="kg" format={(v) => fmt(v, 1)} onChange={(v) => { setM(v); reset() }} />
-          <Slider label="Amplituda, A" value={A} min={0.02} max={0.15} step={0.01} unit="m" format={(v) => fmt(v)} onChange={(v) => { setA(v); reset(v) }} />
+          <Slider label={t('Prujina bikrligi, k')} value={k} min={5} max={200} step={1} unit="N/m" onChange={(v) => { setK(v); reset() }} />
+          <Slider label={t('Yuk massasi, m')} value={m} min={0.1} max={3} step={0.1} unit="kg" format={(v) => fmt(v, 1)} onChange={(v) => { setM(v); reset() }} />
+          <Slider label={t('Amplituda, A')} value={A} min={0.02} max={0.15} step={0.01} unit="m" format={(v) => fmt(v)} onChange={(v) => { setA(v); reset(v) }} />
           <Readout items={[
-            { label: 'Davr, T', value: `${fmt(T)} s` },
-            { label: 'Chastota, ν', value: `${fmt(1 / T)} Hz` },
-            { label: 'Maks. tezlik', value: `${fmt(A * Math.sqrt(k / m))} m/s` },
-            { label: 'To‘liq energiya', value: `${fmt(E, 3)} J` },
+            { label: t('Davr, T'), value: `${fmt(T)} s` },
+            { label: t('Chastota, ν'), value: `${fmt(1 / T)} Hz` },
+            { label: t('Maks. tezlik'), value: `${fmt(A * Math.sqrt(k / m))} m/s` },
+            { label: t('To‘liq energiya'), value: `${fmt(E, 3)} J` },
           ]} />
           <Controls running={running} setRunning={setRunning} reset={() => reset()} />
         </>
       }
-      note="Ishqalanish va prujina massasi hisobga olinmagan, shuning uchun tebranish so‘nmaydi. Qizil chiziq — siljishning vaqtga bog‘liqligi x(t): u sinusoida shaklida. Davr amplitudaga bog‘liq emas."
+      note={t('Ishqalanish va prujina massasi hisobga olinmagan, shuning uchun tebranish so‘nmaydi. Qizil chiziq — siljishning vaqtga bog‘liqligi x(t): u sinusoida shaklida. Davr amplitudaga bog‘liq emas.')}
     />
   )
 }

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { useMotionPref } from '../hooks/motion'
 import { PlanetFacts, PlanetPicker, SolarSystemCanvas } from '../sims/SolarSystem'
 import { ease, Reveal } from './Reveal'
+import { t } from '../i18n'
 
 export function AstronomyShowcase() {
   const [sel, setSel] = useState<string | null>(null)
@@ -16,14 +17,14 @@ export function AstronomyShowcase() {
           <div className="relative overflow-hidden rounded-[32px] bg-[#0B1330] text-white sm:rounded-[40px]">
             <div className="relative z-10 grid gap-8 px-6 pt-12 sm:px-12 sm:pt-16 lg:grid-cols-[1fr_auto] lg:items-end lg:px-16 lg:pt-20">
               <div>
-                <p className="mb-4 text-[13px] font-medium uppercase tracking-[0.14em] text-white/50">11-sinf Astronomiya</p>
-                <h2 id="astro-title" className="headline text-[clamp(40px,5.6vw,72px)]">Koinotni kashf eting</h2>
+                <p className="mb-4 text-[13px] font-medium uppercase tracking-[0.14em] text-white/50">{t('11-sinf Astronomiya')}</p>
+                <h2 id="astro-title" className="headline text-[clamp(40px,5.6vw,72px)]">{t('Koinotni kashf eting')}</h2>
                 <p className="mt-5 max-w-[46ch] text-[18px] leading-relaxed text-white/70 sm:text-[20px]">
-                  Quyosh sistemasidan olis galaktikalargacha bo‘lgan sirli olamni interaktiv tarzda o‘rganing.
+                  {t('Quyosh sistemasidan olis galaktikalargacha bo‘lgan sirli olamni interaktiv tarzda o‘rganing.')}
                 </p>
               </div>
               <Link to="/darsliklar/astronomiya/11" className="btn btn-lg self-start bg-white text-[#0B1330] hover:bg-white/90 lg:self-end">
-                Astronomiyani o‘rganish <span className="arrow">→</span>
+                {t('Astronomiyani o‘rganish')} <span className="arrow">→</span>
               </Link>
             </div>
             <div className="relative mt-6">
@@ -47,7 +48,7 @@ export function AstronomyShowcase() {
                 </AnimatePresence>
                 <div className="pointer-events-auto lg:ml-auto lg:max-w-[560px]">
                   <PlanetPicker selected={sel} onSelect={setSel} dark />
-                  <p className="mt-3 text-[12px] text-white/45">Masofalar va o‘lchamlar masshtabda emas. Aylanish davrlari nisbati haqiqiy.</p>
+                  <p className="mt-3 text-[12px] text-white/45">{t('Masofalar va o‘lchamlar masshtabda emas. Aylanish davrlari nisbati haqiqiy.')}</p>
                 </div>
               </div>
             </div>

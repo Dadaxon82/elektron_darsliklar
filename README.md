@@ -21,7 +21,7 @@ Maktab o‘quvchilari uchun xalqaro talablar asosida elektron darslik: 6–11-si
 Har bir darslik o‘z repozitoriysida alohida sayt sifatida yuritiladi. Asosiy sayt ularni shunday birlashtiradi:
 
 - Repozitoriy nomlari faqat bitta joyda: `src/data/sites.ts`. Yangi darslik qo‘shish yoki nomni o‘zgartirish uchun shu faylni tahrirlang.
-- `npm run sync` har bir darslik reposidagi `index.html` dan mundarijani (boblar, mavzular, qo‘shimcha sahifalar) o‘qib, `src/data/generated/sites.json` ga yozadi. Darslik saytlaridagi yangi alifbo harflari (Ö, Ğ, Ş, Ç) asosiy saytda O‘, G‘, Sh, Ch shaklida ko‘rsatiladi.
+- `npm run sync` har bir darslik reposidagi `index.html` dan mundarijani (boblar, mavzular, qo‘shimcha sahifalar) o‘qib, `src/data/generated/sites.json` ga yozadi. Mundarija darslik saytidagi yozuvda (yangi alifbo: Ö, Ğ, Ş, Ç) o‘zgarishsiz olinadi; rus va ingliz tilida ham mavzu nomlari o‘zbekcha qoladi.
 - GitHub Actions har push’da va har kuni soat 06:00 da (Toshkent vaqti) `sync` ni ishga tushirib, saytni qayta joylaydi. Shuning uchun darslik saytiga kiritilgan yangi mavzular bir kun ichida asosiy saytda paydo bo‘ladi. Darhol yangilash uchun Actions bo‘limida “Run workflow” tugmasini bosing.
 - Sayti hali yo‘q darslik “Sayt tayyorlanmoqda” deb ko‘rsatiladi va namuna darslar ochiladi. Repo vaqtincha o‘qilmasa, oldingi mundarija saqlanib qoladi.
 - Mundarija olinishi uchun darslik sayti `index.html` da 6-Fizika va 7-Fizika’dagi tuzilmani saqlashi kerak: `id="mavzular"` bo‘limi, `h3.mod-h` bob sarlavhalari va `a.card[href="mavzuN.html"]` mavzu kartalari.
@@ -84,6 +84,13 @@ src/
 
 Eslatma: GitHub `raw` havolalari PDF’ni brauzer ichida ochmasligi mumkin (yuklab oladi). Ichki ko‘rish uchun `public/pdf/` varianti ishonchliroq.
 
+## Tillar va alifbo
+
+- Sayt uch tilda: **o‘zbekcha** (2026-yilgi yangi lotin alifbosi: Ö, Ğ, Ş, Ç — darslik saytlari bilan bir xil), **ruscha** va **inglizcha**. Til navbardagi “UZ/RU/EN” tugmasi (telefonda — menyu) orqali almashtiriladi va brauzerda eslab qolinadi.
+- Kodda va `src/data/` da o‘zbekcha matnlar odatdagi yozuvda (O‘, G‘, Sh, Ch) saqlanadi va ekranga chiqishda `src/i18n/alphabet.ts` orqali yangi alifboga o‘giriladi (darslik generatoridagi `gen/alifbo.py` qoidalari bilan bir xil). Formulalar (`$...$`) o‘zgartirilmaydi.
+- Ruscha va inglizcha tarjimalar `src/i18n/ru.ts` va `src/i18n/en.ts` da: kalit — o‘zbekcha asl matn, qiymat — tarjima. Tarjimasi yo‘q matn o‘zbekcha ko‘rsatiladi.
+- Yangi matn qo‘shganda `npm run i18n` qaysi tarjimalar yetishmayotganini ko‘rsatadi (`npm test` ham ro‘yxatni chiqaradi, lekin saytni joylashni to‘xtatmaydi).
+
 ## Kontentni yangilash
 
 Barcha kontent `src/data/` papkasida, komponentlar ichida emas.
@@ -98,7 +105,7 @@ Barcha kontent `src/data/` papkasida, komponentlar ichida emas.
 
 ## Bajarilgan imkoniyatlar
 
-- Sticky navbar, “Darsliklar” dropdown (klaviatura bilan), mobil hamburger menyu, til tanlagich (UZ)
+- Sticky navbar, “Darsliklar” dropdown (klaviatura bilan), mobil hamburger menyu, til tanlagich (O‘zbekcha / Русский / English, tanlov eslab qolinadi)
 - Yopiladigan e’lon paneli
 - Hero: interaktiv zarrachalar maydoni (sichqonchaga reaksiya, parallaks, skroll, ekrandan tashqarida to‘xtaydi, sekin qurilmalarda zarrachalar soni kamayadi)
 - Sinusoida bo‘ylab harakatlanuvchi ilmiy ikonkalar lentasi (hover’da sekinlashadi, tooltip, bosilganda tegishli mavzuga o‘tadi)
@@ -117,5 +124,5 @@ Barcha kontent `src/data/` papkasida, komponentlar ichida emas.
 - Rasmiy darslik matnlari va PDF fayllar (repozitoriylar hozircha bo‘sh)
 - Server (backend), ro‘yxatdan o‘tish va shaxsiy kabinet — hozir “Kirish” faqat ma’lumot sahifasi, jarayon esa brauzerda saqlanadi
 - Admin panel orqali kontent kiritish
-- Rus va ingliz tillari (`src/i18n/` tuzilmasi tayyor)
+- Darslik saytlarining (mundarijaning) rus va ingliz tilidagi versiyasi
 - Videodarslar

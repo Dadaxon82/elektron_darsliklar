@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Tex } from '../components/FormulaRenderer'
 import { Controls, fmt, tfmt, Readout, SimLayout, Slider, useCanvas } from './common'
+import { t } from '../i18n'
 
 /** Simple DC circuit: source U, resistor R. Electron drift speed in the drawing ∝ I (illustrative). */
 export function OhmSim() {
@@ -76,22 +77,22 @@ export function OhmSim() {
 
   return (
     <SimLayout
-      stage={<canvas ref={ref} className="absolute inset-0 h-full w-full" aria-label="Elektr zanjiri animatsiyasi" />}
+      stage={<canvas ref={ref} className="absolute inset-0 h-full w-full" aria-label={t('Elektr zanjiri animatsiyasi')} />}
       side={
         <>
           <div className="rounded-2xl bg-white px-4 py-4 text-center">
             <Tex block tex={`I = \\frac{U}{R} = \\frac{${tfmt(U, 1)}\\,\\text{V}}{${tfmt(R, 0)}\\,\\Omega} = ${tfmt(I)}\\,\\text{A}`} />
           </div>
-          <Slider label="Kuchlanish, U" value={U} min={0} max={24} step={0.5} unit="V" format={(v) => fmt(v, 1)} onChange={setU} />
-          <Slider label="Qarshilik, R" value={R} min={1} max={100} step={1} unit="Ω" onChange={setR} />
+          <Slider label={t('Kuchlanish, U')} value={U} min={0} max={24} step={0.5} unit="V" format={(v) => fmt(v, 1)} onChange={setU} />
+          <Slider label={t('Qarshilik, R')} value={R} min={1} max={100} step={1} unit="Ω" onChange={setR} />
           <Readout items={[
-            { label: 'Tok kuchi, I', value: `${fmt(I)} A` },
-            { label: 'Quvvat, P = UI', value: `${fmt(P, 1)} W` },
+            { label: t('Tok kuchi, I'), value: `${fmt(I)} A` },
+            { label: t('Quvvat, P = UI'), value: `${fmt(P, 1)} W` },
           ]} />
           <Controls running={running} setRunning={setRunning} reset={() => { setU(12); setR(6); setRunning(true) }} />
         </>
       }
-      note="Ideal manba va ulovchi simlar qarshiligi nolga teng deb olingan. Ko‘k nuqtalar elektronlarni bildiradi: ular tokning shartli yo‘nalishiga teskari harakatlanadi. Animatsiyadagi tezlik tok kuchiga proporsional, ammo haqiqiy dreyf tezligini emas, faqat uni sifat jihatdan ko‘rsatadi."
+      note={t('Ideal manba va ulovchi simlar qarshiligi nolga teng deb olingan. Ko‘k nuqtalar elektronlarni bildiradi: ular tokning shartli yo‘nalishiga teskari harakatlanadi. Animatsiyadagi tezlik tok kuchiga proporsional, ammo haqiqiy dreyf tezligini emas, faqat uni sifat jihatdan ko‘rsatadi.')}
     />
   )
 }

@@ -6,6 +6,7 @@ import { Navbar } from './components/Navbar'
 import { ease } from './components/Reveal'
 import { SearchModal } from './components/SearchModal'
 import Home from './pages/Home'
+import { t } from './i18n'
 
 const TextbookPage = lazy(() => import('./pages/TextbookPage'))
 const LessonPage = lazy(() => import('./pages/LessonPage'))
@@ -55,7 +56,7 @@ export default function App() {
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
-        Asosiy mazmunga o‘tish
+        {t('Asosiy mazmunga o‘tish')}
       </a>
       <Navbar onSearch={() => setSearch(true)} />
       <ScrollManager />

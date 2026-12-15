@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Tex } from '../components/FormulaRenderer'
 import { Controls, fmt, Readout, SimLayout, Slider, tfmt, useCanvas } from './common'
+import { t } from '../i18n'
 
 /** Harmonic wave y = A·sin(2π(t/T − x/λ)); particles only oscillate, the waveform travels at v = λν. */
 export function WaveSim() {
@@ -9,18 +10,18 @@ export function WaveSim() {
   const [lam, setLam] = useState(2) // m
   const [longi, setLongi] = useState(false)
   const [running, setRunning] = useState(true)
-  const t = useRef(0)
+  const clock = useRef(0)
   const v = lam * f
 
   const ref = useCanvas((ctx, w, h, dt) => {
-    t.current += dt
+    clock.current += dt
     ctx.clearRect(0, 0, w, h)
     const L = 8 // metres shown
     const sx = (w - 60) / L
     const sy = Math.min(sx, (h - 80) / 2 / 0.6)
     const cy = h / 2
     const x0 = 30
-    const phase = (x: number) => 2 * Math.PI * (f * t.current - x / lam)
+    const phase = (x: number) => 2 * Math.PI * (f * clock.current - x / lam)
     ctx.strokeStyle = '#E7E8EC'
     ctx.lineWidth = 1
     ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x0 + L * sx, cy); ctx.stroke()
@@ -51,27 +52,27 @@ export function WaveSim() {
 
   return (
     <SimLayout
-      stage={<canvas ref={ref} className="absolute inset-0 h-full w-full" aria-label="To‘lqin harakati animatsiyasi" />}
+      stage={<canvas ref={ref} className="absolute inset-0 h-full w-full" aria-label={t('To‘lqin harakati animatsiyasi')} />}
       side={
         <>
           <div className="rounded-2xl bg-white px-4 py-4 text-center">
             <Tex block tex={`v = \\lambda\\nu = ${tfmt(lam, 1)}\\cdot${tfmt(f, 2)} = ${tfmt(v, 2)}\\,\\tfrac{\\text{m}}{\\text{s}}`} />
           </div>
-          <div className="flex gap-2" role="group" aria-label="To‘lqin turi">
-            <button type="button" className="chip" aria-pressed={!longi} onClick={() => setLongi(false)}>Ko‘ndalang</button>
-            <button type="button" className="chip" aria-pressed={longi} onClick={() => setLongi(true)}>Bo‘ylama</button>
+          <div className="flex gap-2" role="group" aria-label={t('To‘lqin turi')}>
+            <button type="button" className="chip" aria-pressed={!longi} onClick={() => setLongi(false)}>{t('Ko‘ndalang')}</button>
+            <button type="button" className="chip" aria-pressed={longi} onClick={() => setLongi(true)}>{t('Bo‘ylama')}</button>
           </div>
-          <Slider label="Amplituda, A" value={A} min={0.05} max={0.5} step={0.01} unit="m" format={(x) => fmt(x)} onChange={setA} />
-          <Slider label="Chastota, ν" value={f} min={0.1} max={2} step={0.05} unit="Hz" format={(x) => fmt(x)} onChange={setF} />
-          <Slider label="To‘lqin uzunligi, λ" value={lam} min={0.5} max={6} step={0.1} unit="m" format={(x) => fmt(x, 1)} onChange={setLam} />
+          <Slider label={t('Amplituda, A')} value={A} min={0.05} max={0.5} step={0.01} unit="m" format={(x) => fmt(x)} onChange={setA} />
+          <Slider label={t('Chastota, ν')} value={f} min={0.1} max={2} step={0.05} unit="Hz" format={(x) => fmt(x)} onChange={setF} />
+          <Slider label={t('To‘lqin uzunligi, λ')} value={lam} min={0.5} max={6} step={0.1} unit="m" format={(x) => fmt(x, 1)} onChange={setLam} />
           <Readout items={[
-            { label: 'Tarqalish tezligi', value: `${fmt(v)} m/s` },
-            { label: 'Davr, T = 1/ν', value: `${fmt(1 / f)} s` },
+            { label: t('Tarqalish tezligi'), value: `${fmt(v)} m/s` },
+            { label: t('Davr, T = 1/ν'), value: `${fmt(1 / f)} s` },
           ]} />
-          <Controls running={running} setRunning={setRunning} reset={() => { t.current = 0; setRunning(true) }} />
+          <Controls running={running} setRunning={setRunning} reset={() => { clock.current = 0; setRunning(true) }} />
         </>
       }
-      note="Qizil nuqtaga e’tibor bering: muhit zarrasi to‘lqin bilan birga oldinga ketmaydi, faqat muvozanat holati atrofida tebranadi — ko‘ndalang to‘lqinda yuqori-pastga, bo‘ylama to‘lqinda oldinga-orqaga. Ko‘chiriladigan narsa — energiya. Amplituda ko‘rinish uchun kattalashtirilgan."
+      note={t('Qizil nuqtaga e’tibor bering: muhit zarrasi to‘lqin bilan birga oldinga ketmaydi, faqat muvozanat holati atrofida tebranadi — ko‘ndalang to‘lqinda yuqori-pastga, bo‘ylama to‘lqinda oldinga-orqaga. Ko‘chiriladigan narsa — energiya. Amplituda ko‘rinish uchun kattalashtirilgan.')}
     />
   )
 }

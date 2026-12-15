@@ -1,4 +1,5 @@
 import type { CoverArt, Textbook } from '../data/types'
+import { t } from '../i18n'
 
 const S = { fill: 'none', stroke: '#fff', strokeWidth: 1.4, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
 
@@ -123,7 +124,7 @@ export function CoverFace({ book, className = '' }: { book: Textbook; className?
         <p className="text-[4.2cqw] font-medium uppercase tracking-[0.2em] opacity-85">{book.title}</p>
         <p className="mt-1 text-[27cqw] font-[350] leading-none tracking-[-0.04em]">
           {book.grade}
-          <span className="ml-1 text-[0.28em] font-[450] tracking-normal opacity-90">-sinf</span>
+          <span className="ml-1 text-[0.28em] font-[450] tracking-normal opacity-90">{t('-sinf')}</span>
         </p>
       </div>
       <p className="absolute bottom-[5%] left-[12%] text-[3.8cqw] font-medium tracking-[0.04em] text-white/80">Elektron Darslik</p>

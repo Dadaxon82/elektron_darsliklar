@@ -1,6 +1,8 @@
 import { useMemo, useRef, useState } from 'react'
-import { planets, type Planet } from '../data/planets'
+import type { Planet } from '../data/planets'
+import { getPlanets } from '../services/content'
 import { Controls, fmt, SimLayout, Slider, useCanvas } from './common'
+import { t } from '../i18n'
 
 interface Props {
   selected: string | null
@@ -22,6 +24,7 @@ export function SolarSystemCanvas({ selected, onSelect, speed, running, tilt = 0
   }
   const cam = useRef({ x: 0, y: 0, z: 1 })
   const hits = useRef<{ id: string; x: number; y: number; r: number }[]>([])
+  const planets = getPlanets()
   const start = useMemo(() => planets.map((_, i) => (i * 2.4) % (Math.PI * 2)), [])
   const stars = useMemo(
     () => Array.from({ length: 260 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.1 + 0.2, p: Math.random() * 6, s: 0.5 + Math.random() * 1.5 })),
@@ -116,7 +119,7 @@ export function SolarSystemCanvas({ selected, onSelect, speed, running, tilt = 0
     <canvas
       ref={ref}
       className="absolute inset-0 h-full w-full cursor-pointer"
-      aria-label="Quyosh sistemasi modeli. Sayyorani tanlash uchun quyidagi tugmalardan foydalaning."
+      aria-label={t('Quyosh sistemasi modeli. Sayyorani tanlash uchun quyidagi tugmalardan foydalaning.')}
       onClick={(e) => {
         const rect = e.currentTarget.getBoundingClientRect()
         const x = e.clientX - rect.left, y = e.clientY - rect.top
@@ -128,16 +131,16 @@ export function SolarSystemCanvas({ selected, onSelect, speed, running, tilt = 0
 }
 
 export function PlanetFacts({ id }: { id: string }) {
-  const p = planets.find((x) => x.id === id)!
-  const period = p.periodDays < 1000 ? `${fmt(p.periodDays, 0)} kun` : `${fmt(p.periodDays / 365.25, 1)} yil`
+  const p = getPlanets().find((x) => x.id === id)!
+  const period = p.periodDays < 1000 ? t('{n} kun', { n: fmt(p.periodDays, 0) }) : t('{n} yil', { n: fmt(p.periodDays / 365.25, 1) })
   return (
     <div>
       <p className="text-[28px] font-[450] tracking-[-0.02em]">{p.name}</p>
       <p className="mt-2 text-[15px] leading-relaxed opacity-80">{p.fact}</p>
       <dl className="mt-4 grid grid-cols-3 gap-2 text-[13px]">
-        <div><dt className="opacity-60">Diametri</dt><dd className="mt-0.5 text-[16px] tabular-nums">{String(p.diameterKm).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} km</dd></div>
-        <div><dt className="opacity-60">Quyoshdan</dt><dd className="mt-0.5 text-[16px] tabular-nums">{fmt(p.distanceAU, 2)} a.b.</dd></div>
-        <div><dt className="opacity-60">Bir yili</dt><dd className="mt-0.5 text-[16px] tabular-nums">{period}</dd></div>
+        <div><dt className="opacity-60">{t('Diametri')}</dt><dd className="mt-0.5 text-[16px] tabular-nums">{String(p.diameterKm).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} {t('km')}</dd></div>
+        <div><dt className="opacity-60">{t('Quyoshdan')}</dt><dd className="mt-0.5 text-[16px] tabular-nums">{fmt(p.distanceAU, 2)} {t('a.b.')}</dd></div>
+        <div><dt className="opacity-60">{t('Bir yili')}</dt><dd className="mt-0.5 text-[16px] tabular-nums">{period}</dd></div>
       </dl>
     </div>
   )
@@ -145,8 +148,8 @@ export function PlanetFacts({ id }: { id: string }) {
 
 export function PlanetPicker({ selected, onSelect, dark = false }: { selected: string | null; onSelect: (id: string | null) => void; dark?: boolean }) {
   return (
-    <div className="flex flex-wrap gap-2" role="group" aria-label="Sayyorani tanlang">
-      {planets.map((p) => (
+    <div className="flex flex-wrap gap-2" role="group" aria-label={t('Sayyorani tanlang')}>
+      {getPlanets().map((p) => (
         <button
           key={p.id}
           type="button"
@@ -179,13 +182,13 @@ export function SolarSim() {
         <>
           <PlanetPicker selected={sel} onSelect={setSel} />
           <div className="min-h-[150px] rounded-2xl bg-white p-4">
-            {sel ? <PlanetFacts id={sel} /> : <p className="text-[15px] leading-relaxed text-ink-2">Sayyora ma’lumotlarini ko‘rish uchun uni tanlang yoki modelda bosing.</p>}
+            {sel ? <PlanetFacts id={sel} /> : <p className="text-[15px] leading-relaxed text-ink-2">{t('Sayyora ma’lumotlarini ko‘rish uchun uni tanlang yoki modelda bosing.')}</p>}
           </div>
-          <Slider label="Vaqt tezligi" value={speed} min={1} max={400} step={1} unit="kun/s" onChange={setSpeed} />
+          <Slider label={t('Vaqt tezligi')} value={speed} min={1} max={400} step={1} unit={t('kun/s')} onChange={setSpeed} />
           <Controls running={running} setRunning={setRunning} reset={() => { setRk((x) => x + 1); setSel(null); setRunning(true) }} />
         </>
       }
-      note="Diqqat: masofalar va sayyoralar o‘lchamlari masshtabda emas — aks holda ichki sayyoralar ko‘rinmay qolardi. Aylanish davrlarining nisbati esa haqiqiy qiymatlarga mos keladi. Orbitalar soddalashtirilib aylana shaklida chizilgan."
+      note={t('Diqqat: masofalar va sayyoralar o‘lchamlari masshtabda emas — aks holda ichki sayyoralar ko‘rinmay qolardi. Aylanish davrlarining nisbati esa haqiqiy qiymatlarga mos keladi. Orbitalar soddalashtirilib aylana shaklida chizilgan.')}
     />
   )
 }

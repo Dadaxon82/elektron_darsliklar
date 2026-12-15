@@ -4,11 +4,12 @@ import type { Subject } from '../data/types'
 import { getTextbooks } from '../services/content'
 import { ease, Reveal } from './Reveal'
 import { TextbookCard } from './TextbookCard'
+import { t } from '../i18n'
 
-const filters: { id: Subject | 'all'; label: string }[] = [
-  { id: 'all', label: 'Barchasi' },
-  { id: 'fizika', label: 'Fizika' },
-  { id: 'astronomiya', label: 'Astronomiya' },
+const filters = (): { id: Subject | 'all'; label: string }[] => [
+  { id: 'all', label: t('Barchasi') },
+  { id: 'fizika', label: t('Fizika') },
+  { id: 'astronomiya', label: t('Astronomiya') },
 ]
 
 export function TextbookCollection() {
@@ -19,13 +20,13 @@ export function TextbookCollection() {
       <div className="container-x">
         <Reveal className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <h2 id="books-title" className="headline text-[clamp(44px,5.6vw,68px)]">Darsliklar</h2>
+            <h2 id="books-title" className="headline text-[clamp(44px,5.6vw,68px)]">{t('Darsliklar')}</h2>
             <p className="mt-4 max-w-[34ch] text-[19px] leading-relaxed text-ink-2 sm:text-[21px]">
-              Sinfingizni tanlang va bilimlar olamiga sayohatni boshlang.
+              {t('Sinfingizni tanlang va bilimlar olamiga sayohatni boshlang.')}
             </p>
           </div>
-          <div className="flex gap-2" role="group" aria-label="Fan bo‘yicha saralash">
-            {filters.map((x) => (
+          <div className="flex gap-2" role="group" aria-label={t('Fan bo‘yicha saralash')}>
+            {filters().map((x) => (
               <button key={x.id} type="button" className="chip" aria-pressed={f === x.id} onClick={() => setF(x.id)}>
                 {x.label}
               </button>
