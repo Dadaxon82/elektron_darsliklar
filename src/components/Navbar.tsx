@@ -3,7 +3,6 @@ import { ChevronDown, Moon, Search, Sun } from 'lucide-react'
 import { useState } from 'react'
 import { useTheme } from '../hooks/theme'
 import { langs, t, useI18n } from '../i18n'
-import { Logo } from './Logo'
 import { ease } from './Reveal'
 
 function ThemeToggle() {
